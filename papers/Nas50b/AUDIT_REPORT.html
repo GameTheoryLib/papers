@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>{try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{}}</script>
+  <title>Formalization Audit Report · The Bargaining Problem</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --paper: #fcf9fb; --paper-alt: #f5f0f5;
+      --ink: #000000; --muted: #404046; --line: #e4dae2; --line-strong: #cbbbc8;
+      --plum: #4d227a; --plum-fill: #4d227a; --heading: #8f185d; --accent: #9c1963; --wash-plum: #f0eaf7;
+      --mark: #4a237a; --mark-dot: #b01e6e;
+      --good: #146c43; --good-bg: #eaf7f0; --good-line: #a7dfc0;
+      --strength: #0f766e; --strength-bg: #e6f7f5; --strength-line: #99e2d8;
+      --fixed: #9a4708; --fixed-bg: #fef7e0; --fixed-line: #f3d27a;
+      --counter: #a61439; --counter-bg: #fff0f3; --counter-line: #f6b2c2;
+      --scope: #475569; --scope-bg: #f1f5f9; --scope-line: #cbd5e1;
+      --edge: #6b6375;
+      --sans: 'Open Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+    }
+    @media screen {
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #131017; --surface: #1e1925; --paper: #18141d; --paper-alt: #251f2c;
+        --ink: #ece6ef; --muted: #b3a8ba; --line: #3a3142; --line-strong: #5a4d63;
+        --plum: #c3a6f0; --plum-fill: #6b3aa3; --heading: #f08cc0; --accent: #f285bd; --wash-plum: #2e2340;
+        --mark: #c3a6f0; --mark-dot: #f285bd;
+        --good: #7ae0a9; --good-bg: #153526; --good-line: #2f6d4c;
+        --strength: #5eead4; --strength-bg: #123331; --strength-line: #276862;
+        --fixed: #fcd34d; --fixed-bg: #3b2a0e; --fixed-line: #7a5418;
+        --counter: #fda4af; --counter-bg: #401522; --counter-line: #8c2841;
+        --scope: #cbd5e1; --scope-bg: #24212e; --scope-line: #4b465c;
+        --edge: #a79cb5;
+      }
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; font: 15.5px/1.62 var(--sans); background: var(--bg); color: var(--ink) }
+    a { color: var(--accent); text-decoration: none }
+    a:hover { text-decoration: underline }
+    code { font-family: var(--mono); font-size: .88em; background: var(--paper-alt); padding: .12em .35em; border-radius: 4px }
+    .wrap { width: min(1080px, 91vw); margin: 0 auto }
+
+    /* Native GameTheoryLib topbar */
+    header.topbar { border-bottom: 1px solid var(--line); background: var(--surface); position: relative; z-index: 40 }
+    .bar { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 6px 0 }
+    .brand { display: inline-flex; align-items: baseline; gap: .13em; font: 400 1.26rem/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap }
+    .brand:hover { color: var(--accent); text-decoration: none }
+    .brand .mark { width: auto; height: .76em; color: var(--mark); flex-shrink: 0 }
+    .brand .mark-accent { color: var(--mark-dot) }
+    .top-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .89rem }
+    .top-nav a { color: var(--ink); font-weight: 500; padding: 14px 0; position: relative }
+    .top-nav a:hover { color: var(--accent); text-decoration: none }
+    .top-nav a[aria-current="page"] { color: var(--heading); font-weight: 600 }
+    .top-nav a[aria-current="page"]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--mark-dot) }
+    .top-nav a.nav-back { color: var(--plum); font-weight: 600 }
+    .top-nav a.nav-back:hover { color: var(--accent) }
+    .top-tools { display: flex; align-items: center; gap: 10px }
+    .top-btn { border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 5px 11px; font: 600 .82rem var(--sans); cursor: pointer }
+    .top-btn:hover { border-color: var(--accent); color: var(--accent) }
+    #theme { display: inline-flex; align-items: center; padding: 5px; border: 0; background: none; color: var(--ink); cursor: pointer }
+    #theme:hover { color: var(--accent) }
+    [data-theme="dark"] #theme .theme-light, :root:not([data-theme="dark"]) #theme .theme-dark { display: none }
+
+    /* Subpage banner matching GameTheoryLib .page-header.subpage-header */
+    .hero { background: linear-gradient(125deg, #321963 0%, #6e1b6e 52%, #b01e6e 100%); color: #fff; padding: 26px 0 28px }
+    .eyebrow { font: 700 .74rem/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; opacity: .88; margin-bottom: 8px; display: block }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.5vw, 1.95rem); font-weight: 600; letter-spacing: -.018em; line-height: 1.24 }
+    .hero-meta { margin: 0; opacity: .92; font-size: .95rem }
+    .hero code { background: rgba(255, 255, 255, .2); color: #fff }
+    .cert-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 15px; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); font-size: .85rem }
+    .cert-ok { background: #146c43; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-warn { background: #be123c; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-bar a { color: #fff; text-decoration: underline; text-underline-offset: 2px }
+
+    main { padding: 26px 0 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px }
+    section h2 { margin: 0 0 12px; font-size: clamp(1.24rem, 1.8vw, 1.42rem); color: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: 6px }
+
+    .score-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+    .score-card { border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; background: var(--surface) }
+    .score-card strong { display: block; font-size: 1.9rem; line-height: 1.15 }
+    .score-card span { font-size: .84rem; color: var(--muted); font-weight: 600 }
+    .sc-proved strong { color: var(--good) }
+    .sc-fixed strong { color: var(--fixed) }
+    .sc-counter strong { color: var(--counter) }
+    .sc-scope strong { color: var(--scope) }
+    .cov-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 12px; background: var(--paper-alt); border: 1px solid var(--line) }
+    .cov-seg { height: 100% }
+
+    /* Result cards and proof figure */
+    .pc-note { margin: 0 0 12px; color: var(--muted) }
+    .pc-pick { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface) }
+    .pc-pick-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 15px 8px }
+    .pc-pick-bar .top-btn { margin-left: auto }
+    .pc-views { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 7px; overflow: hidden }
+    .pc-views[hidden] { display: none }
+    .pc-views button { border: 0; padding: 0 16px; min-height: 40px; background: var(--surface); color: var(--ink); font: 600 .9rem var(--sans); cursor: pointer }
+    .pc-views button[aria-pressed="true"] { background: var(--plum-fill); color: #fff }
+    .pc-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .875rem; color: var(--muted) }
+    .pc-legend span { display: inline-flex; align-items: center; gap: 6px }
+    .pc-legend svg { flex-shrink: 0 }
+    .pc-pick[data-view="list"] .pc-legend { visibility: hidden }
+    .pc-map { overflow-x: auto; padding: 0 12px 12px }
+    .pc-map[hidden], .pc-pick ul[hidden] { display: none }
+    .bp-svg { display: block; margin: 0 auto; width: 100%; height: auto }
+    .bp-edge { fill: none; stroke: var(--edge); stroke-width: 1.45 }
+    .bp-node { cursor: pointer; outline: none }
+    .bp-node:hover .bp-shape { stroke-width: 3px }
+    .bp-node:focus-visible .bp-shape { stroke-width: 4px; stroke: var(--accent) }
+    .bp-label { font: 600 13px var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none }
+    .bp-node.is-chosen .bp-shape { stroke-width: 4.5px }
+    .bp-edge.is-focused { stroke: var(--accent); stroke-width: 2.4; marker-end: url(#bp-arrow-accent) }
+    @media screen {
+      /* Hollow rather than transparent, so that no arrow shows through a label. */
+      .pc-map .bp-node.is-dimmed .bp-shape { fill: var(--surface); stroke-opacity: .55 }
+      .pc-map .bp-node.is-dimmed .bp-label { fill: var(--muted) }
+      .bp-edge.is-dimmed { opacity: .25 }
+      [data-theme="dark"] .bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }
+      [data-theme="dark"] .bp-status-proved .bp-label { fill: #d8f3dc }
+      [data-theme="dark"] .bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }
+      [data-theme="dark"] .bp-status-fixed .bp-label { fill: #fef3c7 }
+      [data-theme="dark"] .bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }
+      [data-theme="dark"] .bp-status-counterexample .bp-label { fill: #ffe4e6 }
+      [data-theme="dark"] .bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }
+      [data-theme="dark"] .bp-status-out_of_scope .bp-label { fill: #c4bacc }
+      [data-theme="dark"] .bp-status-library .bp-shape { fill: #2e2340; stroke: #c3a6f0 }
+      [data-theme="dark"] .bp-status-library .bp-label { fill: #ece6ef }
+      [data-theme="dark"] .bp-lib-cluster rect { fill: #1d1727; stroke: #5a4d63 }
+      [data-theme="dark"] .bp-lib-cluster text { fill: #c3a6f0 }
+    }
+    .pc-pick ul { list-style: none; margin: 0; padding: 4px 10px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 2px 10px }
+    .pc-pick li a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 4px 8px; border-radius: 6px; color: var(--ink); font-size: .92rem; line-height: 1.3 }
+    .pc-pick li a:hover { background: var(--paper-alt); text-decoration: none }
+    .pc-pick li a[aria-current] { background: var(--wash-plum); color: var(--plum); font-weight: 600 }
+    .pc-proof { margin-top: 16px; border: 2px solid var(--plum); border-radius: 12px; background: var(--paper); scroll-margin: 10px }
+    .pc-proof[hidden] { display: none }
+    .pc-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; border-radius: 10px 10px 0 0; border-bottom: 1px solid var(--line-strong); background: var(--wash-plum) }
+    .pc-bar h3 { margin: 0; flex: 1; font-size: 1.05rem; line-height: 1.3; color: var(--plum); outline: none }
+    .pc-proof .top-btn, .pc-pick .top-btn { flex-shrink: 0; min-height: 36px; display: inline-flex; align-items: center; font-size: .9rem }
+    .pc-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 14px 0 }
+    .pc-tools .top-btn[hidden] { display: none }
+
+    .pc-figure { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 14px }
+    .pc-row { display: flex; justify-content: center; align-items: center; gap: 16px }
+    .pc-lane { flex: 0 0 8px; align-self: stretch }
+    .pc-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; color: var(--edge) }
+    .pc-arrows path { fill: none; stroke: currentColor; stroke-width: 2 }
+    .pc-arrows path.on { color: var(--accent); stroke-width: 3 }
+    .pc-arrows path.off { opacity: .25 }
+    .pc-card { position: relative; min-width: 0; padding: 13px 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); font-size: .95rem; line-height: 1.6; overflow-wrap: anywhere }
+    .pc-row .pc-card { flex: 0 1 310px; padding: 8px 12px; font-size: .875rem; line-height: 1.45 }
+    .pc-row .pc-card.pc-alone { flex-basis: 440px }
+    .pc-row .pc-card.pc-goal { border-color: var(--plum); box-shadow: 0 0 0 1px var(--plum) }
+    .pc-row .pc-card p { margin-top: 6px }
+    .pc-row .pc-card:has(.pc-lean[open]) { flex-basis: 100% }
+    .pc-row .pc-card.pc-foundation { flex-basis: 235px; background: var(--wash-plum) }
+    .pc-foundation strong { color: var(--plum) }
+    .pc-card.pc-near { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) }
+    .pc-row .pc-card header { margin-bottom: 3px }
+    .pc-card header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 6px }
+    .pc-card h3 { margin: 0; font-size: 1rem; line-height: 1.35 }
+    .pc-card .pill, .pc-pick .pill { font-size: .875rem; font-weight: 600 }
+    .pc-statement { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px }
+    .pc-card p { margin: 8px 0 0 }
+    .pc-finding { font-size: .9rem; padding-left: 10px; border-left: 3px solid var(--fixed-line) }
+    .pc-alert { padding: 6px 10px; border: 1px solid var(--counter-line); border-radius: 6px; background: var(--counter-bg); color: var(--counter) }
+    .pc-links { font-size: .875rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+    .pc-links > span { color: var(--muted) }
+    .pc-link { border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; color: var(--ink); background: var(--paper) }
+    .pc-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none }
+    .pc-link-lib { background: var(--wash-plum); color: var(--plum) }
+    .pc-figure .pc-card:not(.pc-goal) .pc-used { display: none }
+    .pc-lean { margin: 8px 0 0; font-size: .875rem }
+    .pc-lean summary { cursor: pointer; min-height: 30px; padding-top: 4px; color: var(--plum) }
+    .pc-lean pre { margin: 4px 0 6px; padding: 10px 12px; overflow-x: auto; background: var(--paper-alt); border-radius: 7px; font: .8125rem/1.55 var(--mono) }
+    .pc-lean pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal }
+    .pc-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px }
+    @media (pointer: coarse) { .pc-proof .top-btn, .pc-pick .top-btn { min-height: 40px } .pc-link { min-height: 40px; display: inline-flex; align-items: center } .pc-lean summary { padding: 9px 0 } }
+    /* An arrow already shows this link. */
+    @media (min-width: 721px) { .pc-figure .pc-drawn { display: none } }
+    @media (max-width: 720px) {
+      .pc-figure { gap: 10px; padding: 10px }
+      .pc-row { flex-direction: column; align-items: stretch; gap: 10px }
+      .pc-row .pc-card.pc-card { flex: none }
+      .pc-arrows, .pc-lane { display: none }
+    }
+    @media print {
+      .pc-proof.pc-proof, .pc-views, .pc-pick .top-btn { display: none }
+      .pc-map { display: block !important; overflow: visible }
+      .bp-svg { min-width: 0 !important; max-width: 100% !important }
+      .pc-pick ul { display: none !important }
+      .pc-card { break-inside: avoid }
+    }
+
+    /* Errata / Findings Cards */
+    .findings-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px }
+    .errata-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px }
+    .erratum-card { border: 1px solid var(--line-strong); border-left: 4px solid var(--fixed); border-radius: 9px; background: var(--surface); padding: 15px 18px }
+    .erratum-card.tag-counter { border-left-color: var(--counter) }
+    .erratum-card.tag-strength { border-left-color: var(--strength) }
+    .erratum-card.tag-omitted { border-left-color: var(--scope) }
+    .erratum-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px }
+    .erratum-head h3 { margin: 2px 0 0; font-size: 1.04rem; flex: 1 0 100% }
+    .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
+    .erratum-back { font-size: .8rem; margin-left: auto }
+    .references { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: .92rem; overflow-wrap: anywhere }
+    .references li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) }
+    .erratum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+    .erratum-col { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 11px 13px; font-size: .9rem; overflow-wrap: anywhere }
+    .erratum-col code, .map-table code { overflow-wrap: anywhere; word-break: break-word }
+    .erratum-col h4 { margin: 0 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+    .erratum-col p { margin: 0 0 6px }
+    .erratum-col p:last-child { margin-bottom: 0 }
+    .fix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px }
+    .fix-head h4 { margin: 0 }
+    .copy-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--plum); border-radius: 5px; padding: 2px 8px; font: 600 .75rem var(--sans); cursor: pointer }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent) }
+    .witness { font-size: .82rem; color: var(--muted) }
+    .finding-details { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px }
+    .finding-details summary { cursor: pointer; font: 600 .84rem var(--sans); color: var(--plum); list-style: none }
+    .finding-details summary:hover { color: var(--accent) }
+    .finding-details-body { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px }
+    .snippet-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--paper) }
+    .snippet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--paper-alt); border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted) }
+    .snippet-head span { min-width: 0; overflow-wrap: anywhere }
+    .snippet-wrap pre { margin: 0; padding: 11px 13px; overflow-x: auto; font: .83rem/1.5 var(--mono); color: var(--ink) }
+    .snippet-wrap pre code { background: none; padding: 0; font-size: inherit }
+    .blind-note { background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0; padding: 9px 12px; font-size: .88rem }
+
+    /* Pills & Table */
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 700 .75rem/1.4 var(--sans); border: 1px solid transparent; white-space: nowrap }
+    .pill-proved { background: var(--good-bg); color: var(--good); border-color: var(--good-line) }
+    .pill-fixed, .tag-fixed.pill { background: var(--fixed-bg); color: var(--fixed); border-color: var(--fixed-line) }
+    .pill-counterexample, .tag-counter.pill { background: var(--counter-bg); color: var(--counter); border-color: var(--counter-line) }
+    .tag-strength.pill { background: var(--strength-bg); color: var(--strength); border-color: var(--strength-line) }
+    .pill-out_of_scope, .tag-omitted.pill { background: var(--scope-bg); color: var(--scope); border-color: var(--scope-line) }
+    .pill-library { background: var(--wash-plum); color: var(--plum); border-color: var(--line-strong) }
+
+    /* Modeling Scope & Verification */
+    .scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px }
+    .scope-box { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); font-size: .91rem }
+    .scope-box h3 { margin: 0 0 8px; font-size: .95rem }
+    .scope-box.scope-yes { border-top: 3px solid var(--good) }
+    .scope-box.scope-yes h3 { color: var(--good) }
+    .scope-box.scope-no { border-top: 3px solid var(--plum) }
+    .scope-box.scope-no h3 { color: var(--plum) }
+    .scope-box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 5px }
+    .delta-line { margin: 0 0 5px }
+    .delta-line:last-child { margin-bottom: 0 }
+    .protocol-note { background: var(--wash-plum); border-left: 3px solid var(--plum); border-radius: 0 7px 7px 0; padding: 10px 14px; margin: 0 0 14px; font-size: .88rem; color: var(--ink) }
+    .gtl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px }
+    .gtl-chip { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash-plum); font-size: .82rem }
+    .gtl-chip code { background: none; padding: 0; color: var(--plum); font-weight: 600 }
+    .gtl-chip-bp { font-size: .76rem; color: var(--muted); border-left: 1px solid var(--line-strong); padding-left: 6px }
+    .axiom-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); margin-bottom: 14px; overflow: hidden }
+    .axiom-details summary { cursor: pointer; padding: 11px 15px; font: 600 .9rem var(--sans); color: var(--plum); background: var(--paper); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .axiom-details summary:hover { color: var(--accent) }
+    .axiom-details pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .8rem/1.55 var(--mono); border-top: 1px solid var(--line); background: var(--bg) }
+    .repro-box { border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden; background: var(--surface) }
+    .repro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font: 600 .84rem var(--sans); color: var(--muted) }
+    .repro-box pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .84rem/1.55 var(--mono) }
+    .prov-card { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); margin-bottom: 14px }
+    .prov-card h3 { margin: 0 0 10px; font-size: .92rem; color: var(--plum) }
+    .prov-grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: .88rem }
+    .prov-grid dt { font: 700 .74rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px }
+    .prov-grid dd { margin: 0; overflow-wrap: anywhere }
+
+    .map-table { width: 100%; border-collapse: collapse; font-size: .91rem }
+    .map-table th, .map-table td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line) }
+    .map-table thead th { background: var(--paper-alt); font-size: .8rem }
+
+    .audit-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); overflow: hidden }
+    .audit-details > summary { cursor: pointer; padding: 12px 16px; background: var(--paper); font: 600 .92rem var(--sans); color: var(--plum); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .audit-details > summary:hover { color: var(--accent) }
+    .audit-prose { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--surface) }
+    .audit-prose h2, .audit-prose h3, .audit-prose h4 { color: var(--plum); border: 0; padding: 0; margin-top: 18px }
+    .audit-prose ol, .audit-prose ul { padding-left: 1.45em }
+    .audit-prose li { margin-bottom: 6px }
+    .audit-prose li > ul { margin-top: 5px }
+    .math-block { overflow-x: auto; margin: 10px 0 }
+    /* Keeps KaTeX's hidden MathML inside scrolling containers */
+    .katex { position: relative }
+
+    @media (max-width: 860px) {
+      .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .erratum-grid, .scope-grid, .prov-grid { grid-template-columns: minmax(0, 1fr) }
+    }
+    @media print {
+      header.topbar, .copy-btn, [data-copy] { display: none !important }
+      body { font-size: 11pt }
+      .erratum-card { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="https://gametheorylib.org/" aria-label="GameTheoryLib"><svg class="mark" aria-hidden="true" width="53" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="1.85 6.75 272.2 82.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5"><path d="M70.9 29 38 10 5.1 29v38L38 86l32.9-19V48H54M85.5 12l30 72 30-72M100.5 48h30M145.5 84V12l30 38 30-38v72M224.8 12h46v72h-46M232.8 48h38"/><circle class="mark-accent" cx="38" cy="48" r="7" fill="currentColor" stroke="none"/></svg><span>TheoryLib</span></a>
+      <nav class="top-nav" aria-label="Paper navigation">
+        <a class="nav-back" href="https://gametheorylib.org/papers.html">← All papers</a>
+        <a href="#" aria-current="page">Audit Report</a>
+        <a href="dep_graph.html">Dependency graph</a>
+        <a href="AUDIT_REPORT.pdf">PDF</a>
+        <a href="https://doi.org/10.2307/1907266" target="_blank" rel="noopener">Paper DOI ↗</a>
+        <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <div class="top-tools">
+        <button type="button" class="top-btn" id="btn-print">Print / PDF</button>
+        <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">
+  <svg class="theme-light" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="theme-dark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">GameTheoryLib · Formalization Audit Report</span>
+      <h1>The Bargaining Problem</h1>
+      <p class="hero-meta">John F. Nash, Jr. — <em>Econometrica, 18(2), 155–162, (1950)</em></p>
+      <div class="cert-bar">
+        <span class="cert-ok">Axiom check · Verified · 17/17 results checked · only standard axioms</span>
+        <span>Lean v4.36.0</span>
+        <span>GameTheoryLib <code>d32707d1</code></span>
+        <span>Audited 2026-12-30</span>
+        <a class="cert-ok" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L1289" target="_blank" rel="noopener" title="compiled · standard axioms · applies paper result">✓ Non-vacuity witness (verified) ↗</a>
+        <span>License <code>Apache-2.0</code></span>
+        <span>Formalized by: <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
+        <span>Built on: <a href="https://gametheorylib.org/">GameTheoryLib</a> <a href="#ref-gametheorylib">[1]</a></span>
+        <a href="https://doi.org/10.2307/1907266" target="_blank" rel="noopener">DOI ↗</a>
+        <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">Repository ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="scorecard">
+      <h2>Verification Scorecard</h2>
+      <p>The report classifies the listed results by their correspondence with the paper. A correction can concern a proof or surrounding prose even when the theorem holds as stated. The axiom check covers the linked Lean declarations separately.</p>
+      <div class="score-grid">
+        <div class="score-card sc-proved"><strong>14</strong><span>Proved as stated</span></div>
+        <div class="score-card sc-fixed"><strong>1</strong><span>Proved (fixed / qualified)</span></div>
+        <div class="score-card sc-counter"><strong>2</strong><span>Refuted (counterexample)</span></div>
+        <div class="score-card sc-scope"><strong>1</strong><span>Out of scope</span></div>
+      </div>
+      <div class="cov-bar" aria-label="Coverage breakdown">
+        <div class="cov-seg" style="width:77.8%;background:#1a7f37" title="Proved: 14"></div>
+        <div class="cov-seg" style="width:5.6%;background:#d97706" title="Fixed: 1"></div>
+        <div class="cov-seg" style="width:11.1%;background:#be123c" title="Counterexamples: 2"></div>
+        <div class="cov-seg" style="width:5.6%;background:#94a3b8" title="Out of scope: 1"></div>
+      </div>
+    </section>
+
+    <section id="whole-paper">
+      <h2>The paper and its proofs</h2>
+      <p class="pc-note">Choose a result to see what its proof rests on. The maths is written by people, and Lean prints the Lean statements.</p>
+      <div class="pc-pick">
+        <div class="pc-pick-bar">
+          <span class="pc-views" role="group" aria-label="Show the paper as" hidden><button type="button" data-view="map">Map</button><button type="button" data-view="list">List</button></span>
+          <span class="pc-legend"><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-proved"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#9cec8b" stroke="#1a7f37"/></g></svg>Proved as stated</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-fixed"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#fde68a" stroke="#b45309"/></g></svg>Proved, corrected</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-counterexample"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#fecdd3" stroke="#be123c"/></g></svg>Counterexample</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-out_of_scope"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#f8fafc" stroke="#64748b"/></g></svg>Out of scope</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-library"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#f0eaf7" stroke="#4d227a"/></g></svg>GameTheoryLib</span><span><svg width="24" height="14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3" fill="none" stroke="currentColor"/></svg>Definition</span></span>
+          <a class="top-btn" id="pc-map" href="dep_graph.html">Full-screen map</a>
+        </div>
+        <div class="pc-map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657 886" width="657" height="886" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--edge, #57606a)"/>
+  </marker>
+  <marker id="bp-arrow-prereq" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-prereq, #8250df)"/>
+  </marker>
+  <marker id="bp-arrow-dep" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-dependent, #0969da)"/>
+  </marker>
+  <marker id="bp-arrow-accent" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--accent, #9c1963)"/>
+  </marker>
+</defs>
+<g class="bp-lib-cluster">
+  <rect x="168.5" y="0.0" width="320.0" height="82.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="178.5" y="12.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" data-from="assumptions" data-to="scales" d="M225 599V604C225 616.5 327.5 616.5 327.5 629V634.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="assumptions" data-to="square" d="M207 599V604C207 616.5 123.5 616.5 123.5 629V634.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="four_corrected" data-to="utility_exists" d="M301 341V340C301 352.5 213.5 352.5 213.5 365V370.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="four_printed" data-to="utility_exists" d="M104.5 341V340C104.5 352.5 195.5 352.5 195.5 365V370.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="graph_scale" data-to="problem" d="M412.5 427V432C412.5 444.5 308.5 444.5 308.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.MathlibExtras.mix" data-to="bill_jack" d="M250.5 71V70C250.5 87 323 87 323 104V162C323 179 419.5 179 419.5 196V248C419.5 265 615 265 615 282V340C615 357 526.5 357 526.5 374V432C526.5 449 408 449 408 466V512C408 529 504 529 504 546V604C504 621 607.5 621 607.5 638V696C607.5 713 392 713 392 730V776C392 788.5 502.5 788.5 502.5 801V812.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.TwoPlayerGame" data-to="bill_jack" d="M402.5 68V70C402.5 87 528 87 528 104V162C528 179 439.5 179 439.5 196V248C439.5 265 635 265 635 282V340C635 357 546.5 357 546.5 374V432C546.5 449 428 449 428 466V512C428 529 524 529 524 546V604C524 621 627.5 621 627.5 638V696C627.5 713 412 713 412 730V776C412 788.5 520.5 788.5 520.5 801V813.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="line" data-to="main" d="M512.5 691V696C512.5 708.5 317.5 708.5 317.5 721V726.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="main" data-to="bill_jack" d="M326.5 776.2V776C326.5 788.5 484.5 788.5 484.5 801V813.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="main" data-to="consistent" d="M290.5 776.2V776C290.5 788.5 166 788.5 166 801V812.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="main" data-to="money" d="M308.5 777V776C308.5 788.5 340 788.5 340 801V806.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="max_point" data-to="line" d="M401.5 605V604C401.5 616.5 512.5 616.5 512.5 629V640.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="pref" data-to="utility" d="M216 160V162C216 174.5 308.5 174.5 308.5 187V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="problem" data-to="assumptions" d="M299.5 513V512C299.5 524.5 216 524.5 216 537V548.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="problem" data-to="max_point" d="M317.5 513V512C317.5 524.5 401.5 524.5 401.5 537V542.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="square" data-to="main" d="M123.5 697V696C123.5 708.5 299.5 708.5 299.5 721V726.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="utility" data-to="four_corrected" d="M308.5 249V248C308.5 260.5 301 260.5 301 273V278.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="utility" data-to="four_printed" d="M290.5 249V248C290.5 260.5 104.5 260.5 104.5 273V278.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="utility" data-to="utility_unique" d="M326.5 249V248C326.5 260.5 505 260.5 505 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="utility_unique" data-to="graph_scale" d="M505 335V340C505 352.5 412.5 352.5 412.5 365V376.5" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved" data-node-id="pref" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Assumptions (1)-(3), (5) (Proved)">
+    <title>Assumptions (1)-(3), (5) — Proved as stated (Nas50b.PreferenceAssumptions)</title>
+    <rect class="bp-shape" x="125.0" y="107.0" width="182.0" height="52.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="216.0" y="126.0" fill="#0b3d1a">Assumptions (1)-(3),</text>
+    <text class="bp-label" x="216.0" y="140.0" fill="#0b3d1a">(5)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="utility" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Utility function (a), (b) (Proved)">
+    <title>Utility function (a), (b) — Proved as stated (Nas50b.IsUtility)</title>
+    <rect class="bp-shape" x="213.5" y="196.0" width="190.0" height="52.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="308.5" y="215.0" fill="#0b3d1a">Utility function (a),</text>
+    <text class="bp-label" x="308.5" y="229.0" fill="#0b3d1a">(b)</text>
+  </g>
+  <g class="bp-node bp-status-counterexample" data-node-id="four_printed" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Assumption (4) as printed (Counterexample)">
+    <title>Assumption (4) as printed — Refuted (counterexample proved) (Nas50b.printed_not_sufficient)</title>
+    <ellipse class="bp-shape" cx="104.5" cy="311.0" rx="86.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="104.5" y="304.0" fill="#6b0b22">Assumption (4) as</text>
+    <text class="bp-label" x="104.5" y="318.0" fill="#6b0b22">printed</text>
+  </g>
+  <g class="bp-node bp-status-counterexample" data-node-id="four_corrected" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Assumptions (1)-(5), (4) corrected (Counterexample)">
+    <title>Assumptions (1)-(5), (4) corrected — Refuted (counterexample proved) (Nas50b.corrected_not_sufficient)</title>
+    <ellipse class="bp-shape" cx="301.0" cy="311.0" rx="98.0" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="301.0" y="304.0" fill="#6b0b22">Assumptions (1)-(5),</text>
+    <text class="bp-label" x="301.0" y="318.0" fill="#6b0b22">(4) corrected</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="utility_exists" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Existence of utility (repaired) (Fixed)">
+    <title>Existence of utility (repaired) — Proved (corrected / extra hypothesis) (Nas50b.exists_isUtility)</title>
+    <ellipse class="bp-shape" cx="204.5" cy="403.0" rx="98.0" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="204.5" y="396.0" fill="#5c2b06">Existence of utility</text>
+    <text class="bp-label" x="204.5" y="410.0" fill="#5c2b06">(repaired)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="utility_unique" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Utility up to scale (Proved)">
+    <title>Utility up to scale — Proved as stated (Nas50b.IsUtility.exists_affine)</title>
+    <ellipse class="bp-shape" cx="505.0" cy="311.0" rx="94.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="505.0" y="311.0" fill="#0b3d1a">Utility up to scale</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="graph_scale" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Graph of a situation (Proved)">
+    <title>Graph of a situation — Proved as stated (Nas50b.utilityGraph_rescale)</title>
+    <ellipse class="bp-shape" cx="412.5" cy="403.0" rx="98.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="412.5" y="403.0" fill="#0b3d1a">Graph of a situation</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="problem" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Bargaining problem (Proved)">
+    <title>Bargaining problem — Proved as stated (Nas50b.Problem)</title>
+    <rect class="bp-shape" x="225.0" y="466.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="308.5" y="489.0" fill="#0b3d1a">Bargaining problem</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="assumptions" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Assumptions (6)-(8) (Proved)">
+    <title>Assumptions (6)-(8) — Proved as stated (Nas50b.NashAssumptions)</title>
+    <rect class="bp-shape" x="129.0" y="552.0" width="174.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="216.0" y="575.0" fill="#0b3d1a">Assumptions (6)-(8)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="max_point" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Unique maximum of the product (Proved)">
+    <title>Unique maximum of the product — Proved as stated (Nas50b.existsUnique_isNashPoint)</title>
+    <ellipse class="bp-shape" cx="401.5" cy="575.0" rx="86.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="401.5" y="568.0" fill="#0b3d1a">Unique maximum of</text>
+    <text class="bp-label" x="401.5" y="582.0" fill="#0b3d1a">the product</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="line" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Supporting line (Proved)">
+    <title>Supporting line — Proved as stated (Nas50b.IsNashPoint.add_le_two)</title>
+    <ellipse class="bp-shape" cx="512.5" cy="667.0" rx="79.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="512.5" y="667.0" fill="#0b3d1a">Supporting line</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="square" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="The square of Figure 1 (Proved)">
+    <title>The square of Figure 1 — Proved as stated (Nas50b.NashAssumptions.square_eq)</title>
+    <ellipse class="bp-shape" cx="123.5" cy="667.0" rx="98.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="123.5" y="660.0" fill="#0b3d1a">The square of Figure</text>
+    <text class="bp-label" x="123.5" y="674.0" fill="#0b3d1a">1</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="main" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Main theorem (Proved)">
+    <title>Main theorem — Proved as stated (Nas50b.nash_solution)</title>
+    <ellipse class="bp-shape" cx="308.5" cy="753.0" rx="67.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="308.5" y="753.0" fill="#0b3d1a">Main theorem</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="consistent" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Exactly one rule (Proved)">
+    <title>Exactly one rule — Proved as stated (Nas50b.existsUnique_solution)</title>
+    <ellipse class="bp-shape" cx="166.0" cy="839.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="166.0" y="839.0" fill="#0b3d1a">Exactly one rule</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="scales" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Role of the utility scales (Proved)">
+    <title>Role of the utility scales — Proved as stated (Nas50b.symmetricFixed_not_sufficient)</title>
+    <ellipse class="bp-shape" cx="327.5" cy="667.0" rx="94.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="327.5" y="660.0" fill="#0b3d1a">Role of the utility</text>
+    <text class="bp-label" x="327.5" y="674.0" fill="#0b3d1a">scales</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="bill_jack" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Bill and Jack (Proved)">
+    <title>Bill and Jack — Proved as stated (Nas50b.billAndJack_solution)</title>
+    <ellipse class="bp-shape" cx="502.5" cy="839.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="502.5" y="839.0" fill="#0b3d1a">Bill and Jack</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="money" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Bargaining with money (Proved)">
+    <title>Bargaining with money — Proved as stated (Nas50b.money_solution)</title>
+    <ellipse class="bp-shape" cx="340.0" cy="839.0" rx="79.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="340.0" y="832.0" fill="#0b3d1a">Bargaining with</text>
+    <text class="bp-label" x="340.0" y="846.0" fill="#0b3d1a">money</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope" data-node-id="continuity" data-status="out_of_scope" data-kind="theorem" tabindex="0" role="button" aria-label="Continuity of the value (p. 157) (Out of scope)">
+    <title>Continuity of the value (p. 157) — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="425.5" cy="133.0" rx="86.5" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="425.5" y="126.0" fill="#475569">Continuity of the</text>
+    <text class="bp-label" x="425.5" y="140.0" fill="#475569">value (p. 157)</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.MathlibExtras.mix" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Mixture of two lotteries (GameTheoryLib)">
+    <title>Mixture of two lotteries — GameTheoryLib foundation (GameTheoryLib.MathlibExtras.mix)</title>
+    <rect class="bp-shape" x="182.5" y="18.0" width="136.0" height="52.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="250.5" y="37.0" fill="#321963">Mixture of two</text>
+    <text class="bp-label" x="250.5" y="51.0" fill="#321963">lotteries</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.TwoPlayerGame" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Two-player game (GameTheoryLib)">
+    <title>Two-player game — GameTheoryLib foundation (GameTheoryLib.TwoPlayerGame)</title>
+    <rect class="bp-shape" x="330.5" y="21.0" width="144.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="402.5" y="44.0" fill="#321963">Two-player game</text>
+  </g>
+</g>
+</svg>
+</div>
+        <ul hidden><li><a href="#result-1" data-proof="pref"><span>Assumptions (1)-(3), (5)</span></a></li><li><a href="#result-2" data-proof="utility"><span>Utility function (a), (b)</span></a></li><li><a href="#result-3" data-proof="four_printed"><span>Assumption (4) as printed</span><span class="pill pill-counterexample">Counterexample</span></a></li><li><a href="#result-4" data-proof="four_corrected"><span>Assumptions (1)-(5), (4) corrected</span><span class="pill pill-counterexample">Counterexample</span></a></li><li><a href="#result-5" data-proof="utility_exists"><span>Existence of utility (repaired)</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-6" data-proof="utility_unique"><span>Utility up to scale</span></a></li><li><a href="#result-7" data-proof="graph_scale"><span>Graph of a situation</span></a></li><li><a href="#result-8" data-proof="problem"><span>Bargaining problem</span></a></li><li><a href="#result-9" data-proof="assumptions"><span>Assumptions (6)-(8)</span></a></li><li><a href="#result-10" data-proof="max_point"><span>Unique maximum of the product</span></a></li><li><a href="#result-11" data-proof="line"><span>Supporting line</span></a></li><li><a href="#result-12" data-proof="square"><span>The square of Figure 1</span></a></li><li><a href="#result-13" data-proof="main"><span>Main theorem</span></a></li><li><a href="#result-14" data-proof="consistent"><span>Exactly one rule</span></a></li><li><a href="#result-15" data-proof="scales"><span>Role of the utility scales</span></a></li><li><a href="#result-16" data-proof="bill_jack"><span>Bill and Jack</span></a></li><li><a href="#result-17" data-proof="money"><span>Bargaining with money</span></a></li><li><a href="#result-18" data-proof="continuity"><span>Continuity of the value (p. 157)</span><span class="pill pill-out_of_scope">Out of scope</span></a></li></ul>
+      </div>
+      <div class="pc-proof" id="pc-proof" role="region" aria-labelledby="pc-title" hidden>
+        <div class="pc-bar">
+          <h3 id="pc-title" tabindex="-1"></h3>
+          <button type="button" class="top-btn" id="pc-close">Close ✕</button>
+        </div>
+        <div class="pc-tools">
+          <button type="button" class="top-btn" id="pc-more" hidden></button>
+          <button type="button" class="top-btn" id="pc-unfold" aria-pressed="false">Show Lean</button>
+        </div>
+        <div class="pc-figure" id="pc-figure"></div>
+      </div>
+      <template id="pc-foundations"><div class="pc-card pc-foundation" data-card="lib:GameTheoryLib.MathlibExtras.mix" data-rests="[]">
+        <header><strong>Mixture of two lotteries</strong><span><a href="https://gametheorylib.org/docs/GameTheoryLib/MathlibExtras/Mixture.html#GameTheoryLib.MathlibExtras.mix" target="_blank" rel="noopener">Docs ↗</a> <a href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a></span></header>
+        <div class="pc-statement">The lottery that follows one of two lotteries with probabilities $1-s$ and $s$.</div>
+      </div><div class="pc-card pc-foundation" data-card="lib:GameTheoryLib.TwoPlayerGame" data-rests="[]">
+        <header><strong>Two-player game</strong><span><a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/TwoPlayer.html#GameTheoryLib.TwoPlayerGame" target="_blank" rel="noopener">Docs ↗</a> <a href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a></span></header>
+        <div class="pc-statement">A strategic game with two players and a payoff for each pair of actions.</div>
+      </div></template>
+    </section>
+
+    <section id="errata">
+      <h2>Audit Findings: Discrepancies, Counterexamples &amp; Strengthenings</h2>
+      <div class="findings-strip"><span class="pill tag-fixed">3 discrepancies / counterexamples</span> <span class="pill tag-omitted">1 routine case completed</span></div>
+      <div class="errata-list"><article class="erratum-card tag-counter" id="erratum-misprint-4">
+      <header class="erratum-head">
+        <span class="pill tag-counter">Counterexample proved</span>
+        <span class="erratum-ref">Assumption (4), p. 156</span>
+        <a class="erratum-back" href="#result-3">Result: Assumption (4) as printed</a>
+        <h3>Finding 1: Assumption (4) is misprinted and asks for nothing</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>If $A$ is better than $B$ and $B$ better than $C$, some probability combination of $A$ and $C$ is as desirable as $C$.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Counterexample</h4>
+          <p>On lotteries $(x,y)$ over three outcomes, order first by $x$, then by $y$. All five assumptions hold as printed. A utility function would need $u(p,0) &gt; u(0,1) &gt; u(0,0)$ for every $p \in (0,1]$. By linearity $u(p,0) = p\,u(1,0) + (1-p)\,u(0,0)$, and this equals $u(0,1)$ for $p = \frac{u(0,1)-u(0,0)}{u(1,0)-u(0,0)} \in (0,1)$, a contradiction.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L137" target="_blank" rel="noopener" title="Nas50b.printed_not_sufficient"><code>Nas50b.printed_not_sufficient</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="In assumption (4), replace the end of the first sentence by &quot;which is just as desirable as $B$.&quot;">Copy LaTeX</button>
+          </div>
+          <p>In assumption (4), replace the end of the first sentence by &quot;which is just as desirable as $B$.&quot;</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/Nas50b/Nas50b.lean:137</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L137" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem printed_not_sufficient :
+    PreferenceAssumptions threeOutcomes Lexicographic ∧
+      ContinuityPrinted threeOutcomes Lexicographic ∧
+      StrictSubstitution threeOutcomes Lexicographic ∧
+      ¬ ∃ u, IsUtility threeOutcomes Lexicographic u</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-counter" id="erratum-strict-5">
+      <header class="erratum-head">
+        <span class="pill tag-counter">Counterexample proved</span>
+        <span class="erratum-ref">Assumptions (1)-(5) and the claim on p. 157</span>
+        <a class="erratum-back" href="#result-4">Result: Assumptions (1)-(5), (4) corrected</a>
+        <h3>Finding 2: Assumptions (1)-(5) do not give a utility function, even with (4) corrected</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>Assumptions (1)-(5) suffice for a utility function with properties (a) and (b).</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Counterexample</h4>
+          <p>On lotteries given by the probability $x \in [0,1]$ of a good outcome, let $x = 1$ be better than all $x &lt; 1$, and all $x &lt; 1$ equally desirable. The assumptions hold. Property (a) gives $u(1) &gt; u(0) = u(1/2)$, but (b) gives $u(1/2) = \frac{1}{2}u(1) + \frac{1}{2}u(0) &gt; u(0)$.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L196" target="_blank" rel="noopener" title="Nas50b.corrected_not_sufficient"><code>Nas50b.corrected_not_sufficient</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="Add to assumption (5): &quot;If $A$ is better than $B$ and $0 &lt; p \le 1$, then $pA + (1-p)C$ is better than $pB + (1-p)C$.&quot;">Copy LaTeX</button>
+          </div>
+          <p>Add to assumption (5): &quot;If $A$ is better than $B$ and $0 &lt; p \le 1$, then $pA + (1-p)C$ is better than $pB + (1-p)C$.&quot;</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/Nas50b/Nas50b.lean:196</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L196" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem corrected_not_sufficient :
+    PreferenceAssumptions (Icc (0 : ℝ) 1) OnlyCertainty ∧
+      Continuity (Icc (0 : ℝ) 1) OnlyCertainty ∧
+      ¬ ∃ u, IsUtility (Icc (0 : ℝ) 1) OnlyCertainty u</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-fixed" id="erratum-repair">
+      <header class="erratum-head">
+        <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
+        <span class="erratum-ref">Claim on p. 157</span>
+        <a class="erratum-back" href="#result-5">Result: Existence of utility (repaired)</a>
+        <h3>Finding 3: A utility function exists after both repairs</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>Assumptions (1)-(5) suffice for a utility function with properties (a) and (b).</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Exact gap &amp; diagnosis</h4>
+          <p>The claim holds once the misprint in (4) is corrected and the strict form of (5) is added. The two counterexamples show that neither change can be dropped.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L419" target="_blank" rel="noopener" title="Nas50b.exists_isUtility"><code>Nas50b.exists_isUtility</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="Apply both corrections above. The sentence on p. 157 can then stay as it is.">Copy LaTeX</button>
+          </div>
+          <p>Apply both corrections above. The sentence on p. 157 can then stay as it is.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/Nas50b/Nas50b.lean:419</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L419" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem exists_isUtility (hK : Convex ℝ K) (h : PreferenceAssumptions K R)
+    (h4 : Continuity K R) (h5 : StrictSubstitution K R) : ∃ u, IsUtility K R u</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-omitted" id="erratum-consistency">
+      <header class="erratum-head">
+        <span class="pill tag-omitted">Routine case completed</span>
+        <span class="erratum-ref">Main theorem, p. 159</span>
+        <a class="erratum-back" href="#result-14">Result: Exactly one rule</a>
+        <h3>Finding 4: The paper does not check that a rule with (6), (7) and (8) exists</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Omitted in paper proof</h4>
+          <p>The paper shows that (6), (7) and (8) force the solution to maximize the product.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Completed explicitly in Lean</h4>
+          <p>It does not show that the rule which maximizes the product satisfies (6), (7) and (8). It does, so the assumptions are consistent and describe exactly one rule.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L920" target="_blank" rel="noopener" title="Nas50b.existsUnique_solution"><code>Nas50b.existsUnique_solution</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note</h4>
+            <button type="button" class="copy-btn" data-copy="After the proof, add: &quot;Conversely, the rule that selects the point of maximum $u_1 u_2$ satisfies (6), (7) and (8).&quot;">Copy LaTeX</button>
+          </div>
+          <p>After the proof, add: &quot;Conversely, the rule that selects the point of maximum $u_1 u_2$ satisfies (6), (7) and (8).&quot;</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/Nas50b/Nas50b.lean:920</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L920" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem nashAssumptions_iff :
+    NashAssumptions c ↔ ∀ S : Problem, IsNashPoint S.carrier (c S)
+
+theorem existsUnique_solution : ∃! c : Problem → ℝ × ℝ, NashAssumptions c</code></pre></div>
+      </div>
+    </details>
+    </article></div>
+    </section>
+
+    <section id="paper-map">
+      <h2>All results</h2>
+      <div class="pc-list">
+      <article class="pc-card pc-proved" id="result-1" data-card="pref" data-rests="[]">
+        <header><h3>Assumptions (1)-(3), (5)</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">Let $K$ be a convex set of anticipations. The relation &quot;at least as desirable as&quot; is total and transitive on $K$. If $A$ and $B$ are equally desirable and $0 \le p \le 1$, then $pA + (1-p)B$ is as desirable as either, and $pA + (1-p)C$ is as desirable as $pB + (1-p)C$ for every $C$.</div>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-2" data-proof="utility" data-to="utility">Utility function (a), (b)</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.PreferenceAssumptions">Nas50b.PreferenceAssumptions</code></summary><pre tabindex="0"><code>structure PreferenceAssumptions {E : Type*} [AddCommGroup E] [Module ℝ E]
+  (K : Set E) (R : E → E → Prop) : Prop where
+  total : ∀ A ∈ K, ∀ B ∈ K, R A B ∨ R B A
+  trans : ∀ A ∈ K, ∀ B ∈ K, ∀ C ∈ K, R A B → R B C → R A C
+  mix_equal : ∀ A ∈ K,
+        ∀ B ∈ K,
+          ∀ p ∈ Set.Icc 0 1,
+            Equal R A B → Equal R (combo p A B) A ∧ Equal R (combo p A B) B
+  subst : ∀ A ∈ K,
+        ∀ B ∈ K,
+          ∀ C ∈ K,
+            ∀ p ∈ Set.Icc 0 1, Equal R A B → Equal R (combo p A C) (combo p B C)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L51" target="_blank" rel="noopener">Nas50b.lean:51 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-2" data-card="utility" data-rests="[&quot;pref&quot;]">
+        <header><h3>Utility function (a), (b)</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">(a) $u(A) &gt; u(B)$ if and only if $A$ is better than $B$. (b) $u(pA + (1-p)B) = p\,u(A) + (1-p)\,u(B)$ for $0 \le p \le 1$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-1" data-proof="pref" data-to="pref">Assumptions (1)-(3), (5)</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-4" data-proof="four_corrected" data-to="four_corrected">Assumptions (1)-(5), (4) corrected</a> <a class="pc-link" href="#result-3" data-proof="four_printed" data-to="four_printed">Assumption (4) as printed</a> <a class="pc-link" href="#result-6" data-proof="utility_unique" data-to="utility_unique">Utility up to scale</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.IsUtility">Nas50b.IsUtility</code></summary><pre tabindex="0"><code>structure IsUtility {E : Type*} [AddCommGroup E] [Module ℝ E] (K : Set E)
+  (R : E → E → Prop) (u : E → ℝ) : Prop where
+  lt_iff : ∀ A ∈ K, ∀ B ∈ K, u B &lt; u A ↔ Better R A B
+  linear : ∀ A ∈ K, ∀ B ∈ K, ∀ p ∈ Set.Icc 0 1, u (combo p A B) = p * u A + (1 - p) * u B</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L81" target="_blank" rel="noopener">Nas50b.lean:81 ↗</a></details>
+      </article>
+      <article class="pc-card pc-counterexample" id="result-3" data-card="four_printed" data-rests="[&quot;utility&quot;]">
+        <header><h3>Assumption (4) as printed</h3><span class="pill pill-counterexample">Counterexample</span></header>
+        <div class="pc-statement">On lotteries $(x,y)$ over three outcomes, order first by $x$ and then by $y$. This preference satisfies (1), (2), (3), (5), the strict form of (5), and (4) as printed. It has no utility function with properties (a) and (b).</div>
+        <p class="pc-finding"><strong>Counterexample:</strong> <a href="#erratum-misprint-4">Assumption (4) is misprinted and asks for nothing</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-2" data-proof="utility" data-to="utility">Utility function (a), (b)</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-5" data-proof="utility_exists" data-to="utility_exists">Existence of utility (repaired)</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.printed_not_sufficient">Nas50b.printed_not_sufficient</code></summary><pre tabindex="0"><code>theorem printed_not_sufficient :
+  PreferenceAssumptions threeOutcomes Lexicographic ∧
+    ContinuityPrinted threeOutcomes Lexicographic ∧
+      StrictSubstitution threeOutcomes Lexicographic ∧
+        ¬∃ u, IsUtility threeOutcomes Lexicographic u</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L137" target="_blank" rel="noopener">Nas50b.lean:137 ↗</a></details>
+      </article>
+      <article class="pc-card pc-counterexample" id="result-4" data-card="four_corrected" data-rests="[&quot;utility&quot;]">
+        <header><h3>Assumptions (1)-(5), (4) corrected</h3><span class="pill pill-counterexample">Counterexample</span></header>
+        <div class="pc-statement">On lotteries over a good and a bad outcome, given by the probability $x \in [0,1]$ of the good one, let $x = 1$ be better than every $x &lt; 1$, and let all $x &lt; 1$ be equally desirable. Then (1), (2), (3), (5) and the corrected (4) hold, and no utility function with properties (a) and (b) exists.</div>
+        <p class="pc-finding"><strong>Counterexample:</strong> <a href="#erratum-strict-5">Assumptions (1)-(5) do not give a utility function, even with (4) corrected</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-2" data-proof="utility" data-to="utility">Utility function (a), (b)</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-5" data-proof="utility_exists" data-to="utility_exists">Existence of utility (repaired)</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.corrected_not_sufficient">Nas50b.corrected_not_sufficient</code></summary><pre tabindex="0"><code>theorem corrected_not_sufficient :
+  PreferenceAssumptions (Set.Icc 0 1) OnlyCertainty ∧
+    Continuity (Set.Icc 0 1) OnlyCertainty ∧ ¬∃ u, IsUtility (Set.Icc 0 1) OnlyCertainty u</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L196" target="_blank" rel="noopener">Nas50b.lean:196 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-5" data-card="utility_exists" data-rests="[&quot;four_corrected&quot;,&quot;four_printed&quot;]">
+        <header><h3>Existence of utility (repaired)</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">Assume (1), (2), (3), (5), the corrected (4), and: if $A$ is better than $B$ and $0 &lt; p \le 1$, then $pA + (1-p)C$ is better than $pB + (1-p)C$. Then a function $u$ with properties (a) and (b) exists.</div>
+        <p class="pc-finding"><strong>Discrepancy:</strong> <a href="#erratum-repair">A utility function exists after both repairs</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-4" data-proof="four_corrected" data-to="four_corrected">Assumptions (1)-(5), (4) corrected</a> <a class="pc-link" href="#result-3" data-proof="four_printed" data-to="four_printed">Assumption (4) as printed</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.exists_isUtility">Nas50b.exists_isUtility</code></summary><pre tabindex="0"><code>theorem exists_isUtility {E : Type*} [AddCommGroup E] [Module ℝ E] {K : Set E}
+  {R : E → E → Prop} (hK : Convex ℝ K) (h : PreferenceAssumptions K R)
+  (h4 : Continuity K R) (h5 : StrictSubstitution K R) : ∃ u, IsUtility K R u</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L419" target="_blank" rel="noopener">Nas50b.lean:419 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-6" data-card="utility_unique" data-rests="[&quot;utility&quot;]">
+        <header><h3>Utility up to scale</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">If $u$ and $v$ have properties (a) and (b) for the same preference on a convex set, then $v = au + b$ for some $a &gt; 0$ and $b$. Conversely every such $au + b$ is a utility function.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-2" data-proof="utility" data-to="utility">Utility function (a), (b)</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-7" data-proof="graph_scale" data-to="graph_scale">Graph of a situation</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.IsUtility.exists_affine">exists_affine</code></summary><pre tabindex="0"><code>theorem exists_affine {E : Type*} [AddCommGroup E] [Module ℝ E]
+  {K : Set E} {R : E → E → Prop} {u v : E → ℝ} (hK : Convex ℝ K) (hu : IsUtility K R u)
+  (hv : IsUtility K R v) : ∃ a &gt; 0, ∃ b, ∀ A ∈ K, v A = a * u A + b</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L477" target="_blank" rel="noopener">Nas50b.lean:477 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-7" data-card="graph_scale" data-rests="[&quot;utility_unique&quot;]">
+        <header><h3>Graph of a situation</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Let all utility functions vanish at the anticipation of no cooperation. If $(u_1,u_2)$ and $(v_1,v_2)$ are utility functions of the same two individuals, the graph for $(v_1,v_2)$ is the graph for $(u_1,u_2)$ with coordinates multiplied by some $a, b &gt; 0$. The graph is convex (<code>convex_utilityGraph</code>).</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-6" data-proof="utility_unique" data-to="utility_unique">Utility up to scale</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-8" data-proof="problem" data-to="problem">Bargaining problem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.utilityGraph_rescale">Nas50b.utilityGraph_rescale</code></summary><pre tabindex="0"><code>theorem utilityGraph_rescale {E : Type*} [AddCommGroup E] [Module ℝ E] {K : Set E}
+  {R₁ R₂ : E → E → Prop} {u₁ u₂ v₁ v₂ : E → ℝ} (hK : Convex ℝ K) (hu₁ : IsUtility K R₁ u₁)
+  (hu₂ : IsUtility K R₂ u₂) (hv₁ : IsUtility K R₁ v₁) (hv₂ : IsUtility K R₂ v₂) {D : E}
+  (hD : D ∈ K) (h₁ : u₁ D = 0) (h₂ : u₂ D = 0) (h₃ : v₁ D = 0) (h₄ : v₂ D = 0) :
+  ∃ a &gt; 0, ∃ b &gt; 0, utilityGraph K v₁ v₂ = rescale a b (utilityGraph K u₁ u₂)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L595" target="_blank" rel="noopener">Nas50b.lean:595 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-8" data-card="problem" data-rests="[&quot;graph_scale&quot;]">
+        <header><h3>Bargaining problem</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">A set $S \subset \mathbb{R}^2$ that is compact and convex, contains $(0,0)$, and contains a point $(u_1,u_2)$ with $u_1 &gt; 0$ and $u_2 &gt; 0$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-7" data-proof="graph_scale" data-to="graph_scale">Graph of a situation</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-9" data-proof="assumptions" data-to="assumptions">Assumptions (6)-(8)</a> <a class="pc-link" href="#result-10" data-proof="max_point" data-to="max_point">Unique maximum of the product</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.Problem">Nas50b.Problem</code></summary><pre tabindex="0"><code>structure Problem : Type where
+  carrier : Set (ℝ × ℝ)
+  compact : IsCompact carrier
+  convex : Convex ℝ carrier
+  zero_mem : (0, 0) ∈ carrier
+  gain : ∃ p ∈ carrier, 0 &lt; p.1 ∧ 0 &lt; p.2</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L548" target="_blank" rel="noopener">Nas50b.lean:548 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-9" data-card="assumptions" data-rests="[&quot;problem&quot;]">
+        <header><h3>Assumptions (6)-(8)</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">$c(S) \in S$. (6) If $\alpha, \beta \in S$ and $\beta$ is larger than $\alpha$ in both coordinates, then $\alpha \ne c(S)$. (7) If $S \subseteq T$ and $c(T) \in S$, then $c(T) = c(S)$. (8) If $a, b &gt; 0$ and the set $\{(a u_1, b u_2) : (u_1,u_2) \in S\}$ is symmetric in the diagonal, then $a\,c_1(S) = b\,c_2(S)$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-8" data-proof="problem" data-to="problem">Bargaining problem</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-15" data-proof="scales" data-to="scales">Role of the utility scales</a> <a class="pc-link" href="#result-12" data-proof="square" data-to="square">The square of Figure 1</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.NashAssumptions">Nas50b.NashAssumptions</code></summary><pre tabindex="0"><code>structure NashAssumptions (c : Problem → ℝ × ℝ) : Prop where
+  efficient : Efficient c
+  independent : Independent c
+  symmetric : Nas50b.Symmetric c</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L581" target="_blank" rel="noopener">Nas50b.lean:581 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-10" data-card="max_point" data-rests="[&quot;problem&quot;]">
+        <header><h3>Unique maximum of the product</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">For every bargaining problem $S$ there is exactly one point of $S \cap \{u_1 \ge 0, u_2 \ge 0\}$ where $u_1 u_2$ is largest over that set.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-8" data-proof="problem" data-to="problem">Bargaining problem</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-11" data-proof="line" data-to="line">Supporting line</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.existsUnique_isNashPoint">Nas50b.existsUnique_isNashPoint</code></summary><pre tabindex="0"><code>theorem existsUnique_isNashPoint (S : Problem) : ∃! p, IsNashPoint S.carrier p</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L742" target="_blank" rel="noopener">Nas50b.lean:742 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-11" data-card="line" data-rests="[&quot;max_point&quot;]">
+        <header><h3>Supporting line</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">If $p$ maximizes $u_1 u_2$ over the first quadrant part of $S$, then $q_1/p_1 + q_2/p_2 \le 2$ for every $q \in S$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-10" data-proof="max_point" data-to="max_point">Unique maximum of the product</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-13" data-proof="main" data-to="main">Main theorem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.IsNashPoint.add_le_two">add_le_two</code></summary><pre tabindex="0"><code>theorem add_le_two {S : Problem} {p q : ℝ × ℝ} (hp : IsNashPoint S.carrier p)
+  (hq : q ∈ S.carrier) : q.1 / p.1 + q.2 / p.2 ≤ 2</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L748" target="_blank" rel="noopener">Nas50b.lean:748 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-12" data-card="square" data-rests="[&quot;assumptions&quot;]">
+        <header><h3>The square of Figure 1</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Let $x, y &gt; 0$, and let $T$ be the square with one side on $u_1 + u_2 = 2$ that is symmetric in $u_1 = u_2$, with its coordinates multiplied by $x$ and $y$. Then (6) and (8) give $c(T) = (x, y)$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-9" data-proof="assumptions" data-to="assumptions">Assumptions (6)-(8)</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-13" data-proof="main" data-to="main">Main theorem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.NashAssumptions.square_eq">square_eq</code></summary><pre tabindex="0"><code>theorem square_eq {c : Problem → ℝ × ℝ} (h : NashAssumptions c) {L : ℝ}
+  (hL : 1 ≤ L) {x y : ℝ} (hx : 0 &lt; x) (hy : 0 &lt; y) :
+  c ((square L hL).rescale x y hx hy) = (x, y)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L833" target="_blank" rel="noopener">Nas50b.lean:833 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-13" data-card="main" data-rests="[&quot;line&quot;,&quot;square&quot;]">
+        <header><h3>Main theorem</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">If a rule $c$ satisfies (6), (7) and (8), then for every bargaining problem $S$ the point $c(S)$ lies in $S$, has nonnegative coordinates, and satisfies $q_1 q_2 \le c_1(S)\,c_2(S)$ for all $q \in S$ with $q_1, q_2 \ge 0$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-11" data-proof="line" data-to="line">Supporting line</a> <a class="pc-link" href="#result-12" data-proof="square" data-to="square">The square of Figure 1</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-16" data-proof="bill_jack" data-to="bill_jack">Bill and Jack</a> <a class="pc-link" href="#result-14" data-proof="consistent" data-to="consistent">Exactly one rule</a> <a class="pc-link" href="#result-17" data-proof="money" data-to="money">Bargaining with money</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.nash_solution">Nas50b.nash_solution</code></summary><pre tabindex="0"><code>theorem nash_solution {c : Problem → ℝ × ℝ} (h : NashAssumptions c) (S : Problem) :
+  IsNashPoint S.carrier (c S)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L865" target="_blank" rel="noopener">Nas50b.lean:865 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-14" data-card="consistent" data-rests="[&quot;main&quot;]">
+        <header><h3>Exactly one rule</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">A rule $c$ satisfies (6), (7) and (8) if and only if $c(S)$ maximizes $u_1 u_2$ over the first quadrant part of $S$ for every $S$. Exactly one such rule exists.</div>
+        <p class="pc-finding"><strong>Routine case:</strong> <a href="#erratum-consistency">The paper does not check that a rule with (6), (7) and (8) exists</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-13" data-proof="main" data-to="main">Main theorem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.existsUnique_solution">Nas50b.existsUnique_solution</code></summary><pre tabindex="0"><code>theorem existsUnique_solution : ∃! c, NashAssumptions c</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L920" target="_blank" rel="noopener">Nas50b.lean:920 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-15" data-card="scales" data-rests="[&quot;assumptions&quot;]">
+        <header><h3>Role of the utility scales</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">The rule that minimizes $e^{-u_1} + e^{-u_2}$ satisfies (6), (7) and (8) for the given pair $u_1, u_2$, but on the triangle with vertices $(0,0), (8,0), (0,2)$ it does not maximize $u_1 u_2$. Adding covariance under changes of scale gives back the assumptions of the paper (<code>nashAssumptions_iff_scaleCovariant</code>).</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-9" data-proof="assumptions" data-to="assumptions">Assumptions (6)-(8)</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.symmetricFixed_not_sufficient">Nas50b.symmetricFixed_not_sufficient</code></summary><pre tabindex="0"><code>theorem symmetricFixed_not_sufficient :
+  ∃ c,
+    Efficient c ∧
+      Independent c ∧ SymmetricFixed c ∧ ¬IsNashPoint triangle.carrier (c triangle)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L1013" target="_blank" rel="noopener">Nas50b.lean:1013 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-16" data-card="bill_jack" data-rests="[&quot;lib:GameTheoryLib.MathlibExtras.mix&quot;,&quot;lib:GameTheoryLib.TwoPlayerGame&quot;,&quot;main&quot;]">
+        <header><h3>Bill and Jack</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">For the barter of the table on p. 161, every rule with (6), (7) and (8) selects $(12, 5)$. This point is a vertex of the set (<code>vertex_billAndJack</code>), and the only lottery over deals that reaches it is the certain deal: book, whip, ball and bat against pen, toy and knife (<code>unique_deal</code>).</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link pc-link-lib" data-to="lib:GameTheoryLib.MathlibExtras.mix" href="https://gametheorylib.org/docs/GameTheoryLib/MathlibExtras/Mixture.html#GameTheoryLib.MathlibExtras.mix" target="_blank" rel="noopener">Mixture of two lotteries</a> <a class="pc-link pc-link-lib" data-to="lib:GameTheoryLib.TwoPlayerGame" href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/TwoPlayer.html#GameTheoryLib.TwoPlayerGame" target="_blank" rel="noopener">Two-player game</a> <a class="pc-link" href="#result-13" data-proof="main" data-to="main">Main theorem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.billAndJack_solution">Nas50b.billAndJack_solution</code></summary><pre tabindex="0"><code>theorem billAndJack_solution {c : Problem → ℝ × ℝ} (h : NashAssumptions c) :
+  c billAndJack = (12, 5)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L1168" target="_blank" rel="noopener">Nas50b.lean:1168 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-17" data-card="money" data-rests="[&quot;main&quot;]">
+        <header><h3>Bargaining with money</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Let $K$ be a convex set of barter gains with $(0,0) \in K$ and largest total gain $m &gt; 0$. If $S$ agrees in the first quadrant with the set reached from $K$ by money payments, this part of $S$ is the triangle $u_1, u_2 \ge 0$, $u_1 + u_2 \le m$. Then $c(S) = (m/2, m/2)$, and every barter deal used to reach it has total gain $m$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-13" data-proof="main" data-to="main">Main theorem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="Nas50b.money_solution">Nas50b.money_solution</code></summary><pre tabindex="0"><code>theorem money_solution {c : Problem → ℝ × ℝ} (h : NashAssumptions c) (S : Problem)
+  {K : Set (ℝ × ℝ)} (hK : Convex ℝ K) (h0 : (0, 0) ∈ K) {b : ℝ × ℝ} (hb : b ∈ K)
+  (hmax : ∀ q ∈ K, q.1 + q.2 ≤ b.1 + b.2) (hm : 0 &lt; b.1 + b.2)
+  (hS : ∀ (p : ℝ × ℝ), 0 ≤ p.1 → 0 ≤ p.2 → (p ∈ S.carrier ↔ p ∈ withMoney K)) :
+  c S = ((b.1 + b.2) / 2, (b.1 + b.2) / 2) ∧
+    ∀ q ∈ K, ∀ (t : ℝ), c S = (q.1 + t, q.2 - t) → q.1 + q.2 = b.1 + b.2</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L1239" target="_blank" rel="noopener">Nas50b.lean:1239 ↗</a></details>
+      </article>
+      <article class="pc-card pc-out_of_scope" id="result-18" data-card="continuity" data-rests="[]">
+        <header><h3>Continuity of the value (p. 157)</h3><span class="pill pill-out_of_scope">Out of scope</span></header>
+        <div class="pc-statement">The value of a game should depend continuously on the quantities that describe the game.</div>
+      </article>
+      </div>
+    </section>
+
+    <section id="modeling-scope">
+      <h2>Modeling Assumptions &amp; What Lean Does Not Check</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Scope</th><th>Paper vs. Lean representation</th><th>Explicit boundary</th></tr></thead>
+          <tbody><tr>
+      <td><strong>Gain for both</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Stated on p. 158 as a restriction of the theory, but not repeated where $S$ is introduced on p. 159.</p><p class="delta-line"><strong>Lean:</strong> Part of the definition of a bargaining problem (<code>Problem.gain</code>).</p></td>
+      <td>Needed: on the segment from $(0,0)$ to $(1,0)$ every point maximizes $u_1 u_2$ (<code>isNashPoint_segment</code>).</td>
+    </tr>
+<tr>
+      <td><strong>Utility scales in (8)</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> $S$ is symmetric when some pair of utility functions displays the symmetry, and (8) refers to that pair.</p><p class="delta-line"><strong>Lean:</strong> Assumption (8) is stated for all pairs $a u_1, b u_2$ with $a, b &gt; 0$ (<code>Symmetric</code>).</p></td>
+      <td>For one fixed pair only, the theorem is false (<code>symmetricFixed_not_sufficient</code>). With covariance under scale changes added, the two versions agree.</td>
+    </tr>
+<tr>
+      <td><strong>Solution as a rule on sets</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> $c(S)$ is a point of the set $S$, and anticipations with equal utilities are identified.</p><p class="delta-line"><strong>Lean:</strong> A function from bargaining problems to points of the plane, with $c(S) \in S$ as an explicit condition (<code>Efficient.mem</code>).</p></td>
+      <td>The rule must be defined on all bargaining problems, because the proof uses an auxiliary square.</td>
+    </tr>
+<tr>
+      <td><strong>Anticipations</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> States of expectation that can be mixed as $pA + (1-p)B$.</p><p class="delta-line"><strong>Lean:</strong> Points of a convex set in a real vector space.</p></td>
+      <td>Covers lotteries over outcomes. Used only in the utility theory part.</td>
+    </tr>
+<tr>
+      <td><strong>Barter</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Each individual can give away goods, and probability combinations of agreements are available.</p><p class="delta-line"><strong>Lean:</strong> A two-person game (<code>barter</code>) where each player chooses the goods to give, with all lotteries over pairs of choices.</p></td>
+      <td>Goods are not divisible except through lotteries.</td>
+    </tr>
+<tr>
+      <td><strong>Money</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Utility and money are equated, and Figure 3 shows an unbounded strip.</p><p class="delta-line"><strong>Lean:</strong> $S$ is a compact set that agrees with the strip in the first quadrant.</p></td>
+      <td>The strip is not compact. Such a set $S$ exists for every barter set (<code>exists_money_problem</code>). The remark that money must change hands is not formalized.</td>
+    </tr></tbody>
+        </table>
+      </div>
+      <div class="scope-grid">
+        <div class="scope-box scope-yes">
+          <h3>Lean axiom check · Verified</h3>
+          <p>InspectPaper.lean · 17/17 in-scope results have axiom lists.
+            The check allows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+            It rejects <code>sorryAx</code>.</p>
+        </div>
+        <div class="scope-box scope-no">
+          <h3>What Lean does not automatically check</h3>
+          <ul>
+            <li>Whether the authors’ summaries, classifications, suggested corrections and curated graph edges accurately represent the paper and the proofs.</li>
+            <li>Any implicit domain assumptions, external cutoffs, or modeling deltas left outside the formalized statement.</li>
+            <li>Results marked <strong>Out of scope</strong> (such as numerical plots or open conjectures).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="blind-audit">
+      <h2>Blind LaTeX Audit (Technical Appendix)</h2>
+      <p class="protocol-note"><strong>Audit protocol:</strong> Sections 1-3 were written from the reading of a separate Claude Opus 5.6 session that saw only the Lean code, with comments removed and telling names replaced, and not the paper. The formalizing agent edited them into the notation of the paper and wrote Section 4, which compares the result with the paper. The blinding is imperfect: the content makes the subject recognizable, and the prompt of that session mentioned the numbers of the barter example. No human has checked either part. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.</p>
+      <details class="audit-details">
+        <summary>
+          <span>Expand full Blind LaTeX Audit ▾</span>
+          <span class="pill pill-library">Independent code-to-math check</span>
+        </summary>
+        <div class="audit-prose"><h2>Blind LaTeX Audit: The Bargaining Problem</h2>
+<p>Sections 1-3 follow the reading of a separate session that saw only the Lean code, without comments and with neutral names, and not the paper. The formalizing agent edited that reading into the notation of the paper. Section 4 is a comparison with the paper, written by the formalizing agent. No human has checked this document. Short Lean names are given in parentheses for cross-reference.</p>
+<h3>1. Definitions</h3>
+<ul>
+<li><strong>Anticipations and preference</strong> (<code>PreferenceAssumptions</code>): Anticipations are the points of a set $K$ in a real vector space, and $pA + (1-p)B$ is the combination with probability $p$ of $A$. The preference &quot;at least as desirable as&quot; is total and transitive on $K$. If $A$ and $B$ are equally desirable and $0 \le p \le 1$, then $pA + (1-p)B$ is as desirable as $A$ and as $B$, and $pA + (1-p)C$ is as desirable as $pB + (1-p)C$.
+</li>
+<li><strong>Continuity, first version</strong> (<code>ContinuityPrinted</code>): If $A$ is better than $B$ and $B$ better than $C$, some $pA + (1-p)C$ with $0 \le p \le 1$ is as desirable as $C$.
+</li>
+<li><strong>Continuity, second version</strong> (<code>Continuity</code>): The same, with &quot;as desirable as $B$&quot;.
+</li>
+<li><strong>Strict substitution</strong> (<code>StrictSubstitution</code>): If $A$ is better than $B$ and $0 &lt; p \le 1$, then $pA + (1-p)C$ is better than $pB + (1-p)C$.
+</li>
+<li><strong>Utility function</strong> (<code>IsUtility</code>): $u(A) &gt; u(B)$ if and only if $A$ is better than $B$, and $u(pA + (1-p)B) = p\,u(A) + (1-p)\,u(B)$ for $0 \le p \le 1$.
+</li>
+<li><strong>Bargaining problem</strong> (<code>Problem</code>): A set $S \subset \mathbb{R}^2$ that is compact and convex, contains $(0,0)$, and contains a point with both coordinates positive.
+</li>
+<li><strong>Solution rule:</strong> A function $c$ that assigns a point of the plane to each bargaining problem. Three conditions on $c$ are named.
+</li>
+<li><strong>First condition</strong> (<code>Efficient</code>): $c(S) \in S$, and if $\alpha, \beta \in S$ with $\alpha_1 &lt; \beta_1$ and $\alpha_2 &lt; \beta_2$, then $\alpha \ne c(S)$.
+</li>
+<li><strong>Second condition</strong> (<code>Independent</code>): If $S \subseteq T$ and $c(T) \in S$, then $c(T) = c(S)$.
+</li>
+<li><strong>Third condition</strong> (<code>Symmetric</code>): For all $a, b &gt; 0$, if the set of points $(a u_1, b u_2)$ with $(u_1,u_2) \in S$ is symmetric in the diagonal, then $a\,c_1(S) = b\,c_2(S)$.
+</li>
+<li><strong>Product maximizer</strong> (<code>IsNashPoint</code>): A point $p \in S$ with $p_1, p_2 \ge 0$ such that $q_1 q_2 \le p_1 p_2$ for every $q \in S$ with $q_1, q_2 \ge 0$.
+</li>
+<li><strong>Bargaining over a game</strong> (<code>Problem.ofGame</code>): For a finite two-person game and a pair of actions $d$ that stands for no cooperation, $S$ is the convex hull of the gains over $d$. Its points are exactly the expected gains of joint lotteries over pairs of actions.
+</li>
+<li><strong>Barter game</strong> (<code>barter</code>): Bill owns goods worth (to Bill, to Jack): book $(2,4)$, whip $(2,2)$, ball $(2,1)$, bat $(2,2)$, box $(4,1)$. Jack owns pen $(10,1)$, toy $(4,1)$, knife $(6,2)$, hat $(2,2)$. Each chooses which of their goods to give away.
+</li>
+<li><strong>Money</strong> (<code>withMoney</code>): From a set $K$ of barter gains, money gives all points $(b_1 + t, b_2 - t)$ with $b \in K$ and $t$ real.
+</li>
+</ul>
+<h3>2. Main Formalized Statements</h3>
+<ul>
+<li><strong>Characterization</strong> (<code>nash_solution</code>): If $c$ satisfies the three conditions, then for every bargaining problem $S$ the point $c(S)$ is the product maximizer. For all $q \in S$ with $q_1, q_2 \ge 0$:
+</li>
+</ul>
+<div class="math-block">$$
+q_1 q_2 \le c_1(S)\, c_2(S), \qquad c(S) \in S, \quad c_1(S) \ge 0, \quad c_2(S) \ge 0.
+$$</div>
+<ul>
+<li><strong>Converse and uniqueness</strong> (<code>nashAssumptions_iff</code>, <code>existsUnique_solution</code>): The rule that selects the product maximizer satisfies the three conditions, so exactly one rule does.
+</li>
+<li><strong>Unique maximizer</strong> (<code>existsUnique_isNashPoint</code>): Every bargaining problem has exactly one product maximizer $p$. Both coordinates of $p$ are positive, and $q_1/p_1 + q_2/p_2 \le 2$ for every $q \in S$, including points with negative coordinates (<code>IsNashPoint.add_le_two</code>).
+</li>
+<li><strong>Scales</strong> (<code>symmetricFixed_not_sufficient</code>, <code>nashAssumptions_iff_scaleCovariant</code>): If the third condition is required only for $a = b = 1$, some rule satisfies all three and does not maximize the product on the triangle with vertices $(0,0)$, $(8,0)$, $(0,2)$. The third condition for all $a, b &gt; 0$ amounts to the one for $a = b = 1$ together with $c$ following every change of scale.
+</li>
+<li><strong>No utility, first case</strong> (<code>printed_not_sufficient</code>): On lotteries over three outcomes, a lexicographic preference satisfies the preference assumptions, the first version of continuity and strict substitution, and has no utility function.
+</li>
+<li><strong>No utility, second case</strong> (<code>corrected_not_sufficient</code>): On $[0,1]$, the preference that values only certainty satisfies the preference assumptions and the second version of continuity, and has no utility function.
+</li>
+<li><strong>Existence of utility</strong> (<code>exists_isUtility</code>): On a convex set, the preference assumptions, the second version of continuity and strict substitution give a utility function.
+</li>
+<li><strong>Uniqueness of utility</strong> (<code>IsUtility.exists_affine</code>): Two utility functions of one preference on a convex set satisfy $v = a u + b$ with $a &gt; 0$. If both vanish at a common anticipation, $b = 0$.
+</li>
+<li><strong>Barter</strong> (<code>billAndJack_solution</code>, <code>vertex_billAndJack</code>, <code>unique_deal</code>): Under the three conditions the solution is $(12, 5)$. It is a vertex of $S$, and the only lottery that reaches it is the certain deal of book, whip, ball and bat against pen, toy and knife.
+</li>
+<li><strong>Money</strong> (<code>money_solution</code>): Let $K$ be convex with $(0,0) \in K$, and let $m &gt; 0$ be the largest value of $b_1 + b_2$ on $K$, attained in $K$. If $S$ agrees in the first quadrant with the set that money gives from $K$, then $c(S) = (m/2, m/2)$, and every barter gain in $K$ from which money leads to $c(S)$ has total $m$.
+</li>
+</ul>
+<h3>3. Non-Vacuity and Soundness Checks</h3>
+<ul>
+<li>Some rule satisfies the three conditions, and on the barter problem it selects $(12,5)$ (<code>hypotheses_hold_together</code>). A set $S$ as in the money statement exists for every $K$ allowed there (<code>exists_money_problem</code>).
+</li>
+<li>The blind session checked the barter numbers by hand and by listing all 512 deals. Bill gains $20 - 8 = 12$ and Jack gains $9 - 4 = 5$. Every deal satisfies $5 u_1 + 12 u_2 \le 120$, with equality for this deal only.
+</li>
+<li>Without a point that has both coordinates positive, uniqueness fails: on the segment from $(0,0)$ to $(1,0)$ every point maximizes the product (<code>isNashPoint_segment</code>).
+</li>
+<li>The blind session pointed out that the first version of continuity is trivial, since $p = 0$ always works, and asked whether the source has a misprint there.
+</li>
+<li>It also pointed out that the third condition contains the change of utility scales, that the positive gain is easy to miss inside the definition of $S$, and that compactness of $S$ is assumed, not derived from the preferences.
+</li>
+<li>It found no false, vacuous or contradictory theorem.
+</li>
+<li>The listed results depend only on the standard axioms of Lean (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), as checked separately with <code>Check.lean</code>.
+</li>
+</ul>
+<h3>4. Comparison with the Paper</h3>
+<ul>
+<li>The three conditions are assumptions (6), (7) and (8) of p. 159, and the characterization is the main theorem proved there. The proof follows the paper: rescale the maximizer to $(1,1)$, bound the set by $u_1 + u_2 = 2$, enclose it in a square, then apply (6) and (8) to the square and (7) to the original set.
+</li>
+<li>The third condition for all $a, b &gt; 0$ renders the definition of a symmetric set on p. 159, where some pair of utility functions must display the symmetry.
+</li>
+<li>The first version of continuity is assumption (4) as printed on p. 156. The word $C$ at the end of its first sentence is a misprint for $B$, which gives the second version.
+</li>
+<li>Strict substitution is not in the paper. Without it, the claim on p. 157 that assumptions (1)-(5) give a utility function is false, even after the misprint is corrected.
+</li>
+<li>Compactness is an assumption in the paper as well (p. 158).
+</li>
+<li>The converse, that the product rule satisfies (6), (7) and (8), is not discussed in the paper.
+</li>
+</ul>
+<h3>5. Second blind reading</h3>
+<p>A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 3. It checked the examples by hand and compared all 512 deals of the barter example. It found no false or empty theorem. It added these remarks:</p>
+<ul>
+<li>The main theorem concerns rules defined on all bargaining problems, including sets with negative coordinates. Nothing is proved for rules on a smaller class of problems.
+</li>
+<li>The utility theory and the bargaining theorem are not joined. No theorem shows that the graph of a situation is compact or offers both individuals a gain. The paper assumes both.
+</li>
+<li>The barter construction asks for a single deal from which both individuals gain. A lottery between two deals would be a weaker condition.
+</li>
+<li>In the second counterexample to the utility assumptions, the corrected assumption (4) holds because no three anticipations are strictly ordered.
+</li>
+</ul></div>
+      </details>
+    </section>
+
+    <section id="verification">
+      <h2>Verification, Provenance &amp; Reproducibility</h2>
+      <div class="prov-card">
+        <h3>Audit Provenance &amp; AI Disclosure</h3>
+        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published version, Econometrica 18(2), 155–162, April 1950 (scanned PDF)</dd></div><div><dt>Audit date</dt><dd>2026-12-30</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6</dd></div><div><dt>Blind audit model</dt><dd>Claude Opus 5.6 (two separate sessions, neither given the paper)</dd></div><div><dt>Human semantic review</dt><dd>None yet. No human has reviewed this work.</dd></div><div><dt>Non-vacuity witness</dt><dd><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean#L1289" target="_blank" rel="noopener" title="Nas50b.hypotheses_hold_together"><code>Nas50b.hypotheses_hold_together</code> ↗</a> <span class="pill pill-proved" title="compiled · standard axioms · applies paper result">Verified</span> — Some rule satisfies (6), (7) and (8), and by the main theorem it selects (12, 5) for Bill and Jack.</dd></div><div><dt>Errata / author status</dt><dd>Found during formalization. Not reviewed by a human.</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
+      </div>
+      <p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)"><strong>GameTheoryLib structures &amp; theorems reused:</strong></p><div class="gtl-chips"><span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/MathlibExtras/Mixture.html#GameTheoryLib.MathlibExtras.mix" target="_blank" rel="noopener" title="GameTheoryLib.MathlibExtras.mix"><code>mix</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/TwoPlayer.html#GameTheoryLib.TwoPlayerGame" target="_blank" rel="noopener" title="GameTheoryLib.TwoPlayerGame"><code>GameTheoryLib.TwoPlayerGame</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span></div>
+      <details class="axiom-details">
+        <summary>
+          <span>View axiom evidence · InspectPaper.lean ▾</span>
+          <span class="pill pill-proved">Verified</span>
+        </summary>
+        <pre><code>Nas50b.PreferenceAssumptions — [Classical.choice, Quot.sound, propext]
+Nas50b.IsUtility — [Classical.choice, Quot.sound, propext]
+Nas50b.printed_not_sufficient — [Classical.choice, Quot.sound, propext]
+Nas50b.corrected_not_sufficient — [Classical.choice, Quot.sound, propext]
+Nas50b.exists_isUtility — [Classical.choice, Quot.sound, propext]
+Nas50b.IsUtility.exists_affine — [Classical.choice, Quot.sound, propext]
+Nas50b.utilityGraph_rescale — [Classical.choice, Quot.sound, propext]
+Nas50b.Problem — [Classical.choice, Quot.sound, propext]
+Nas50b.NashAssumptions — [Classical.choice, Quot.sound, propext]
+Nas50b.existsUnique_isNashPoint — [Classical.choice, Quot.sound, propext]
+Nas50b.IsNashPoint.add_le_two — [Classical.choice, Quot.sound, propext]
+Nas50b.NashAssumptions.square_eq — [Classical.choice, Quot.sound, propext]
+Nas50b.nash_solution — [Classical.choice, Quot.sound, propext]
+Nas50b.existsUnique_solution — [Classical.choice, Quot.sound, propext]
+Nas50b.symmetricFixed_not_sufficient — [Classical.choice, Quot.sound, propext]
+Nas50b.billAndJack_solution — [Classical.choice, Quot.sound, propext]
+Nas50b.money_solution — [Classical.choice, Quot.sound, propext]</code></pre>
+      </details>
+      <div class="repro-box">
+        <div class="repro-head">
+          <span>Reproduce locally (Lean v4.36.0 · GameTheoryLib d32707d1)</span>
+          <button type="button" class="copy-btn" data-copy="lake exe cache get          # download Mathlib binaries
+lake build --wfail          # build with warnings as errors
+lake env lean Check.lean    # print axioms of headline theorems">Copy commands</button>
+        </div>
+        <pre><code>lake exe cache get          # download Mathlib binaries
+lake build --wfail          # build with warnings as errors
+lake env lean Check.lean    # print axioms of headline theorems</code></pre>
+      </div>
+    </section>
+
+    <section id="references">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);margin-bottom:12px">
+        <h2 style="margin:0;border:0;padding-bottom:6px">References</h2>
+        <button type="button" class="top-btn" data-copy="@article{nash1950,
+  author  = {Nash, Jr., John F.},
+  title   = {{The Bargaining Problem}},
+  journal = {Econometrica},
+  volume  = {18},
+  number  = {2},
+  pages   = {155--162},
+  year    = {1950},
+  doi     = {10.2307/1907266},
+}
+
+@software{nash1950lean,
+  author  = {{Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor}},
+  title   = {{Lean 4 formalization of ``The Bargaining Problem&#39;&#39;}},
+  year    = {2026},
+  url     = {https://github.com/GameTheoryLib/papers},
+  license = {Apache-2.0},
+}
+
+@software{gametheorylib2026,
+  author  = {Hassan Munif and Anthony Couthures and Vineeth Varma and Samson Lasaulce},
+  title   = {{GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4}},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://gametheorylib.org},
+  doi     = {10.5281/zenodo.25460552},
+}">Copy BibTeX</button>
+      </div>
+      <ol class="references">
+        <li id="ref-gametheorylib"><span>[1]</span><span>Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. <em>GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4</em>. Version 0.1.0, commit d32707d1, 2026. <a href="https://doi.org/10.5281/zenodo.25460552" target="_blank" rel="noopener">doi:10.5281/zenodo.25460552</a>. <a href="https://github.com/GameTheoryLib/GameTheoryLib" target="_blank" rel="noopener">https://github.com/GameTheoryLib/GameTheoryLib</a>.</span></li>
+        <li id="ref-paper"><span>[2]</span><span>John F. Nash, Jr.. The Bargaining Problem. <em>Econometrica</em> 18(2), 155–162, 1950. <a href="https://doi.org/10.2307/1907266" target="_blank" rel="noopener">doi:10.2307/1907266</a>.</span></li>
+        <li id="ref-formalization"><span>[3]</span><span>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. <em>Lean 4 formalization of “The Bargaining Problem”</em>. <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">https://github.com/GameTheoryLib/papers</a>.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    document.getElementById('btn-print').onclick = () => window.print();
+    const themeEl = document.getElementById('theme');
+    if (themeEl) themeEl.onclick = () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    };
+
+    function typeset(el) {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+
+    function orderRows(rows, edges) {
+  const rowOf = new Map(rows.flatMap((row, r) => row.map(id => [id, r])))
+  const down = edges.filter(([u, v]) => rowOf.get(u) < rowOf.get(v))
+  const laneKey = (u, r) => 'lane ' + r + ' ' + u
+  const route = (u, v) => {
+    const stops = [u]
+    for (let r = rowOf.get(u) + 1; r < rowOf.get(v); r++) stops.push(laneKey(u, r))
+    return [...stops, v]
+  }
+  let best = rows.map(row => [...row])
+  const lanes = new Set(), above = new Map(), below = new Map()
+  const link = (map, a, b) => map.set(a, (map.get(a) ?? new Set()).add(b))
+  for (const [u, v] of down) {
+    const stops = route(u, v)
+    stops.slice(1).forEach((b, i) => {
+      if (b !== v && !lanes.has(b)) {
+        lanes.add(b)
+        best[rowOf.get(u) + 1 + i].push(b)
+      }
+      link(below, stops[i], b)
+      link(above, b, stops[i])
+    })
+  }
+  const places = row => new Map(row.map((id, i) => [id, (i + 0.5) / row.length]))
+  const crossings = order => {
+    let n = 0
+    for (let r = 1; r < order.length; r++) {
+      const at = places(order[r - 1])
+      const ends = order[r].map(id => [...(above.get(id) ?? [])].map(u => at.get(u)))
+      for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++) {
+        for (const a of ends[i]) for (const b of ends[j]) if (a > b) n++
+      }
+    }
+    return n
+  }
+  const order = best.map(row => [...row])
+  let least = Infinity
+  for (let sweep = 0; sweep < 12 && least; sweep++) {
+    const toEnd = sweep % 2 === 0
+    for (let k = 1; k < order.length; k++) {
+      const r = toEnd ? k : order.length - 1 - k
+      const at = places(order[toEnd ? r - 1 : r + 1]), own = places(order[r])
+      const mean = id => {
+        const xs = [...((toEnd ? above : below).get(id) ?? [])].map(x => at.get(x))
+        return xs.length ? xs.reduce((a, b) => a + b) / xs.length : own.get(id)
+      }
+      const key = new Map(order[r].map(id => [id, mean(id)]))
+      order[r].sort((a, b) => key.get(a) - key.get(b))
+    }
+    const n = crossings(order)
+    if (n < least) {
+      least = n
+      best = order.map(row => [...row])
+    }
+  }
+  return { rows: best, lanes, route }
+}
+    function lanePath(stops) {
+  const n = v => Math.round(v * 10) / 10
+  return stops.map(({ x, top, bottom }, i) => {
+    if (!i) return `M${n(x)} ${n(top)}V${n(bottom)}`
+    const from = stops[i - 1], middle = n((from.bottom + top) / 2)
+    return `C${n(from.x)} ${middle} ${n(x)} ${middle} ${n(x)} ${n(top)}V${n(bottom)}`
+  }).join('')
+}
+    function proofFigure() {
+      const section = document.getElementById('whole-paper');
+      const panel = document.getElementById('pc-proof');
+      const figure = document.getElementById('pc-figure');
+      const title = document.getElementById('pc-title');
+      const more = document.getElementById('pc-more');
+      const unfold = document.getElementById('pc-unfold');
+      const full = document.getElementById('pc-map');
+      const fullHref = full && full.getAttribute('href');
+      const pick = section.querySelector('.pc-pick'), map = pick.querySelector('.pc-map');
+      const nodes = [...map.querySelectorAll('[data-node-id]')], edges = [...map.querySelectorAll('[data-from]')];
+      const source = new Map(), rests = new Map(), foundations = new Set();
+      const collect = (el, isFoundation) => {
+        source.set(el.dataset.card, el);
+        rests.set(el.dataset.card, JSON.parse(el.dataset.rests));
+        if (isFoundation) foundations.add(el.dataset.card);
+      };
+      for (const el of document.querySelectorAll('.pc-list .pc-card')) collect(el, false);
+      for (const el of document.getElementById('pc-foundations').content.children) collect(el, true);
+      let current = null, whole = false, lean = false, near = null;
+      let cards = new Map(), lanes = new Map(), routes = [], perRow = 0;
+
+      // Level 0 is the chosen result. Every other card is just above the cards that use it, so arrows
+      // point down, and a full level sends the next cards further up.
+      function levels(goal) {
+        const order = [], seen = new Set();
+        (function visit(id) {
+          if (seen.has(id) || !rests.has(id)) return;
+          seen.add(id);
+          rests.get(id).forEach(visit);
+          order.push(id);
+        })(goal);
+        const depth = new Map(order.map(id => [id, 0]));
+        for (const id of order.slice().reverse()) {
+          for (const u of rests.get(id)) if (depth.has(u)) depth.set(u, Math.max(depth.get(u), depth.get(id) + 1));
+        }
+        const out = new Map(), count = [];
+        const users = id => order.filter(v => rests.get(v).includes(id));
+        for (const id of order.sort((a, b) => depth.get(a) - depth.get(b) || foundations.has(a) - foundations.has(b))) {
+          let d = Math.max(-1, ...users(id).map(v => out.get(v))) + 1;
+          while (count[d] >= perRow) d++;
+          count[d] = (count[d] ?? 0) + 1;
+          out.set(id, d);
+        }
+        return out;
+      }
+
+      // Scroll the map sideways to the chosen result, if it is not in view.
+      function centre() {
+        if (!current) return;
+        const n = nodes.find(n => n.dataset.nodeId === current).getBoundingClientRect(), m = map.getBoundingClientRect();
+        if (n.left < m.left || n.right > m.right) map.scrollLeft += n.left + n.width / 2 - m.left - m.width / 2;
+      }
+
+      // Light up a result and everything it rests on in the map. Without a result, show the map plain.
+      function light(all) {
+        const lit = new Set([...all.keys()].flatMap(id => [id, ...rests.get(id)]));
+        for (const n of nodes) {
+          const id = n.dataset.nodeId;
+          n.classList.toggle('is-dimmed', all.size > 0 && !lit.has(id));
+          n.classList.toggle('is-chosen', id === current);
+          if (!foundations.has(id)) n.setAttribute('aria-pressed', id === current);
+        }
+        for (const e of edges) {
+          e.classList.toggle('is-focused', all.has(e.dataset.to));
+          e.classList.toggle('is-dimmed', all.size > 0 && !all.has(e.dataset.to));
+        }
+        for (const a of pick.querySelectorAll('[data-proof]')) {
+          if (a.dataset.proof === current) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        }
+        if (full) full.href = fullHref + (current ? '#' + encodeURIComponent(current) : '');
+      }
+
+      // The last step only: the result and what it directly rests on. The whole proof on request.
+      const room = () => figure.clientWidth < 860 ? 2 : 3;
+      function build() {
+        perRow = room();
+        const all = levels(current), direct = rests.get(current);
+        const rows = [];
+        for (const [id, d] of all) if (whole || id === current || direct.includes(id)) (rows[d] ??= []).push(id);
+        const shown = new Set(rows.flat());
+        const edges = [...shown].flatMap(id => rests.get(id).filter(u => shown.has(u)).map(u => [u, id]));
+        const layout = orderRows(rows.filter(Boolean).reverse(), edges);
+        routes = edges.map(([u, v]) => layout.route(u, v));
+        cards = new Map();
+        lanes = new Map();
+        figure.replaceChildren();
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'pc-arrows');
+        svg.setAttribute('aria-hidden', 'true');
+        figure.append(svg);
+        for (const ids of layout.rows) {
+          const row = document.createElement('div');
+          row.className = 'pc-row';
+          for (const id of ids) {
+            if (layout.lanes.has(id)) {
+              const lane = document.createElement('span');
+              lane.className = 'pc-lane';
+              lanes.set(id, lane);
+              row.append(lane);
+              continue;
+            }
+            const card = source.get(id).cloneNode(true);
+            card.removeAttribute('id');
+            card.classList.toggle('pc-goal', id === current);
+            card.classList.toggle('pc-alone', ids.filter(x => !layout.lanes.has(x)).length === 1);
+            const details = card.querySelector('details');
+            if (details) details.open = lean;
+            // An arrow shows each link to a card in the figure, and a button the others.
+            const links = [...card.querySelectorAll('.pc-rests a')];
+            for (const a of links) a.classList.toggle('pc-drawn', shown.has(a.dataset.to));
+            card.querySelector('.pc-rests')?.classList.toggle('pc-drawn', links.every(a => shown.has(a.dataset.to)));
+            cards.set(id, card);
+            row.append(card);
+          }
+          figure.append(row);
+        }
+        title.textContent = 'Steps to ' + source.get(current).querySelector('h3').textContent;
+        const hidden = all.size - cards.size;
+        more.hidden = !whole && !hidden;
+        more.textContent = whole ? 'Show only the last step' : 'Show the whole proof (' + hidden + ' more)';
+        light(all);
+        near = null;
+        draw();
+        centre();
+      }
+
+      // An arrow goes straight down through the rows, in a lane where it passes one, and moves sideways
+      // only between them. So it never touches another card. It ends straight, so its head points down.
+      function draw() {
+        const svg = figure.querySelector('.pc-arrows');
+        if (!svg || getComputedStyle(svg).display === 'none') return;
+        const f = figure.getBoundingClientRect();
+        const box = id => (cards.get(id) ?? lanes.get(id)).getBoundingClientRect();
+        const middle = id => box(id).left + box(id).width / 2;
+        const band = id => (cards.get(id) ?? lanes.get(id)).parentElement.getBoundingClientRect();
+        // Spread the ends over the side of a card, in the order of where the arrows come from or go to.
+        const port = (id, other, others) => {
+          const ends = [...new Set(others)].sort((a, b) => middle(a) - middle(b));
+          return box(id).left + box(id).width * (ends.indexOf(other) + 1) / (ends.length + 1) - f.left;
+        };
+        const marker = (id, color) => '<marker id="' + id + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:' + color + ';stroke:none"/></marker>';
+        const drawn = routes.map(route => {
+          const u = route[0], v = route.at(-1), on = near === u || near === v;
+          const d = lanePath([
+            { x: port(u, route[1], routes.filter(r => r[0] === u).map(r => r[1])), top: box(u).bottom - f.top, bottom: band(u).bottom - f.top },
+            ...route.slice(1, -1).map(id => ({ x: middle(id) - f.left, top: band(id).top - f.top, bottom: band(id).bottom - f.top })),
+            { x: port(v, route.at(-2), routes.filter(r => r.at(-1) === v).map(r => r.at(-2))), top: band(v).top - f.top - 14, bottom: box(v).top - f.top - 1 },
+          ]);
+          return { on, path: '<path class="' + (on ? 'on' : near ? 'off' : '') + '" d="' + d + '" marker-end="url(#' + (on ? 'pc-tip-on' : 'pc-tip') + ')"/>' };
+        });
+        svg.innerHTML = '<defs>' + marker('pc-tip', 'var(--edge)') + marker('pc-tip-on', 'var(--accent)') + '</defs>' +
+          drawn.sort((a, b) => a.on - b.on).map(x => x.path).join('');
+      }
+
+      function point(id) {
+        if (id === near) return;
+        near = id;
+        for (const [other, card] of cards) {
+          card.classList.toggle('pc-near', !!id && (rests.get(id).includes(other) || rests.get(other).includes(id)));
+        }
+        draw();
+      }
+      const cardOf = e => e.target.closest?.('.pc-card')?.dataset.card ?? null;
+      figure.addEventListener('mouseover', e => point(cardOf(e)));
+      figure.addEventListener('mouseleave', () => point(null));
+      figure.addEventListener('focusin', e => point(cardOf(e)));
+      figure.addEventListener('focusout', e => { if (!figure.contains(e.relatedTarget)) point(null); });
+      figure.addEventListener('toggle', draw, true);
+
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      const reveal = el => el.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+      function show(id) {
+        if (!source.has(id) || foundations.has(id)) return false;
+        current = id;
+        whole = false;
+        panel.hidden = false;
+        build();
+        title.focus({ preventScroll: true });
+        reveal(panel);
+        return true;
+      }
+      function close() {
+        const node = nodes.find(n => n.dataset.nodeId === current);
+        current = null;
+        panel.hidden = true;
+        light(new Map());
+        if (node && !map.hidden) node.focus({ preventScroll: true });
+        reveal(pick);
+      }
+      const clear = () => { close(); history.pushState(null, '', location.pathname + location.search); };
+      const fromHash = () => {
+        let hash = location.hash;
+        try { hash = decodeURIComponent(hash); } catch {}
+        return hash.startsWith('#proof-') ? hash.slice(7) : null;
+      };
+      document.addEventListener('click', e => {
+        const a = e.target.closest?.('a[data-proof]');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !show(a.dataset.proof)) return;
+        e.preventDefault();
+        history.pushState(null, '', '#proof-' + encodeURIComponent(a.dataset.proof));
+      });
+      window.addEventListener('popstate', () => {
+        const id = fromHash();
+        if (id) show(id);
+        else if (!location.hash && current) close();
+      });
+      const choose = id => {
+        if (foundations.has(id)) {
+          const href = source.get(id).querySelector('a')?.getAttribute('href');
+          if (href) window.open(href, '_blank', 'noopener');
+        }
+        else if (id === current) clear();
+        else if (show(id)) history.pushState(null, '', '#proof-' + encodeURIComponent(id));
+      };
+      for (const n of nodes) {
+        n.addEventListener('click', () => choose(n.dataset.nodeId));
+        n.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          choose(n.dataset.nodeId);
+        });
+      }
+
+      // The map keeps its labels readable, so it scrolls sideways where the page is too narrow.
+      const svg = map.querySelector('svg'), width = +svg.getAttribute('width'), readable = width * 0.6538461538461539;
+      svg.style.minWidth = readable + 'px';
+      svg.style.maxWidth = width + 'px';
+      const views = [...pick.querySelectorAll('[data-view]')];
+      function view(name) {
+        pick.dataset.view = name;
+        map.hidden = name !== 'map';
+        pick.querySelector('ul').hidden = name === 'map';
+        for (const b of views) b.setAttribute('aria-pressed', b.dataset.view === name);
+        centre();
+      }
+      for (const b of views) b.onclick = () => view(b.dataset.view);
+      views[0].parentElement.hidden = false;
+      view('map');
+      map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2;
+      document.getElementById('pc-close').onclick = clear;
+      panel.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+      more.onclick = () => { whole = !whole; build(); };
+      unfold.onclick = () => {
+        lean = !lean;
+        unfold.textContent = lean ? 'Hide Lean' : 'Show Lean';
+        unfold.setAttribute('aria-pressed', lean);
+        for (const d of figure.querySelectorAll('details')) d.open = lean;
+      };
+
+      const linked = fromHash();
+      if (linked) show(linked);
+      new ResizeObserver(() => current && room() !== perRow ? build() : draw()).observe(figure);
+      document.fonts?.ready.then(draw);
+    }
+
+    for (const btn of document.querySelectorAll('[data-copy]')) {
+      btn.addEventListener('click', async () => {
+        const orig = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = orig, 1500); }
+        catch { btn.textContent = 'Copy failed'; }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      typeset(document.body);
+      typeset(document.getElementById('pc-foundations').content);
+      proofFigure();
+    });
+  })();
+  </script>
+</body>
+</html>

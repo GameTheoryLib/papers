@@ -1,0 +1,51 @@
+digraph blueprint {
+  rankdir=TB;
+  bgcolor="transparent";
+  graph [fontname="Helvetica", pad="0.25", nodesep="0.4", ranksep="0.55"];
+  node [fontname="Helvetica", fontsize="11", penwidth="1.6"];
+  edge [color="#6b6375", arrowsize="0.75", penwidth="1.2"];
+  subgraph cluster_gtl {
+    label="GameTheoryLib foundations";
+    style="rounded,filled"; color="#cbbbc8"; fillcolor="#faf7fc"; fontcolor="#4d227a"; fontsize="10";
+    "lib:GameTheoryLib.MathlibExtras.mix" [label="Mixture of two\\nlotteries", shape=box, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+    "lib:GameTheoryLib.TwoPlayerGame" [label="Two-player game", shape=box, style="filled", fillcolor="#f0eaf7", color="#4d227a", fontcolor="#321963"];
+  }
+  "pref" [label="Assumptions (1)-(3),\\n(5)", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "utility" [label="Utility function\\n(a), (b)", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "four_printed" [label="Assumption (4) as\\nprinted", shape=ellipse, style="filled", fillcolor="#fecdd3", color="#be123c", fontcolor="#6b0b22"];
+  "four_corrected" [label="Assumptions (1)-(5),\\n(4) corrected", shape=ellipse, style="filled", fillcolor="#fecdd3", color="#be123c", fontcolor="#6b0b22"];
+  "utility_exists" [label="Existence of utility\\n(repaired)", shape=ellipse, style="filled", fillcolor="#fde68a", color="#b45309", fontcolor="#5c2b06"];
+  "utility_unique" [label="Utility up to scale", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "graph_scale" [label="Graph of a situation", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "problem" [label="Bargaining problem", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "assumptions" [label="Assumptions (6)-(8)", shape=box, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "max_point" [label="Unique maximum of\\nthe product", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "line" [label="Supporting line", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "square" [label="The square of Figure\\n1", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "main" [label="Main theorem", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "consistent" [label="Exactly one rule", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "scales" [label="Role of the utility\\nscales", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "bill_jack" [label="Bill and Jack", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "money" [label="Bargaining with\\nmoney", shape=ellipse, style="filled", fillcolor="#9cec8b", color="#1a7f37", fontcolor="#0b3d1a"];
+  "continuity" [label="Continuity of the\\nvalue (p. 157)", shape=ellipse, style="filled,dashed", fillcolor="#f8fafc", color="#64748b", fontcolor="#475569"];
+  "assumptions" -> "scales";
+  "assumptions" -> "square";
+  "four_corrected" -> "utility_exists";
+  "four_printed" -> "utility_exists";
+  "graph_scale" -> "problem";
+  "lib:GameTheoryLib.MathlibExtras.mix" -> "bill_jack";
+  "lib:GameTheoryLib.TwoPlayerGame" -> "bill_jack";
+  "line" -> "main";
+  "main" -> "bill_jack";
+  "main" -> "consistent";
+  "main" -> "money";
+  "max_point" -> "line";
+  "pref" -> "utility";
+  "problem" -> "assumptions";
+  "problem" -> "max_point";
+  "square" -> "main";
+  "utility" -> "four_corrected";
+  "utility" -> "four_printed";
+  "utility" -> "utility_unique";
+  "utility_unique" -> "graph_scale";
+}

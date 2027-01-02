@@ -1,0 +1,414 @@
+{
+  "key": "Nas50b",
+  "title": "The Bargaining Problem",
+  "formalizer": "Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor",
+  "lean": "4.36.0",
+  "gtlRev": "d32707d1d36495082b8388e0cd2d75fbe4925cc1",
+  "checkFile": "Check.lean",
+  "gtlDocsBase": "https://gametheorylib.org/docs/",
+  "gtlBlueprintBase": "https://gametheorylib.org/blueprint/",
+  "paper": {
+    "title": "The Bargaining Problem",
+    "authors": [
+      "John F. Nash, Jr."
+    ],
+    "journal": "Econometrica",
+    "volume": 18,
+    "number": 2,
+    "pages": "155–162",
+    "year": 1950,
+    "doi": "10.2307/1907266"
+  },
+  "libraryNodes": [
+    {
+      "id": "GameTheoryLib.TwoPlayerGame",
+      "label": "Two-player game",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.TwoPlayer",
+      "summary": "A strategic game with two players and a payoff for each pair of actions."
+    },
+    {
+      "id": "GameTheoryLib.MathlibExtras.mix",
+      "label": "Mixture of two lotteries",
+      "kind": "definition",
+      "module": "GameTheoryLib.MathlibExtras.Mixture",
+      "summary": "The lottery that follows one of two lotteries with probabilities $1-s$ and $s$."
+    }
+  ],
+  "results": [
+    {
+      "id": "pref",
+      "label": "Assumptions (1)-(3), (5)",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Nas50b.PreferenceAssumptions",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 51,
+      "summary": "One individual compares anticipations by a total and transitive relation that respects mixtures of equally desirable anticipations.",
+      "statement": "Let $K$ be a convex set of anticipations. The relation \"at least as desirable as\" is total and transitive on $K$. If $A$ and $B$ are equally desirable and $0 \\le p \\le 1$, then $pA + (1-p)B$ is as desirable as either, and $pA + (1-p)C$ is as desirable as $pB + (1-p)C$ for every $C$."
+    },
+    {
+      "id": "utility",
+      "label": "Utility function (a), (b)",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Nas50b.IsUtility",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 81,
+      "summary": "A function $u$ that represents the preference and is linear in probabilities.",
+      "statement": "(a) $u(A) > u(B)$ if and only if $A$ is better than $B$. (b) $u(pA + (1-p)B) = p\\,u(A) + (1-p)\\,u(B)$ for $0 \\le p \\le 1$.",
+      "dependsOn": [
+        "pref"
+      ]
+    },
+    {
+      "id": "four_printed",
+      "label": "Assumption (4) as printed",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "Nas50b.printed_not_sufficient",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 137,
+      "summary": "With (4) as printed, a lexicographic preference satisfies (1)-(5) and has no utility function. The last word of its first sentence should be $B$, not $C$.",
+      "statement": "On lotteries $(x,y)$ over three outcomes, order first by $x$ and then by $y$. This preference satisfies (1), (2), (3), (5), the strict form of (5), and (4) as printed. It has no utility function with properties (a) and (b).",
+      "dependsOn": [
+        "pref",
+        "utility"
+      ]
+    },
+    {
+      "id": "four_corrected",
+      "label": "Assumptions (1)-(5), (4) corrected",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "Nas50b.corrected_not_sufficient",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 196,
+      "summary": "Even with the misprint in (4) corrected, assumptions (1)-(5) do not give a utility function.",
+      "statement": "On lotteries over a good and a bad outcome, given by the probability $x \\in [0,1]$ of the good one, let $x = 1$ be better than every $x < 1$, and let all $x < 1$ be equally desirable. Then (1), (2), (3), (5) and the corrected (4) hold, and no utility function with properties (a) and (b) exists.",
+      "dependsOn": [
+        "pref",
+        "utility"
+      ]
+    },
+    {
+      "id": "utility_exists",
+      "label": "Existence of utility (repaired)",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Nas50b.exists_isUtility",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 419,
+      "summary": "With (4) corrected and the strict form of (5) added, a utility function exists.",
+      "statement": "Assume (1), (2), (3), (5), the corrected (4), and: if $A$ is better than $B$ and $0 < p \\le 1$, then $pA + (1-p)C$ is better than $pB + (1-p)C$. Then a function $u$ with properties (a) and (b) exists.",
+      "dependsOn": [
+        "four_printed",
+        "four_corrected"
+      ]
+    },
+    {
+      "id": "utility_unique",
+      "label": "Utility up to scale",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.IsUtility.exists_affine",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 477,
+      "summary": "Two utility functions of the same preference satisfy $v = au + b$ with $a > 0$. If both vanish at the anticipation of no cooperation, then $b = 0$.",
+      "statement": "If $u$ and $v$ have properties (a) and (b) for the same preference on a convex set, then $v = au + b$ for some $a > 0$ and $b$. Conversely every such $au + b$ is a utility function.",
+      "dependsOn": [
+        "utility"
+      ]
+    },
+    {
+      "id": "graph_scale",
+      "label": "Graph of a situation",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.utilityGraph_rescale",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 595,
+      "summary": "The graph of a situation is determined up to a change of the two utility scales, and it is convex.",
+      "statement": "Let all utility functions vanish at the anticipation of no cooperation. If $(u_1,u_2)$ and $(v_1,v_2)$ are utility functions of the same two individuals, the graph for $(v_1,v_2)$ is the graph for $(u_1,u_2)$ with coordinates multiplied by some $a, b > 0$. The graph is convex (`convex_utilityGraph`).",
+      "dependsOn": [
+        "utility_unique"
+      ]
+    },
+    {
+      "id": "problem",
+      "label": "Bargaining problem",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Nas50b.Problem",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 548,
+      "summary": "A compact convex set of utility pairs that contains the origin and offers both individuals a gain.",
+      "statement": "A set $S \\subset \\mathbb{R}^2$ that is compact and convex, contains $(0,0)$, and contains a point $(u_1,u_2)$ with $u_1 > 0$ and $u_2 > 0$.",
+      "dependsOn": [
+        "graph_scale"
+      ]
+    },
+    {
+      "id": "assumptions",
+      "label": "Assumptions (6)-(8)",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Nas50b.NashAssumptions",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 581,
+      "summary": "Conditions on a rule $c$ that assigns to each bargaining problem $S$ a point $c(S) \\in S$.",
+      "statement": "$c(S) \\in S$. (6) If $\\alpha, \\beta \\in S$ and $\\beta$ is larger than $\\alpha$ in both coordinates, then $\\alpha \\ne c(S)$. (7) If $S \\subseteq T$ and $c(T) \\in S$, then $c(T) = c(S)$. (8) If $a, b > 0$ and the set $\\{(a u_1, b u_2) : (u_1,u_2) \\in S\\}$ is symmetric in the diagonal, then $a\\,c_1(S) = b\\,c_2(S)$.",
+      "dependsOn": [
+        "problem"
+      ]
+    },
+    {
+      "id": "max_point",
+      "label": "Unique maximum of the product",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.existsUnique_isNashPoint",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 742,
+      "summary": "The product $u_1 u_2$ has exactly one maximizer in the first quadrant part of $S$.",
+      "statement": "For every bargaining problem $S$ there is exactly one point of $S \\cap \\{u_1 \\ge 0, u_2 \\ge 0\\}$ where $u_1 u_2$ is largest over that set.",
+      "dependsOn": [
+        "problem"
+      ]
+    },
+    {
+      "id": "line",
+      "label": "Supporting line",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.IsNashPoint.add_le_two",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 748,
+      "summary": "In the scales where the maximizer is $(1,1)$, all of $S$ satisfies $u_1 + u_2 \\le 2$.",
+      "statement": "If $p$ maximizes $u_1 u_2$ over the first quadrant part of $S$, then $q_1/p_1 + q_2/p_2 \\le 2$ for every $q \\in S$.",
+      "dependsOn": [
+        "max_point"
+      ]
+    },
+    {
+      "id": "square",
+      "label": "The square of Figure 1",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.NashAssumptions.square_eq",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 833,
+      "summary": "On a square with one side on $u_1 + u_2 = 2$ and axis $u_1 = u_2$, assumptions (6) and (8) leave only $(1,1)$.",
+      "statement": "Let $x, y > 0$, and let $T$ be the square with one side on $u_1 + u_2 = 2$ that is symmetric in $u_1 = u_2$, with its coordinates multiplied by $x$ and $y$. Then (6) and (8) give $c(T) = (x, y)$.",
+      "dependsOn": [
+        "assumptions"
+      ]
+    },
+    {
+      "id": "main",
+      "label": "Main theorem",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.nash_solution",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 865,
+      "summary": "Under (6), (7) and (8), the solution is the point of the first quadrant where $u_1 u_2$ is largest.",
+      "statement": "If a rule $c$ satisfies (6), (7) and (8), then for every bargaining problem $S$ the point $c(S)$ lies in $S$, has nonnegative coordinates, and satisfies $q_1 q_2 \\le c_1(S)\\,c_2(S)$ for all $q \\in S$ with $q_1, q_2 \\ge 0$.",
+      "dependsOn": [
+        "max_point",
+        "line",
+        "square"
+      ]
+    },
+    {
+      "id": "consistent",
+      "label": "Exactly one rule",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.existsUnique_solution",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 920,
+      "summary": "The rule that maximizes the product satisfies (6), (7) and (8), so exactly one rule does.",
+      "statement": "A rule $c$ satisfies (6), (7) and (8) if and only if $c(S)$ maximizes $u_1 u_2$ over the first quadrant part of $S$ for every $S$. Exactly one such rule exists.",
+      "dependsOn": [
+        "main"
+      ]
+    },
+    {
+      "id": "scales",
+      "label": "Role of the utility scales",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.symmetricFixed_not_sufficient",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 1013,
+      "summary": "If (8) is read for one fixed pair of utility functions only, the theorem fails.",
+      "statement": "The rule that minimizes $e^{-u_1} + e^{-u_2}$ satisfies (6), (7) and (8) for the given pair $u_1, u_2$, but on the triangle with vertices $(0,0), (8,0), (0,2)$ it does not maximize $u_1 u_2$. Adding covariance under changes of scale gives back the assumptions of the paper (`nashAssumptions_iff_scaleCovariant`).",
+      "dependsOn": [
+        "assumptions"
+      ]
+    },
+    {
+      "id": "bill_jack",
+      "label": "Bill and Jack",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.billAndJack_solution",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 1168,
+      "summary": "Bill gains 12 and Jack gains 5, at a vertex of the set and from one deal only.",
+      "statement": "For the barter of the table on p. 161, every rule with (6), (7) and (8) selects $(12, 5)$. This point is a vertex of the set (`vertex_billAndJack`), and the only lottery over deals that reaches it is the certain deal: book, whip, ball and bat against pen, toy and knife (`unique_deal`).",
+      "dependsOn": [
+        "main"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.TwoPlayerGame",
+        "GameTheoryLib.MathlibExtras.mix"
+      ]
+    },
+    {
+      "id": "money",
+      "label": "Bargaining with money",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Nas50b.money_solution",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 1239,
+      "summary": "With money as utility, both bargainers get the same money profit.",
+      "statement": "Let $K$ be a convex set of barter gains with $(0,0) \\in K$ and largest total gain $m > 0$. If $S$ agrees in the first quadrant with the set reached from $K$ by money payments, this part of $S$ is the triangle $u_1, u_2 \\ge 0$, $u_1 + u_2 \\le m$. Then $c(S) = (m/2, m/2)$, and every barter deal used to reach it has total gain $m$.",
+      "dependsOn": [
+        "main"
+      ]
+    },
+    {
+      "id": "continuity",
+      "label": "Continuity of the value (p. 157)",
+      "kind": "theorem",
+      "status": "out_of_scope",
+      "leanDecl": null,
+      "file": null,
+      "line": null,
+      "summary": "The remark that the value of a game should depend continuously on its description is a viewpoint, stated without proof.",
+      "statement": "The value of a game should depend continuously on the quantities that describe the game."
+    }
+  ],
+  "errata": [
+    {
+      "id": "misprint-4",
+      "kind": "counterexample",
+      "title": "Assumption (4) is misprinted and asks for nothing",
+      "paperRef": "Assumption (4), p. 156",
+      "resultId": "four_printed",
+      "leanDecl": "Nas50b.printed_not_sufficient",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 137,
+      "printed": "If $A$ is better than $B$ and $B$ better than $C$, some probability combination of $A$ and $C$ is as desirable as $C$.",
+      "issue": "Probability $0$ of $A$ always gives $C$ itself, so the assumption holds for every preference. The claim on p. 157 that (1)-(5) give a utility function then fails.",
+      "counterexample": "On lotteries $(x,y)$ over three outcomes, order first by $x$, then by $y$. All five assumptions hold as printed. A utility function would need $u(p,0) > u(0,1) > u(0,0)$ for every $p \\in (0,1]$. By linearity $u(p,0) = p\\,u(1,0) + (1-p)\\,u(0,0)$, and this equals $u(0,1)$ for $p = \\frac{u(0,1)-u(0,0)}{u(1,0)-u(0,0)} \\in (0,1)$, a contradiction.",
+      "latexFix": "In assumption (4), replace the end of the first sentence by \"which is just as desirable as $B$.\"",
+      "leanSnippet": "theorem printed_not_sufficient :\n    PreferenceAssumptions threeOutcomes Lexicographic ∧\n      ContinuityPrinted threeOutcomes Lexicographic ∧\n      StrictSubstitution threeOutcomes Lexicographic ∧\n      ¬ ∃ u, IsUtility threeOutcomes Lexicographic u"
+    },
+    {
+      "id": "strict-5",
+      "kind": "counterexample",
+      "title": "Assumptions (1)-(5) do not give a utility function, even with (4) corrected",
+      "paperRef": "Assumptions (1)-(5) and the claim on p. 157",
+      "resultId": "four_corrected",
+      "leanDecl": "Nas50b.corrected_not_sufficient",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 196,
+      "printed": "Assumptions (1)-(5) suffice for a utility function with properties (a) and (b).",
+      "issue": "Assumption (5) covers only equally desirable anticipations, and (4) says nothing when there are only two levels of desirability. The main theorem takes utilities as given, so it is not affected.",
+      "counterexample": "On lotteries given by the probability $x \\in [0,1]$ of a good outcome, let $x = 1$ be better than all $x < 1$, and all $x < 1$ equally desirable. The assumptions hold. Property (a) gives $u(1) > u(0) = u(1/2)$, but (b) gives $u(1/2) = \\frac{1}{2}u(1) + \\frac{1}{2}u(0) > u(0)$.",
+      "latexFix": "Add to assumption (5): \"If $A$ is better than $B$ and $0 < p \\le 1$, then $pA + (1-p)C$ is better than $pB + (1-p)C$.\"",
+      "leanSnippet": "theorem corrected_not_sufficient :\n    PreferenceAssumptions (Icc (0 : ℝ) 1) OnlyCertainty ∧\n      Continuity (Icc (0 : ℝ) 1) OnlyCertainty ∧\n      ¬ ∃ u, IsUtility (Icc (0 : ℝ) 1) OnlyCertainty u"
+    },
+    {
+      "id": "repair",
+      "kind": "fixed",
+      "title": "A utility function exists after both repairs",
+      "paperRef": "Claim on p. 157",
+      "resultId": "utility_exists",
+      "leanDecl": "Nas50b.exists_isUtility",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 419,
+      "printed": "Assumptions (1)-(5) suffice for a utility function with properties (a) and (b).",
+      "issue": "The claim holds once the misprint in (4) is corrected and the strict form of (5) is added. The two counterexamples show that neither change can be dropped.",
+      "latexFix": "Apply both corrections above. The sentence on p. 157 can then stay as it is.",
+      "leanSnippet": "theorem exists_isUtility (hK : Convex ℝ K) (h : PreferenceAssumptions K R)\n    (h4 : Continuity K R) (h5 : StrictSubstitution K R) : ∃ u, IsUtility K R u"
+    },
+    {
+      "id": "consistency",
+      "kind": "omitted_case",
+      "title": "The paper does not check that a rule with (6), (7) and (8) exists",
+      "paperRef": "Main theorem, p. 159",
+      "resultId": "consistent",
+      "leanDecl": "Nas50b.existsUnique_solution",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 920,
+      "printed": "The paper shows that (6), (7) and (8) force the solution to maximize the product.",
+      "issue": "It does not show that the rule which maximizes the product satisfies (6), (7) and (8). It does, so the assumptions are consistent and describe exactly one rule.",
+      "latexFix": "After the proof, add: \"Conversely, the rule that selects the point of maximum $u_1 u_2$ satisfies (6), (7) and (8).\"",
+      "leanSnippet": "theorem nashAssumptions_iff :\n    NashAssumptions c ↔ ∀ S : Problem, IsNashPoint S.carrier (c S)\n\ntheorem existsUnique_solution : ∃! c : Problem → ℝ × ℝ, NashAssumptions c"
+    }
+  ],
+  "modelingAssumptions": [
+    {
+      "scope": "Gain for both",
+      "paper": "Stated on p. 158 as a restriction of the theory, but not repeated where $S$ is introduced on p. 159.",
+      "lean": "Part of the definition of a bargaining problem (`Problem.gain`).",
+      "boundary": "Needed: on the segment from $(0,0)$ to $(1,0)$ every point maximizes $u_1 u_2$ (`isNashPoint_segment`)."
+    },
+    {
+      "scope": "Utility scales in (8)",
+      "paper": "$S$ is symmetric when some pair of utility functions displays the symmetry, and (8) refers to that pair.",
+      "lean": "Assumption (8) is stated for all pairs $a u_1, b u_2$ with $a, b > 0$ (`Symmetric`).",
+      "boundary": "For one fixed pair only, the theorem is false (`symmetricFixed_not_sufficient`). With covariance under scale changes added, the two versions agree."
+    },
+    {
+      "scope": "Solution as a rule on sets",
+      "paper": "$c(S)$ is a point of the set $S$, and anticipations with equal utilities are identified.",
+      "lean": "A function from bargaining problems to points of the plane, with $c(S) \\in S$ as an explicit condition (`Efficient.mem`).",
+      "boundary": "The rule must be defined on all bargaining problems, because the proof uses an auxiliary square."
+    },
+    {
+      "scope": "Anticipations",
+      "paper": "States of expectation that can be mixed as $pA + (1-p)B$.",
+      "lean": "Points of a convex set in a real vector space.",
+      "boundary": "Covers lotteries over outcomes. Used only in the utility theory part."
+    },
+    {
+      "scope": "Barter",
+      "paper": "Each individual can give away goods, and probability combinations of agreements are available.",
+      "lean": "A two-person game (`barter`) where each player chooses the goods to give, with all lotteries over pairs of choices.",
+      "boundary": "Goods are not divisible except through lotteries."
+    },
+    {
+      "scope": "Money",
+      "paper": "Utility and money are equated, and Figure 3 shows an unbounded strip.",
+      "lean": "$S$ is a compact set that agrees with the strip in the first quadrant.",
+      "boundary": "The strip is not compact. Such a set $S$ exists for every barter set (`exists_money_problem`). The remark that money must change hands is not formalized."
+    }
+  ],
+  "blindAuditProtocol": "Sections 1-3 were written from the reading of a separate Claude Opus 5.6 session that saw only the Lean code, with comments removed and telling names replaced, and not the paper. The formalizing agent edited them into the notation of the paper and wrote Section 4, which compares the result with the paper. The blinding is imperfect: the content makes the subject recognizable, and the prompt of that session mentioned the numbers of the barter example. No human has checked either part. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.",
+  "provenance": {
+    "auditDate": "2026-12-30",
+    "paperVersion": "Published version, Econometrica 18(2), 155–162, April 1950 (scanned PDF)",
+    "formalizerModel": "Claude Opus 5.6",
+    "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
+    "humanReviewedBy": "None yet. No human has reviewed this work.",
+    "nonVacuityWitness": {
+      "leanDecl": "Nas50b.hypotheses_hold_together",
+      "file": "papers/Nas50b/Nas50b.lean",
+      "line": 1289,
+      "note": "Some rule satisfies (6), (7) and (8), and by the main theorem it selects (12, 5) for Bill and Jack."
+    },
+    "errataStatus": "Found during formalization. Not reviewed by a human.",
+    "license": "Apache-2.0"
+  },
+  "repo": "https://github.com/GameTheoryLib/papers",
+  "commit": "main",
+  "graphUrl": "https://gametheorylib.org/papers/Nas50b/dep_graph.html",
+  "reportUrl": "https://gametheorylib.org/papers/Nas50b/AUDIT_REPORT.html",
+  "pdfUrl": "AUDIT_REPORT.pdf"
+}

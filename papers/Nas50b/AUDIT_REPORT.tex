@@ -1,0 +1,461 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=bpPlum,citecolor=bpPlum,urlcolor=bpAccent]{hyperref}
+
+\definecolor{bpPlum}{HTML}{4D227A}
+\definecolor{bpAccent}{HTML}{9C1963}
+\definecolor{bpMuted}{HTML}{524B5C}
+\definecolor{bpEdge}{HTML}{6B6375}
+\definecolor{bpRowAlt}{HTML}{FAF7FC}
+\definecolor{bpProvedFill}{HTML}{9CEC8B}
+\definecolor{bpProvedBg}{HTML}{EAF7F0}
+\definecolor{bpProvedStroke}{HTML}{1A7F37}
+\definecolor{bpStrengthBg}{HTML}{E6F7F5}
+\definecolor{bpStrengthStroke}{HTML}{0F766E}
+\definecolor{bpFixedFill}{HTML}{FDE68A}
+\definecolor{bpFixedStroke}{HTML}{B45309}
+\definecolor{bpFixedBg}{HTML}{FEF9E7}
+\definecolor{bpCounterFill}{HTML}{FECDD3}
+\definecolor{bpCounterStroke}{HTML}{BE123C}
+\definecolor{bpCounterBg}{HTML}{FFF1F4}
+\definecolor{bpScopeFill}{HTML}{F4F6F8}
+\definecolor{bpScopeStroke}{HTML}{64748B}
+\definecolor{bpLibFill}{HTML}{F0EAF7}
+\definecolor{bpLibStroke}{HTML}{4D227A}
+
+\newcommand{\bppill}[3]{%
+  \tcbox[on line, colback=#1, colframe=#2!65!white, boxrule=0.5pt, arc=6pt,
+         left=5pt, right=5pt, top=1.5pt, bottom=1.5pt, boxsep=0pt,
+         fontupper=\sffamily\scriptsize\bfseries\color{#2}]{#3}%
+}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{\medskipamount}
+
+\title{\vspace{-1.3cm}{\small\sffamily\bfseries\color{bpPlum} GAMETHEORYLIB $\cdot$ FORMALIZATION AUDIT REPORT}\\[5pt]
+\textbf{The Bargaining Problem}}
+\author{John F. Nash, Jr.\\{\small\emph{Econometrica, 18(2), 155--162, (1950)}}}
+\date{\small Formalized by: Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor\\[2pt]
+Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Lean Axiom Check and Paper Status}]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\textbf{Axiom audit:} & Verified $\cdot$ 17/17 results checked $\cdot$ only standard axioms (InspectPaper.lean) \\
+\textbf{Scorecard:} & 14 proved as stated $\cdot$ 1 proved (fixed) $\cdot$ 2 counterexamples $\cdot$ 1 out of scope \\
+\textbf{Findings:} & 3 discrepancies $\cdot$ 1 routine case completed \\
+\textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{d32707d1}) \\
+\textbf{Paper edition:} & Published version, Econometrica 18(2), 155--162, April 1950 (scanned PDF)~\cite{paper} (audited 2026-12-30) \\
+\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
+\textbf{Human review:} & None yet. No human has reviewed this work. \\
+\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L1289}{\texttt{Nas50b.\allowbreak hypotheses\_\allowbreak hold\_\allowbreak together}} (Verified) --- Some rule satisfies (6), (7) and (8), and by the main theorem it selects (12, 5) for Bill and Jack. \\
+\textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Found during formalization. Not reviewed by a human. \\
+\textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Nas50b/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Nas50b/AUDIT_REPORT.html}{Interactive HTML Report} \\
+\textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
+\textbf{Paper DOI:} & \href{https://doi.org/10.2307/1907266}{\texttt{10.2307/1907266}} \\
+\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})} $\cdot$ \hyperref[sec:references]{References (p.~\pageref{sec:references})}} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\section*{Dependency Graph (Classical Lean Blueprint)}\label{sec:graph}
+\begin{center}
+\resizebox{0.94\linewidth}{!}{%
+\begin{tikzpicture}[
+  >={Stealth[length=2.4mm, width=1.8mm, inset=0.75mm]},
+  bpdef/.style={rectangle, rounded corners=3pt, draw, line width=0.95pt, align=center, font=\sffamily\scriptsize\bfseries, inner sep=4.5pt, minimum height=0.72cm},
+  bpthm/.style={ellipse, draw, line width=0.95pt, align=center, font=\sffamily\scriptsize\bfseries, inner sep=3pt, minimum height=0.76cm},
+  bpedge/.style={->, draw=bpEdge, line width=0.75pt}
+]
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n0) at (4.98,17.98) {Assumptions (1)-(3),\\(5)};
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n1) at (7.12,15.85) {Utility function (a),\\(b)};
+  \node[bpthm, fill=bpCounterFill, draw=bpCounterStroke] (n2) at (2.44,13.71) {Assumption (4) as\\printed};
+  \node[bpthm, fill=bpCounterFill, draw=bpCounterStroke] (n3) at (6.96,13.71) {Assumptions (1)-(5),\\(4) corrected};
+  \node[bpthm, fill=bpFixedFill, draw=bpFixedStroke] (n4) at (9.50,11.52) {Existence of utility\\(repaired)};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n5) at (11.64,13.71) {Utility up to scale};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n6) at (4.73,11.52) {Graph of a situation};
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n7) at (7.12,9.44) {Bargaining problem};
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n8) at (4.98,7.37) {Assumptions (6)-(8)};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n9) at (9.27,7.37) {Unique maximum of\\the product};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n10) at (7.20,5.17) {Supporting line};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n11) at (2.84,5.17) {The square of Figure\\1};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n12) at (7.12,3.10) {Main theorem};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n13) at (3.32,1.02) {Exactly one rule};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n14) at (11.48,5.17) {Role of the utility\\scales};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n15) at (11.16,1.02) {Bill and Jack};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n16) at (7.36,1.02) {Bargaining with\\money};
+  \node[bpthm, fill=bpScopeFill, draw=bpScopeStroke, dashed] (n17) at (9.35,17.98) {Continuity of the\\value (p. 157)};
+  \node[bpdef, fill=bpLibFill, draw=bpLibStroke] (n18) at (5.29,20.12) {Mixture of two\\lotteries};
+  \node[bpdef, fill=bpLibFill, draw=bpLibStroke] (n19) at (8.86,20.12) {Two-player game};
+  \draw[bpedge] (n8) -- (n14);
+  \draw[bpedge] (n8) -- (n11);
+  \draw[bpedge] (n3) -- (n4);
+  \draw[bpedge] (n2) -- (n4);
+  \draw[bpedge] (n6) -- (n7);
+  \draw[bpedge] (n18) -- (n15);
+  \draw[bpedge] (n19) -- (n15);
+  \draw[bpedge] (n10) -- (n12);
+  \draw[bpedge] (n12) -- (n15);
+  \draw[bpedge] (n12) -- (n13);
+  \draw[bpedge] (n12) -- (n16);
+  \draw[bpedge] (n9) -- (n10);
+  \draw[bpedge] (n0) -- (n1);
+  \draw[bpedge] (n7) -- (n8);
+  \draw[bpedge] (n7) -- (n9);
+  \draw[bpedge] (n11) -- (n12);
+  \draw[bpedge] (n1) -- (n3);
+  \draw[bpedge] (n1) -- (n2);
+  \draw[bpedge] (n1) -- (n5);
+  \draw[bpedge] (n5) -- (n6);
+\end{tikzpicture}%
+}
+\par\smallskip\nopagebreak
+% Visual classical blueprint legend (two crisp aligned rows)
+\begin{tikzpicture}[baseline=-0.5ex, font=\sffamily\scriptsize]
+  \node[rectangle, rounded corners=1.5pt, draw=bpScopeStroke, fill=bpScopeFill, minimum width=0.55cm, minimum height=0.28cm] (l1) at (0,0) {};
+  \node[right=3pt of l1, text=bpMuted] {Definition};
+  \node[ellipse, draw=bpScopeStroke, fill=bpScopeFill, minimum width=0.6cm, minimum height=0.3cm] (l2) at (3.4,0) {};
+  \node[right=3pt of l2, text=bpMuted] {Theorem / Lemma};
+  \node[rectangle, rounded corners=1.5pt, draw=bpLibStroke, fill=bpLibFill, minimum width=0.55cm, minimum height=0.28cm] (l7) at (7.4,0) {};
+  \node[right=3pt of l7, text=bpMuted] {GameTheoryLib foundation};
+  \node[ellipse, draw=bpProvedStroke, fill=bpProvedFill, minimum width=0.55cm, minimum height=0.28cm] (l3) at (0,-0.55) {};
+  \node[right=3pt of l3, text=bpMuted] {Proved};
+  \node[ellipse, draw=bpFixedStroke, fill=bpFixedFill, minimum width=0.55cm, minimum height=0.28cm] (l4) at (3.4,-0.55) {};
+  \node[right=3pt of l4, text=bpMuted] {Fixed};
+  \node[ellipse, draw=bpCounterStroke, fill=bpCounterFill, minimum width=0.55cm, minimum height=0.28cm] (l5) at (7.4,-0.55) {};
+  \node[right=3pt of l5, text=bpMuted] {Counterexample};
+  \node[ellipse, draw=bpScopeStroke, fill=bpScopeFill, dashed, minimum width=0.55cm, minimum height=0.28cm] (l6) at (11.2,-0.55) {};
+  \node[right=3pt of l6, text=bpMuted] {Out of scope};
+\end{tikzpicture}
+\end{center}
+
+\Needspace{0.3\textheight}
+\section*{Summary of Paper Results}\label{sec:map}
+{\small\color{bpMuted} The authors classify the listed results. Parenthesized names link to the corresponding Lean declarations. Some results link to a finding that explains them.}
+
+\medskip
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-6.1cm-4\tabcolsep\relax}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Status} & \textbf{\sffamily Mathematical summary} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leavevmode\phantomsection\label{result:1}\textbf{Assumptions (1)-(3), (5)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L51}{\texttt{Nas50b.\allowbreak Preference\allowbreak Assumptions}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & One individual compares anticipations by a total and transitive relation that respects mixtures of equally desirable anticipations. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:2}\textbf{Utility function (a), (b)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L81}{\texttt{Nas50b.\allowbreak Is\allowbreak Utility}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A function $u$ that represents the preference and is linear in probabilities. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:3}\textbf{Assumption (4) as printed}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L137}{\texttt{Nas50b.\allowbreak printed\_\allowbreak not\_\allowbreak sufficient}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & With (4) as printed, a lexicographic preference satisfies (1)-(5) and has no utility function. The last word of its first sentence should be $B$, not $C$.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:1]{Finding 1 (p.~\pageref{finding:1})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:4}\textbf{Assumptions (1)-(5), (4) corrected}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L196}{\texttt{Nas50b.\allowbreak corrected\_\allowbreak not\_\allowbreak sufficient}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & Even with the misprint in (4) corrected, assumptions (1)-(5) do not give a utility function.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:2]{Finding 2 (p.~\pageref{finding:2})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:5}\textbf{Existence of utility (repaired)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L419}{\texttt{Nas50b.\allowbreak exists\_\allowbreak is\allowbreak Utility}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With (4) corrected and the strict form of (5) added, a utility function exists.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:3]{Finding 3 (p.~\pageref{finding:3})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:6}\textbf{Utility up to scale}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L477}{\texttt{exists\_\allowbreak affine}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Two utility functions of the same preference satisfy $v = au + b$ with $a > 0$. If both vanish at the anticipation of no cooperation, then $b = 0$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:7}\textbf{Graph of a situation}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L595}{\texttt{Nas50b.\allowbreak utility\allowbreak Graph\_\allowbreak rescale}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The graph of a situation is determined up to a change of the two utility scales, and it is convex. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:8}\textbf{Bargaining problem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L548}{\texttt{Nas50b.\allowbreak Problem}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A compact convex set of utility pairs that contains the origin and offers both individuals a gain. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:9}\textbf{Assumptions (6)-(8)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L581}{\texttt{Nas50b.\allowbreak Nash\allowbreak Assumptions}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Conditions on a rule $c$ that assigns to each bargaining problem $S$ a point $c(S) \in S$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:10}\textbf{Unique maximum of the product}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L742}{\texttt{Nas50b.\allowbreak exists\allowbreak Unique\_\allowbreak is\allowbreak Nash\allowbreak Point}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The product $u_1 u_2$ has exactly one maximizer in the first quadrant part of $S$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:11}\textbf{Supporting line}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L748}{\texttt{add\_\allowbreak le\_\allowbreak two}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & In the scales where the maximizer is $(1,1)$, all of $S$ satisfies $u_1 + u_2 \le 2$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:12}\textbf{The square of Figure 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L833}{\texttt{square\_\allowbreak eq}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & On a square with one side on $u_1 + u_2 = 2$ and axis $u_1 = u_2$, assumptions (6) and (8) leave only $(1,1)$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:13}\textbf{Main theorem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L865}{\texttt{Nas50b.\allowbreak nash\_\allowbreak solution}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Under (6), (7) and (8), the solution is the point of the first quadrant where $u_1 u_2$ is largest. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:14}\textbf{Exactly one rule}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L920}{\texttt{Nas50b.\allowbreak exists\allowbreak Unique\_\allowbreak solution}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The rule that maximizes the product satisfies (6), (7) and (8), so exactly one rule does.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:4]{Finding 4 (p.~\pageref{finding:4})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:15}\textbf{Role of the utility scales}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L1013}{\texttt{Nas50b.\allowbreak symmetric\allowbreak Fixed\_\allowbreak not\_\allowbreak sufficient}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & If (8) is read for one fixed pair of utility functions only, the theorem fails. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:16}\textbf{Bill and Jack}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L1168}{\texttt{Nas50b.\allowbreak bill\allowbreak And\allowbreak Jack\_\allowbreak solution}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Bill gains 12 and Jack gains 5, at a vertex of the set and from one deal only. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:17}\textbf{Bargaining with money}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L1239}{\texttt{Nas50b.\allowbreak money\_\allowbreak solution}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With money as utility, both bargainers get the same money profit. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:18}\textbf{Continuity of the value (p. 157)} & \bppill{bpScopeFill}{bpScopeStroke}{Out of scope} & The remark that the value of a game should depend continuously on its description is a viewpoint, stated without proof. \\
+\end{longtable}
+\rowcolors{1}{}{}
+
+\Needspace{0.3\textheight}
+\section*{Audit Findings: Discrepancies, Counterexamples, and Strengthenings}\label{sec:errata}
+{\small\color{bpMuted} Each finding explains a result in the table above, in the paper's own notation. Formal Lean witnesses appear in each card footer.}
+
+\medskip
+\begin{tcolorbox}[
+  colback=bpFixedBg, colframe=bpCounterStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 1: Assumption (4) is misprinted and asks for nothing},
+  phantomlabel={finding:1},
+  subtitle style={boxrule=0pt, colback=bpCounterStroke!14!white, colupper=bpCounterStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Assumption (4), p. 156 $\cdot$ Counterexample proved $\cdot$ \hyperref[result:3]{Table entry: Assumption (4) as printed}}
+\textbf{Printed in paper:} If $A$ is better than $B$ and $B$ better than $C$, some probability combination of $A$ and $C$ is as desirable as $C$.
+
+\medskip
+\textbf{Counterexample:} On lotteries $(x,y)$ over three outcomes, order first by $x$, then by $y$. All five assumptions hold as printed. A utility function would need $u(p,0) > u(0,1) > u(0,0)$ for every $p \in (0,1]$. By linearity $u(p,0) = p\,u(1,0) + (1-p)\,u(0,0)$, and this equals $u(0,1)$ for $p = \frac{u(0,1)-u(0,0)}{u(1,0)-u(0,0)} \in (0,1)$, a contradiction.
+
+\medskip
+\textbf{Suggested LaTeX revision:} In assumption (4), replace the end of the first sentence by "which is just as desirable as $B$."
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L137}{\texttt{Nas50b.\allowbreak printed\_\allowbreak not\_\allowbreak sufficient}} \,(in \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpFixedBg, colframe=bpCounterStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 2: Assumptions (1)-(5) do not give a utility function, even with (4) corrected},
+  phantomlabel={finding:2},
+  subtitle style={boxrule=0pt, colback=bpCounterStroke!14!white, colupper=bpCounterStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Assumptions (1)-(5) and the claim on p. 157 $\cdot$ Counterexample proved $\cdot$ \hyperref[result:4]{Table entry: Assumptions (1)-(5), (4) corrected}}
+\textbf{Printed in paper:} Assumptions (1)-(5) suffice for a utility function with properties (a) and (b).
+
+\medskip
+\textbf{Counterexample:} On lotteries given by the probability $x \in [0,1]$ of a good outcome, let $x = 1$ be better than all $x < 1$, and all $x < 1$ equally desirable. The assumptions hold. Property (a) gives $u(1) > u(0) = u(1/2)$, but (b) gives $u(1/2) = \frac{1}{2}u(1) + \frac{1}{2}u(0) > u(0)$.
+
+\medskip
+\textbf{Suggested LaTeX revision:} Add to assumption (5): "If $A$ is better than $B$ and $0 < p \le 1$, then $pA + (1-p)C$ is better than $pB + (1-p)C$."
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L196}{\texttt{Nas50b.\allowbreak corrected\_\allowbreak not\_\allowbreak sufficient}} \,(in \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpFixedBg, colframe=bpFixedStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 3: A utility function exists after both repairs},
+  phantomlabel={finding:3},
+  subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Claim on p. 157 $\cdot$ Discrepancy / extra hypothesis $\cdot$ \hyperref[result:5]{Table entry: Existence of utility (repaired)}}
+\textbf{Printed in paper:} Assumptions (1)-(5) suffice for a utility function with properties (a) and (b).
+
+\medskip
+\textbf{Exact gap \& diagnosis:} The claim holds once the misprint in (4) is corrected and the strict form of (5) is added. The two counterexamples show that neither change can be dropped.
+
+\medskip
+\textbf{Suggested LaTeX revision:} Apply both corrections above. The sentence on p. 157 can then stay as it is.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L419}{\texttt{Nas50b.\allowbreak exists\_\allowbreak is\allowbreak Utility}} \,(in \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpScopeFill, colframe=bpScopeStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 4: The paper does not check that a rule with (6), (7) and (8) exists},
+  phantomlabel={finding:4},
+  subtitle style={boxrule=0pt, colback=bpScopeStroke!14!white, colupper=bpScopeStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Main theorem, p. 159 $\cdot$ Routine case completed $\cdot$ \hyperref[result:14]{Table entry: Exactly one rule}}
+\textbf{Omitted in paper proof:} The paper shows that (6), (7) and (8) force the solution to maximize the product.
+
+\medskip
+\textbf{Completed explicitly in Lean:} It does not show that the rule which maximizes the product satisfies (6), (7) and (8). It does, so the assumptions are consistent and describe exactly one rule.
+
+\medskip
+\textbf{Suggested note:} After the proof, add: "Conversely, the rule that selects the point of maximum $u_1 u_2$ satisfies (6), (7) and (8)."
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L920}{\texttt{Nas50b.\allowbreak exists\allowbreak Unique\_\allowbreak solution}} \,(in \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean})\par}
+\end{tcolorbox}
+
+
+\Needspace{0.4\textheight}
+\section*{Modeling Assumptions and What Lean Does Not Check}\label{sec:scope}
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-7.6cm-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Scope} & \textbf{\sffamily Paper vs.\ Lean representation} & \textbf{\sffamily Explicit boundary} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{Gain for both} & \textbf{Paper:} Stated on p. 158 as a restriction of the theory, but not repeated where $S$ is introduced on p. 159.\newline \textbf{Lean:} Part of the definition of a bargaining problem ({\footnotesize\texttt{Problem.\allowbreak gain}}). & Needed: on the segment from $(0,0)$ to $(1,0)$ every point maximizes $u_1 u_2$ ({\footnotesize\texttt{isNashPoint\_\allowbreak segment}}). \\
+\addlinespace[5pt]
+\textbf{Utility scales in (8)} & \textbf{Paper:} $S$ is symmetric when some pair of utility functions displays the symmetry, and (8) refers to that pair.\newline \textbf{Lean:} Assumption (8) is stated for all pairs $a u_1, b u_2$ with $a, b > 0$ ({\footnotesize\texttt{Symmetric}}). & For one fixed pair only, the theorem is false ({\footnotesize\texttt{symmetricFixed\_\allowbreak not\_\allowbreak sufficient}}). With covariance under scale changes added, the two versions agree. \\
+\addlinespace[5pt]
+\textbf{Solution as a rule on sets} & \textbf{Paper:} $c(S)$ is a point of the set $S$, and anticipations with equal utilities are identified.\newline \textbf{Lean:} A function from bargaining problems to points of the plane, with $c(S) \in S$ as an explicit condition ({\footnotesize\texttt{Efficient.\allowbreak mem}}). & The rule must be defined on all bargaining problems, because the proof uses an auxiliary square. \\
+\addlinespace[5pt]
+\textbf{Anticipations} & \textbf{Paper:} States of expectation that can be mixed as $pA + (1-p)B$.\newline \textbf{Lean:} Points of a convex set in a real vector space. & Covers lotteries over outcomes. Used only in the utility theory part. \\
+\addlinespace[5pt]
+\textbf{Barter} & \textbf{Paper:} Each individual can give away goods, and probability combinations of agreements are available.\newline \textbf{Lean:} A two-person game ({\footnotesize\texttt{barter}}) where each player chooses the goods to give, with all lotteries over pairs of choices. & Goods are not divisible except through lotteries. \\
+\addlinespace[5pt]
+\textbf{Money} & \textbf{Paper:} Utility and money are equated, and Figure 3 shows an unbounded strip.\newline \textbf{Lean:} $S$ is a compact set that agrees with the strip in the first quadrant. & The strip is not compact. Such a set $S$ exists for every barter set ({\footnotesize\texttt{exists\_\allowbreak money\_\allowbreak problem}}). The remark that money must change hands is not formalized. \\
+\end{longtable}
+\rowcolors{1}{}{}
+
+\begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
+\textbf{Lean axiom check} covers the declarations linked to in-scope results. The only permitted axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\medskip
+\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Correspondence with the paper, the authors' summaries, status labels and curated graph edges, or results marked \emph{Out of scope}.
+\end{tcolorbox}
+
+\Needspace{0.4\textheight}
+\section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
+{\small\textbf{Audit protocol:} Sections 1-3 were written from the reading of a separate Claude Opus 5.6 session that saw only the Lean code, with comments removed and telling names replaced, and not the paper. The formalizing agent edited them into the notation of the paper and wrote Section 4, which compares the result with the paper. The blinding is imperfect: the content makes the subject recognizable, and the prompt of that session mentioned the numbers of the barter example. No human has checked either part. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.}
+\end{tcolorbox}
+
+\medskip
+
+Sections 1-3 follow the reading of a separate session that saw only the Lean code, without comments and with neutral names, and not the paper. The formalizing agent edited that reading into the notation of the paper. Section 4 is a comparison with the paper, written by the formalizing agent. No human has checked this document. Short Lean names are given in parentheses for cross-reference.
+
+\subsection*{1. Definitions}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Anticipations and preference} ({\footnotesize\texttt{PreferenceAssumptions}}): Anticipations are the points of a set $K$ in a real vector space, and $pA + (1-p)B$ is the combination with probability $p$ of $A$. The preference "at least as desirable as" is total and transitive on $K$. If $A$ and $B$ are equally desirable and $0 \le p \le 1$, then $pA + (1-p)B$ is as desirable as $A$ and as $B$, and $pA + (1-p)C$ is as desirable as $pB + (1-p)C$.
+  \item \textbf{Continuity, first version} ({\footnotesize\texttt{ContinuityPrinted}}): If $A$ is better than $B$ and $B$ better than $C$, some $pA + (1-p)C$ with $0 \le p \le 1$ is as desirable as $C$.
+  \item \textbf{Continuity, second version} ({\footnotesize\texttt{Continuity}}): The same, with "as desirable as $B$".
+  \item \textbf{Strict substitution} ({\footnotesize\texttt{StrictSubstitution}}): If $A$ is better than $B$ and $0 < p \le 1$, then $pA + (1-p)C$ is better than $pB + (1-p)C$.
+  \item \textbf{Utility function} ({\footnotesize\texttt{IsUtility}}): $u(A) > u(B)$ if and only if $A$ is better than $B$, and $u(pA + (1-p)B) = p\,u(A) + (1-p)\,u(B)$ for $0 \le p \le 1$.
+  \item \textbf{Bargaining problem} ({\footnotesize\texttt{Problem}}): A set $S \subset \mathbb{R}^2$ that is compact and convex, contains $(0,0)$, and contains a point with both coordinates positive.
+  \item \textbf{Solution rule:} A function $c$ that assigns a point of the plane to each bargaining problem. Three conditions on $c$ are named.
+  \item \textbf{First condition} ({\footnotesize\texttt{Efficient}}): $c(S) \in S$, and if $\alpha, \beta \in S$ with $\alpha_1 < \beta_1$ and $\alpha_2 < \beta_2$, then $\alpha \ne c(S)$.
+  \item \textbf{Second condition} ({\footnotesize\texttt{Independent}}): If $S \subseteq T$ and $c(T) \in S$, then $c(T) = c(S)$.
+  \item \textbf{Third condition} ({\footnotesize\texttt{Symmetric}}): For all $a, b > 0$, if the set of points $(a u_1, b u_2)$ with $(u_1,u_2) \in S$ is symmetric in the diagonal, then $a\,c_1(S) = b\,c_2(S)$.
+  \item \textbf{Product maximizer} ({\footnotesize\texttt{IsNashPoint}}): A point $p \in S$ with $p_1, p_2 \ge 0$ such that $q_1 q_2 \le p_1 p_2$ for every $q \in S$ with $q_1, q_2 \ge 0$.
+  \item \textbf{Bargaining over a game} ({\footnotesize\texttt{Problem.\allowbreak ofGame}}): For a finite two-person game and a pair of actions $d$ that stands for no cooperation, $S$ is the convex hull of the gains over $d$. Its points are exactly the expected gains of joint lotteries over pairs of actions.
+  \item \textbf{Barter game} ({\footnotesize\texttt{barter}}): Bill owns goods worth (to Bill, to Jack): book $(2,4)$, whip $(2,2)$, ball $(2,1)$, bat $(2,2)$, box $(4,1)$. Jack owns pen $(10,1)$, toy $(4,1)$, knife $(6,2)$, hat $(2,2)$. Each chooses which of their goods to give away.
+  \item \textbf{Money} ({\footnotesize\texttt{withMoney}}): From a set $K$ of barter gains, money gives all points $(b_1 + t, b_2 - t)$ with $b \in K$ and $t$ real.
+\end{itemize}
+\subsection*{2. Main Formalized Statements}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Characterization} ({\footnotesize\texttt{nash\_\allowbreak solution}}): If $c$ satisfies the three conditions, then for every bargaining problem $S$ the point $c(S)$ is the product maximizer. For all $q \in S$ with $q_1, q_2 \ge 0$:
+\end{itemize}
+\[
+q_1 q_2 \le c_1(S)\, c_2(S), \qquad c(S) \in S, \quad c_1(S) \ge 0, \quad c_2(S) \ge 0.
+\]
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Converse and uniqueness} ({\footnotesize\texttt{nashAssumptions\_\allowbreak iff}}, {\footnotesize\texttt{existsUnique\_\allowbreak solution}}): The rule that selects the product maximizer satisfies the three conditions, so exactly one rule does.
+  \item \textbf{Unique maximizer} ({\footnotesize\texttt{existsUnique\_\allowbreak isNashPoint}}): Every bargaining problem has exactly one product maximizer $p$. Both coordinates of $p$ are positive, and $q_1/p_1 + q_2/p_2 \le 2$ for every $q \in S$, including points with negative coordinates ({\footnotesize\texttt{IsNashPoint.\allowbreak add\_\allowbreak le\_\allowbreak two}}).
+  \item \textbf{Scales} ({\footnotesize\texttt{symmetricFixed\_\allowbreak not\_\allowbreak sufficient}}, {\footnotesize\texttt{nashAssumptions\_\allowbreak iff\_\allowbreak scaleCovariant}}): If the third condition is required only for $a = b = 1$, some rule satisfies all three and does not maximize the product on the triangle with vertices $(0,0)$, $(8,0)$, $(0,2)$. The third condition for all $a, b > 0$ amounts to the one for $a = b = 1$ together with $c$ following every change of scale.
+  \item \textbf{No utility, first case} ({\footnotesize\texttt{printed\_\allowbreak not\_\allowbreak sufficient}}): On lotteries over three outcomes, a lexicographic preference satisfies the preference assumptions, the first version of continuity and strict substitution, and has no utility function.
+  \item \textbf{No utility, second case} ({\footnotesize\texttt{corrected\_\allowbreak not\_\allowbreak sufficient}}): On $[0,1]$, the preference that values only certainty satisfies the preference assumptions and the second version of continuity, and has no utility function.
+  \item \textbf{Existence of utility} ({\footnotesize\texttt{exists\_\allowbreak isUtility}}): On a convex set, the preference assumptions, the second version of continuity and strict substitution give a utility function.
+  \item \textbf{Uniqueness of utility} ({\footnotesize\texttt{IsUtility.\allowbreak exists\_\allowbreak affine}}): Two utility functions of one preference on a convex set satisfy $v = a u + b$ with $a > 0$. If both vanish at a common anticipation, $b = 0$.
+  \item \textbf{Barter} ({\footnotesize\texttt{billAndJack\_\allowbreak solution}}, {\footnotesize\texttt{vertex\_\allowbreak billAndJack}}, {\footnotesize\texttt{unique\_\allowbreak deal}}): Under the three conditions the solution is $(12, 5)$. It is a vertex of $S$, and the only lottery that reaches it is the certain deal of book, whip, ball and bat against pen, toy and knife.
+  \item \textbf{Money} ({\footnotesize\texttt{money\_\allowbreak solution}}): Let $K$ be convex with $(0,0) \in K$, and let $m > 0$ be the largest value of $b_1 + b_2$ on $K$, attained in $K$. If $S$ agrees in the first quadrant with the set that money gives from $K$, then $c(S) = (m/2, m/2)$, and every barter gain in $K$ from which money leads to $c(S)$ has total $m$.
+\end{itemize}
+\subsection*{3. Non-Vacuity and Soundness Checks}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item Some rule satisfies the three conditions, and on the barter problem it selects $(12,5)$ ({\footnotesize\texttt{hypotheses\_\allowbreak hold\_\allowbreak together}}). A set $S$ as in the money statement exists for every $K$ allowed there ({\footnotesize\texttt{exists\_\allowbreak money\_\allowbreak problem}}).
+  \item The blind session checked the barter numbers by hand and by listing all 512 deals. Bill gains $20 - 8 = 12$ and Jack gains $9 - 4 = 5$. Every deal satisfies $5 u_1 + 12 u_2 \le 120$, with equality for this deal only.
+  \item Without a point that has both coordinates positive, uniqueness fails: on the segment from $(0,0)$ to $(1,0)$ every point maximizes the product ({\footnotesize\texttt{isNashPoint\_\allowbreak segment}}).
+  \item The blind session pointed out that the first version of continuity is trivial, since $p = 0$ always works, and asked whether the source has a misprint there.
+  \item It also pointed out that the third condition contains the change of utility scales, that the positive gain is easy to miss inside the definition of $S$, and that compactness of $S$ is assumed, not derived from the preferences.
+  \item It found no false, vacuous or contradictory theorem.
+  \item The listed results depend only on the standard axioms of Lean ({\footnotesize\texttt{propext}}, {\footnotesize\texttt{Classical.\allowbreak choice}}, {\footnotesize\texttt{Quot.\allowbreak sound}}), as checked separately with {\footnotesize\texttt{Check.\allowbreak lean}}.
+\end{itemize}
+\subsection*{4. Comparison with the Paper}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item The three conditions are assumptions (6), (7) and (8) of p. 159, and the characterization is the main theorem proved there. The proof follows the paper: rescale the maximizer to $(1,1)$, bound the set by $u_1 + u_2 = 2$, enclose it in a square, then apply (6) and (8) to the square and (7) to the original set.
+  \item The third condition for all $a, b > 0$ renders the definition of a symmetric set on p. 159, where some pair of utility functions must display the symmetry.
+  \item The first version of continuity is assumption (4) as printed on p. 156. The word $C$ at the end of its first sentence is a misprint for $B$, which gives the second version.
+  \item Strict substitution is not in the paper. Without it, the claim on p. 157 that assumptions (1)-(5) give a utility function is false, even after the misprint is corrected.
+  \item Compactness is an assumption in the paper as well (p. 158).
+  \item The converse, that the product rule satisfies (6), (7) and (8), is not discussed in the paper.
+\end{itemize}
+\subsection*{5. Second blind reading}
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 3. It checked the examples by hand and compared all 512 deals of the barter example. It found no false or empty theorem. It added these remarks:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item The main theorem concerns rules defined on all bargaining problems, including sets with negative coordinates. Nothing is proved for rules on a smaller class of problems.
+  \item The utility theory and the bargaining theorem are not joined. No theorem shows that the graph of a situation is compact or offers both individuals a gain. The paper assumes both.
+  \item The barter construction asks for a single deal from which both individuals gain. A lottery between two deals would be a weaker condition.
+  \item In the second counterexample to the utility assumptions, the corrected assumption (4) holds because no three anticipations are strictly ordered.
+\end{itemize}
+
+
+\clearpage
+\section*{Appendix: Lean Declaration Index and Reproducibility}\label{sec:appendix}
+{\small\textbf{GameTheoryLib foundations reused:} \href{https://gametheorylib.org/docs/GameTheoryLib/MathlibExtras/Mixture.html\#GameTheoryLib.MathlibExtras.mix}{\texttt{mix}}, \href{https://gametheorylib.org/docs/GameTheoryLib/NormalForm/TwoPlayer.html\#GameTheoryLib.TwoPlayerGame}{\texttt{Game\allowbreak Theory\allowbreak Lib.\allowbreak Two\allowbreak Player\allowbreak Game}}.}\par\medskip
+{\small\color{bpMuted} Full Lean 4 identifiers and source locations for reproducibility. Verify locally with \texttt{lake build} and \texttt{lake env lean Check.lean}.}
+
+\medskip
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-8.2cm-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Full Lean identifier} & \textbf{\sffamily Source location} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Assumptions (1)-(3), (5) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L51}{\texttt{Nas50b.\allowbreak Preference\allowbreak Assumptions}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:51} \\
+Utility function (a), (b) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L81}{\texttt{Nas50b.\allowbreak Is\allowbreak Utility}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:81} \\
+Assumption (4) as printed & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L137}{\texttt{Nas50b.\allowbreak printed\_\allowbreak not\_\allowbreak sufficient}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:137} \\
+Assumptions (1)-(5), (4) corrected & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L196}{\texttt{Nas50b.\allowbreak corrected\_\allowbreak not\_\allowbreak sufficient}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:196} \\
+Existence of utility (repaired) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L419}{\texttt{Nas50b.\allowbreak exists\_\allowbreak is\allowbreak Utility}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:419} \\
+Utility up to scale & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L477}{\texttt{Nas50b.\allowbreak Is\allowbreak Utility.\allowbreak exists\_\allowbreak affine}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:477} \\
+Graph of a situation & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L595}{\texttt{Nas50b.\allowbreak utility\allowbreak Graph\_\allowbreak rescale}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:595} \\
+Bargaining problem & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L548}{\texttt{Nas50b.\allowbreak Problem}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:548} \\
+Assumptions (6)-(8) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L581}{\texttt{Nas50b.\allowbreak Nash\allowbreak Assumptions}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:581} \\
+Unique maximum of the product & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L742}{\texttt{Nas50b.\allowbreak exists\allowbreak Unique\_\allowbreak is\allowbreak Nash\allowbreak Point}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:742} \\
+Supporting line & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L748}{\texttt{Nas50b.\allowbreak Is\allowbreak Nash\allowbreak Point.\allowbreak add\_\allowbreak le\_\allowbreak two}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:748} \\
+The square of Figure 1 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L833}{\texttt{Nas50b.\allowbreak Nash\allowbreak Assumptions.\allowbreak square\_\allowbreak eq}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:833} \\
+Main theorem & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L865}{\texttt{Nas50b.\allowbreak nash\_\allowbreak solution}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:865} \\
+Exactly one rule & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L920}{\texttt{Nas50b.\allowbreak exists\allowbreak Unique\_\allowbreak solution}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:920} \\
+Role of the utility scales & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L1013}{\texttt{Nas50b.\allowbreak symmetric\allowbreak Fixed\_\allowbreak not\_\allowbreak sufficient}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:1013} \\
+Bill and Jack & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L1168}{\texttt{Nas50b.\allowbreak bill\allowbreak And\allowbreak Jack\_\allowbreak solution}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:1168} \\
+Bargaining with money & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Nas50b/Nas50b.lean\#L1239}{\texttt{Nas50b.\allowbreak money\_\allowbreak solution}} & \texttt{papers/\allowbreak Nas50b/\allowbreak Nas50b.\allowbreak lean:1239} \\
+\end{longtable}
+\rowcolors{1}{}{}
+
+
+\normalsize
+\Needspace{0.25\textheight}
+\phantomsection\label{sec:references}
+\begin{thebibliography}{9}
+\bibitem{gametheorylib} Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. \emph{GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4}. Version 0.1.0, commit d32707d1, 2026. \href{https://doi.org/10.5281/zenodo.25460552}{doi:10.5281/zenodo.25460552}. \url{https://github.com/GameTheoryLib/GameTheoryLib}.
+\bibitem{paper} John F. Nash, Jr.. The Bargaining Problem. \emph{Econometrica} 18(2), 155--162, 1950. \href{https://doi.org/10.2307/1907266}{doi:10.2307/1907266}.
+\bibitem{formalization} Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. \emph{Lean 4 formalization of ``The Bargaining Problem''}. \url{https://github.com/GameTheoryLib/papers}.
+\end{thebibliography}
+
+\end{document}

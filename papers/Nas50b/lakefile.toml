@@ -1,0 +1,11 @@
+name = "Nas50b"
+defaultTargets = ["Nas50b"]
+
+[[require]]
+name = "GameTheoryLib"
+git = "https://github.com/GameTheoryLib/GameTheoryLib"
+rev = "d32707d1d36495082b8388e0cd2d75fbe4925cc1"  # a commit SHA of GameTheoryLib, not of your own repository
+
+[[lean_lib]]
+name = "Nas50b"
+moreLeanArgs = ["-EhasSorry"]

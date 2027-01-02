@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657 886" width="657" height="886" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="#57606a"/>
+  </marker>
+</defs>
+<style>
+  .bp-svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .bp-edge { fill: none; stroke: #57606a; stroke-width: 1.45; }
+  .bp-label { font-size: 11.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+</style>
+<rect x="0" y="0" width="657" height="886" rx="8" fill="#ffffff"/>
+<g class="bp-lib-cluster">
+  <rect x="168.5" y="0.0" width="320.0" height="82.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="178.5" y="12.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" d="M225 599V604C225 616.5 327.5 616.5 327.5 629V634.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M207 599V604C207 616.5 123.5 616.5 123.5 629V634.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M301 341V340C301 352.5 213.5 352.5 213.5 365V370.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M104.5 341V340C104.5 352.5 195.5 352.5 195.5 365V370.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M412.5 427V432C412.5 444.5 308.5 444.5 308.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M250.5 71V70C250.5 87 323 87 323 104V162C323 179 419.5 179 419.5 196V248C419.5 265 615 265 615 282V340C615 357 526.5 357 526.5 374V432C526.5 449 408 449 408 466V512C408 529 504 529 504 546V604C504 621 607.5 621 607.5 638V696C607.5 713 392 713 392 730V776C392 788.5 502.5 788.5 502.5 801V812.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M402.5 68V70C402.5 87 528 87 528 104V162C528 179 439.5 179 439.5 196V248C439.5 265 635 265 635 282V340C635 357 546.5 357 546.5 374V432C546.5 449 428 449 428 466V512C428 529 524 529 524 546V604C524 621 627.5 621 627.5 638V696C627.5 713 412 713 412 730V776C412 788.5 520.5 788.5 520.5 801V813.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M512.5 691V696C512.5 708.5 317.5 708.5 317.5 721V726.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M326.5 776.2V776C326.5 788.5 484.5 788.5 484.5 801V813.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M290.5 776.2V776C290.5 788.5 166 788.5 166 801V812.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M308.5 777V776C308.5 788.5 340 788.5 340 801V806.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M401.5 605V604C401.5 616.5 512.5 616.5 512.5 629V640.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M216 160V162C216 174.5 308.5 174.5 308.5 187V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M299.5 513V512C299.5 524.5 216 524.5 216 537V548.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M317.5 513V512C317.5 524.5 401.5 524.5 401.5 537V542.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M123.5 697V696C123.5 708.5 299.5 708.5 299.5 721V726.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M308.5 249V248C308.5 260.5 301 260.5 301 273V278.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M290.5 249V248C290.5 260.5 104.5 260.5 104.5 273V278.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M326.5 249V248C326.5 260.5 505 260.5 505 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M505 335V340C505 352.5 412.5 352.5 412.5 365V376.5" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved">
+    <title>Assumptions (1)-(3), (5) — Proved as stated (Nas50b.PreferenceAssumptions)</title>
+    <rect class="bp-shape" x="125.0" y="107.0" width="182.0" height="52.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="216.0" y="126.0" fill="#0b3d1a">Assumptions (1)-(3),</text>
+    <text class="bp-label" x="216.0" y="140.0" fill="#0b3d1a">(5)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Utility function (a), (b) — Proved as stated (Nas50b.IsUtility)</title>
+    <rect class="bp-shape" x="213.5" y="196.0" width="190.0" height="52.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="308.5" y="215.0" fill="#0b3d1a">Utility function (a),</text>
+    <text class="bp-label" x="308.5" y="229.0" fill="#0b3d1a">(b)</text>
+  </g>
+  <g class="bp-node bp-status-counterexample">
+    <title>Assumption (4) as printed — Refuted (counterexample proved) (Nas50b.printed_not_sufficient)</title>
+    <ellipse class="bp-shape" cx="104.5" cy="311.0" rx="86.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="104.5" y="304.0" fill="#6b0b22">Assumption (4) as</text>
+    <text class="bp-label" x="104.5" y="318.0" fill="#6b0b22">printed</text>
+  </g>
+  <g class="bp-node bp-status-counterexample">
+    <title>Assumptions (1)-(5), (4) corrected — Refuted (counterexample proved) (Nas50b.corrected_not_sufficient)</title>
+    <ellipse class="bp-shape" cx="301.0" cy="311.0" rx="98.0" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="301.0" y="304.0" fill="#6b0b22">Assumptions (1)-(5),</text>
+    <text class="bp-label" x="301.0" y="318.0" fill="#6b0b22">(4) corrected</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Existence of utility (repaired) — Proved (corrected / extra hypothesis) (Nas50b.exists_isUtility)</title>
+    <ellipse class="bp-shape" cx="204.5" cy="403.0" rx="98.0" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="204.5" y="396.0" fill="#5c2b06">Existence of utility</text>
+    <text class="bp-label" x="204.5" y="410.0" fill="#5c2b06">(repaired)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Utility up to scale — Proved as stated (Nas50b.IsUtility.exists_affine)</title>
+    <ellipse class="bp-shape" cx="505.0" cy="311.0" rx="94.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="505.0" y="311.0" fill="#0b3d1a">Utility up to scale</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Graph of a situation — Proved as stated (Nas50b.utilityGraph_rescale)</title>
+    <ellipse class="bp-shape" cx="412.5" cy="403.0" rx="98.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="412.5" y="403.0" fill="#0b3d1a">Graph of a situation</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Bargaining problem — Proved as stated (Nas50b.Problem)</title>
+    <rect class="bp-shape" x="225.0" y="466.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="308.5" y="489.0" fill="#0b3d1a">Bargaining problem</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Assumptions (6)-(8) — Proved as stated (Nas50b.NashAssumptions)</title>
+    <rect class="bp-shape" x="129.0" y="552.0" width="174.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="216.0" y="575.0" fill="#0b3d1a">Assumptions (6)-(8)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Unique maximum of the product — Proved as stated (Nas50b.existsUnique_isNashPoint)</title>
+    <ellipse class="bp-shape" cx="401.5" cy="575.0" rx="86.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="401.5" y="568.0" fill="#0b3d1a">Unique maximum of</text>
+    <text class="bp-label" x="401.5" y="582.0" fill="#0b3d1a">the product</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Supporting line — Proved as stated (Nas50b.IsNashPoint.add_le_two)</title>
+    <ellipse class="bp-shape" cx="512.5" cy="667.0" rx="79.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="512.5" y="667.0" fill="#0b3d1a">Supporting line</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>The square of Figure 1 — Proved as stated (Nas50b.NashAssumptions.square_eq)</title>
+    <ellipse class="bp-shape" cx="123.5" cy="667.0" rx="98.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="123.5" y="660.0" fill="#0b3d1a">The square of Figure</text>
+    <text class="bp-label" x="123.5" y="674.0" fill="#0b3d1a">1</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Main theorem — Proved as stated (Nas50b.nash_solution)</title>
+    <ellipse class="bp-shape" cx="308.5" cy="753.0" rx="67.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="308.5" y="753.0" fill="#0b3d1a">Main theorem</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Exactly one rule — Proved as stated (Nas50b.existsUnique_solution)</title>
+    <ellipse class="bp-shape" cx="166.0" cy="839.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="166.0" y="839.0" fill="#0b3d1a">Exactly one rule</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Role of the utility scales — Proved as stated (Nas50b.symmetricFixed_not_sufficient)</title>
+    <ellipse class="bp-shape" cx="327.5" cy="667.0" rx="94.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="327.5" y="660.0" fill="#0b3d1a">Role of the utility</text>
+    <text class="bp-label" x="327.5" y="674.0" fill="#0b3d1a">scales</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Bill and Jack — Proved as stated (Nas50b.billAndJack_solution)</title>
+    <ellipse class="bp-shape" cx="502.5" cy="839.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="502.5" y="839.0" fill="#0b3d1a">Bill and Jack</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Bargaining with money — Proved as stated (Nas50b.money_solution)</title>
+    <ellipse class="bp-shape" cx="340.0" cy="839.0" rx="79.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="340.0" y="832.0" fill="#0b3d1a">Bargaining with</text>
+    <text class="bp-label" x="340.0" y="846.0" fill="#0b3d1a">money</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope">
+    <title>Continuity of the value (p. 157) — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="425.5" cy="133.0" rx="86.5" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="425.5" y="126.0" fill="#475569">Continuity of the</text>
+    <text class="bp-label" x="425.5" y="140.0" fill="#475569">value (p. 157)</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Mixture of two lotteries — GameTheoryLib foundation (GameTheoryLib.MathlibExtras.mix)</title>
+    <rect class="bp-shape" x="182.5" y="18.0" width="136.0" height="52.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="250.5" y="37.0" fill="#321963">Mixture of two</text>
+    <text class="bp-label" x="250.5" y="51.0" fill="#321963">lotteries</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Two-player game — GameTheoryLib foundation (GameTheoryLib.TwoPlayerGame)</title>
+    <rect class="bp-shape" x="330.5" y="21.0" width="144.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="402.5" y="44.0" fill="#321963">Two-player game</text>
+  </g>
+</g>
+</svg>
