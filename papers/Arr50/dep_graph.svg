@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 949 874" width="949" height="874" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="#57606a"/>
+  </marker>
+</defs>
+<style>
+  .bp-svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .bp-edge { fill: none; stroke: #57606a; stroke-width: 1.45; }
+  .bp-label { font-size: 11.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+</style>
+<rect x="0" y="0" width="949" height="874" rx="8" fill="#ffffff"/>
+<g class="bp-lib-cluster">
+  <rect x="310.5" y="0.0" width="328.0" height="76.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="320.5" y="12.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" d="M451.5 317V316C451.5 333 732 333 732 350V408C732 420.5 309.5 420.5 309.5 433V438.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M451.5 317V316C451.5 333 732 333 732 350V408C732 420.5 668.5 420.5 668.5 433V444.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M451.5 317V316C451.5 333 732 333 732 350V408C732 420.5 483.5 420.5 483.5 433V444.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M433.5 317V316C433.5 328.5 653.5 328.5 653.5 341V352.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M415.5 317V316C415.5 328.5 479.5 328.5 479.5 341V352.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M124.5 317V316C124.5 328.5 280.5 328.5 280.5 341V346.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M106.5 317V316C106.5 333 197 333 197 350V408C197 420.5 291.5 420.5 291.5 433V438.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M142.5 317V316C142.5 328.5 443.5 328.5 443.5 341V353.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M289.5 408.7V408C289.5 420.5 632.5 420.5 632.5 433V446.4" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M271.5 408.7V408C271.5 420.5 447.5 420.5 447.5 433V446.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M821.5 317V316C821.5 328.5 859.5 328.5 859.5 341V352.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M803.5 317V316C803.5 333 772 333 772 350V408C772 420.5 704.5 420.5 704.5 433V446.4" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M803.5 317V316C803.5 333 772 333 772 350V408C772 420.5 501.5 420.5 501.5 433V446.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M616 317V316C616 333 752 333 752 350V408C752 420.5 327.5 420.5 327.5 433V439.8" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M616 317V316C616 333 752 333 752 350V408C752 420.5 686.5 420.5 686.5 433V445" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M616 317V316C616 333 752 333 752 350V408C752 425 775 425 775 442V500C775 517 572 517 572 534V580C572 592.5 595 592.5 595 605V617.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M598 317V316C598 328.5 497.5 328.5 497.5 341V353.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M616 317V316C616 333 752 333 752 350V408C752 425 775 425 775 442V500C775 517 572 517 572 534V580C572 592.5 425 592.5 425 605V611.1" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M270 317V316C270 333 364 333 364 350V408C364 420.5 650.5 420.5 650.5 433V445" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M270 317V316C270 333 364 333 364 350V408C364 420.5 465.5 420.5 465.5 433V444.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M306 317V316C306 328.5 635.5 328.5 635.5 341V352.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M288 317V316C288 328.5 461.5 328.5 461.5 341V352.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M252 317V316C252 328.5 118.5 328.5 118.5 341V346.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M311.5 231V236C311.5 253 45.5 253 45.5 270V316C45.5 333 22 333 22 350V408C22 425 174 425 174 442V500C174 512.5 455.5 512.5 455.5 525V530.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M311.5 231V236C311.5 253 45.5 253 45.5 270V316C45.5 328.5 100.5 328.5 100.5 341V346.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M392.5 65V64C392.5 81 457.5 81 457.5 98V144C457.5 156.5 626 156.5 626 169V174.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M548.5 65V64C548.5 81 632.5 81 632.5 98V144C632.5 156.5 644 156.5 644 169V175.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M395 145V144C395 156.5 608 156.5 608 169V175.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M359 145V144C359 156.5 311.5 156.5 311.5 169V180.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M377 145V144C377 156.5 463 156.5 463 169V177.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M474.5 495V500C474.5 512.5 473.5 512.5 473.5 525V530.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M644.5 403V408C644.5 425 562 425 562 442V500C562 517 552 517 552 534V580C552 592.5 577 592.5 577 605V616.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M644.5 403V408C644.5 425 562 425 562 442V500C562 517 552 517 552 534V580C552 592.5 407 592.5 407 605V610.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M473.5 580.8V580C473.5 592.5 559 592.5 559 605V617.2" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M455.5 580.8V580C455.5 592.5 389 592.5 389 605V611.1" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M463 234V236C463 248.5 433.5 248.5 433.5 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M434.4 234V236C434.4 248.5 124.5 248.5 124.5 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M491.6 234V236C491.6 248.5 812.5 248.5 812.5 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M477.3 234V236C477.3 248.5 607 248.5 607 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M448.7 234V236C448.7 248.5 279 248.5 279 261V266.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M100.5 408.8V408C100.5 425 194 425 194 442V500C194 517 377 517 377 534V580C377 597 304.5 597 304.5 614V672C304.5 684.5 296.5 684.5 296.5 697V702.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M118.5 408.8V408C118.5 420.5 273.5 420.5 273.5 433V439.8" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M481.5 758.9V764C481.5 776.5 404.5 776.5 404.5 789V794.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M499.5 758.9V764C499.5 776.5 555.5 776.5 555.5 789V800.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M389 672.4V672C389 684.5 314.5 684.5 314.5 697V702.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M425 672.4V672C425 684.5 659.5 684.5 659.5 697V708.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M407 673V672C407 684.5 490.5 684.5 490.5 697V708.5" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved">
+    <title>Weak ordering — Proved as stated (Arr50.WeakOrdering)</title>
+    <rect class="bp-shape" x="312.5" y="98.0" width="129.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="377.0" y="121.0" fill="#0b3d1a">Weak ordering</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Lemma (a)–(f) — Proved as stated (Arr50.WeakOrdering.P.trans_le)</title>
+    <ellipse class="bp-shape" cx="311.5" cy="207.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="311.5" y="207.0" fill="#0b3d1a">Lemma (a)–(f)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Social welfare function — Proved as stated (Arr50.SocialWelfareFunction)</title>
+    <rect class="bp-shape" x="395.0" y="181.0" width="136.0" height="52.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="463.0" y="200.0" fill="#0b3d1a">Social welfare</text>
+    <text class="bp-label" x="463.0" y="214.0" fill="#0b3d1a">function</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Free alternatives — Proved as stated (Arr50.FreeOn)</title>
+    <rect class="bp-shape" x="199.5" y="270.0" width="159.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="279.0" y="293.0" fill="#0b3d1a">Free alternatives</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Condition 2 — Proved (corrected / extra hypothesis) (Arr50.PositiveAssociationOn)</title>
+    <rect class="bp-shape" x="370.5" y="270.0" width="126.0" height="46.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="433.5" y="293.0" fill="#5c2b06">Condition 2</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Condition 3 — Proved as stated (Arr50.Independence)</title>
+    <rect class="bp-shape" x="61.5" y="270.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="124.5" y="293.0" fill="#0b3d1a">Condition 3</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Pairwise independence — Proved as stated (Arr50.independence_iff_pairwise)</title>
+    <ellipse class="bp-shape" cx="280.5" cy="379.0" rx="67.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="280.5" y="372.0" fill="#0b3d1a">Pairwise</text>
+    <text class="bp-label" x="280.5" y="386.0" fill="#0b3d1a">independence</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Imposed (Condition 4) — Proved as stated (Arr50.ImposedOn)</title>
+    <rect class="bp-shape" x="717.5" y="270.0" width="190.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="812.5" y="293.0" fill="#0b3d1a">Imposed (Condition 4)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Dictator (Condition 5) — Proved as stated (Arr50.DictatorOn)</title>
+    <rect class="bp-shape" x="508.5" y="270.0" width="197.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="607.0" y="293.0" fill="#0b3d1a">Dictator (Condition 5)</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Consequence 1 — Proved (corrected / extra hypothesis) (Arr50.consequence1)</title>
+    <ellipse class="bp-shape" cx="474.5" cy="471.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="474.5" y="471.0" fill="#5c2b06">Consequence 1</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Consequence 2 — Proved (corrected / extra hypothesis) (Arr50.consequence2)</title>
+    <ellipse class="bp-shape" cx="644.5" cy="379.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="644.5" y="379.0" fill="#5c2b06">Consequence 2</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Steps (1)–(6) — Proved as stated (Arr50.Prevails.all_pairs)</title>
+    <ellipse class="bp-shape" cx="464.5" cy="557.0" rx="71.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="464.5" y="557.0" fill="#0b3d1a">Steps (1)–(6)</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Consequence 3 — Proved (corrected / extra hypothesis) (Arr50.consequence3)</title>
+    <ellipse class="bp-shape" cx="577.0" cy="643.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="577.0" y="643.0" fill="#5c2b06">Consequence 3</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Theorem on a free set — Proved (corrected / extra hypothesis) (Arr50.possibility_theorem_on)</title>
+    <ellipse class="bp-shape" cx="407.0" cy="643.0" rx="86.5" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="407.0" y="636.0" fill="#5c2b06">Theorem on a free</text>
+    <text class="bp-label" x="407.0" y="650.0" fill="#5c2b06">set</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Possibility Theorem — Proved (corrected / extra hypothesis) (Arr50.possibility_theorem)</title>
+    <ellipse class="bp-shape" cx="490.5" cy="735.0" rx="94.0" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="490.5" y="735.0" fill="#5c2b06">Possibility Theorem</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Conditions 1–5 conflict — Proved (corrected / extra hypothesis) (Arr50.no_social_welfare_function)</title>
+    <ellipse class="bp-shape" cx="404.5" cy="827.0" rx="75.0" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="404.5" y="820.0" fill="#5c2b06">Conditions 1–5</text>
+    <text class="bp-label" x="404.5" y="834.0" fill="#5c2b06">conflict</text>
+  </g>
+  <g class="bp-node bp-status-counterexample">
+    <title>Theorem as printed — Refuted (counterexample proved) (Arr50.printed_theorem_fails)</title>
+    <ellipse class="bp-shape" cx="668.5" cy="471.0" rx="90.5" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="668.5" y="471.0" fill="#6b0b22">Theorem as printed</text>
+  </g>
+  <g class="bp-node bp-status-counterexample">
+    <title>No global dictator — Refuted (counterexample proved) (Arr50.split_not_dictatorial)</title>
+    <ellipse class="bp-shape" cx="470.5" cy="379.0" rx="90.5" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="470.5" y="379.0" fill="#6b0b22">No global dictator</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Two-commodity example — Proved as stated (Arr50.individualisticLists_freeOn)</title>
+    <ellipse class="bp-shape" cx="109.5" cy="379.0" rx="71.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="109.5" y="372.0" fill="#0b3d1a">Two-commodity</text>
+    <text class="bp-label" x="109.5" y="386.0" fill="#0b3d1a">example</text>
+  </g>
+  <g class="bp-node bp-status-counterexample">
+    <title>Condition 2 in the example — Refuted (counterexample proved) (Arr50.mirrorEconomy_no_dictator)</title>
+    <ellipse class="bp-shape" cx="300.5" cy="471.0" rx="90.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="300.5" y="464.0" fill="#6b0b22">Condition 2 in the</text>
+    <text class="bp-label" x="300.5" y="478.0" fill="#6b0b22">example</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Theorem for the example — Proved (corrected / extra hypothesis) (Arr50.economy_possibility_theorem)</title>
+    <ellipse class="bp-shape" cx="305.5" cy="735.0" rx="79.0" ry="29.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="305.5" y="728.0" fill="#5c2b06">Theorem for the</text>
+    <text class="bp-label" x="305.5" y="742.0" fill="#5c2b06">example</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>One commodity — Proved (corrected / extra hypothesis) (Arr50.imposed_of_single_list)</title>
+    <ellipse class="bp-shape" cx="859.5" cy="379.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="859.5" y="379.0" fill="#5c2b06">One commodity</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Serial rule — Proved as stated (Arr50.serial_dictatorial)</title>
+    <ellipse class="bp-shape" cx="555.5" cy="827.0" rx="64.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="555.5" y="827.0" fill="#0b3d1a">Serial rule</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Split rule — Proved as stated (Arr50.split_dictator_exists)</title>
+    <ellipse class="bp-shape" cx="659.5" cy="735.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="659.5" y="735.0" fill="#0b3d1a">Split rule</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Orderings from a game — Proved as stated (Arr50.isNashEquilibrium_iff_gameOrderings)</title>
+    <ellipse class="bp-shape" cx="626.0" cy="207.0" rx="83.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="626.0" y="200.0" fill="#0b3d1a">Orderings from a</text>
+    <text class="bp-label" x="626.0" y="214.0" fill="#0b3d1a">game</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope">
+    <title>Parts I and V — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="545.0" cy="121.0" rx="71.5" ry="23.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="545.0" y="121.0" fill="#475569">Parts I and V</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Strategic game — GameTheoryLib foundation (GameTheoryLib.StrategicGame)</title>
+    <rect class="bp-shape" x="324.5" y="18.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="392.5" y="41.0" fill="#321963">Strategic game</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Nash equilibrium — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsNashEquilibrium)</title>
+    <rect class="bp-shape" x="472.5" y="18.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="548.5" y="41.0" fill="#321963">Nash equilibrium</text>
+  </g>
+</g>
+</svg>

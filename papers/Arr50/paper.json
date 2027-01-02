@@ -1,0 +1,572 @@
+{
+  "key": "Arr50",
+  "title": "A Difficulty in the Concept of Social Welfare",
+  "formalizer": "Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor",
+  "lean": "4.36.0",
+  "gtlRev": "d32707d1d36495082b8388e0cd2d75fbe4925cc1",
+  "checkFile": "Check.lean",
+  "gtlDocsBase": "https://gametheorylib.org/docs/",
+  "gtlBlueprintBase": "https://gametheorylib.org/blueprint/",
+  "paper": {
+    "title": "A Difficulty in the Concept of Social Welfare",
+    "authors": [
+      "Kenneth J. Arrow"
+    ],
+    "journal": "Journal of Political Economy",
+    "volume": 58,
+    "number": 4,
+    "pages": "328–346",
+    "year": 1950,
+    "doi": "10.1086/256963"
+  },
+  "libraryNodes": [
+    {
+      "id": "GameTheoryLib.StrategicGame",
+      "label": "Strategic game",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.Basic",
+      "summary": "Players, actions, and a payoff for each player at each action profile."
+    },
+    {
+      "id": "GameTheoryLib.StrategicGame.IsNashEquilibrium",
+      "label": "Nash equilibrium",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.Basic",
+      "summary": "No player gains from a unilateral deviation."
+    }
+  ],
+  "results": [
+    {
+      "id": "order",
+      "label": "Weak ordering",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Arr50.WeakOrdering",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 46,
+      "summary": "A total and transitive relation $R$ on the alternatives (Axioms I and II).",
+      "statement": "$xRy$ says that $x$ is preferred or indifferent to $y$. Any two alternatives are comparable, and $R$ is transitive. Strict preference $xPy$ means not $yRx$. Indifference $xIy$ means $xRy$ and $yRx$."
+    },
+    {
+      "id": "lemma",
+      "label": "Lemma (a)–(f)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Arr50.WeakOrdering.P.trans_le",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 85,
+      "summary": "Elementary rules for $R$, $P$ and $I$. Part (f) is linked here, and the other parts stand next to it in the file.",
+      "statement": "$xRx$. If $xPy$, then $xRy$. $P$ and $I$ are transitive. Either $xRy$ or $yPx$. If $xPy$ and $yRz$, then $xPz$.",
+      "dependsOn": [
+        "order"
+      ]
+    },
+    {
+      "id": "swf",
+      "label": "Social welfare function",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Arr50.SocialWelfareFunction",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 161,
+      "summary": "Definition 3 with Condition 1: a social ordering for every admissible list of individual orderings.",
+      "statement": "Let $D$ be the set of admissible lists $(R_i)_{i\\in N}$. A social welfare function gives a social ordering $R$ for each list in $D$.",
+      "dependsOn": [
+        "order"
+      ]
+    },
+    {
+      "id": "free",
+      "label": "Free alternatives",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Arr50.FreeOn",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 167,
+      "summary": "The individuals can order the alternatives of $S$ in any way.",
+      "statement": "For every list of orderings, some admissible list agrees with it on $S$. The admissible lists may be restricted outside $S$.",
+      "dependsOn": [
+        "swf"
+      ]
+    },
+    {
+      "id": "c2",
+      "label": "Condition 2",
+      "kind": "definition",
+      "status": "fixed",
+      "leanDecl": "Arr50.PositiveAssociationOn",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 178,
+      "summary": "Positive association, read on a set $S$. The printed condition is the case of all alternatives.",
+      "statement": "Suppose that, on $S$, the alternative $x$ rises or does not fall for every individual, and nothing else changes. If society preferred $x$ to $y\\in S$ before, it still does.",
+      "dependsOn": [
+        "swf"
+      ]
+    },
+    {
+      "id": "c3",
+      "label": "Condition 3",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Arr50.Independence",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 191,
+      "summary": "Independence of irrelevant alternatives, stated with choice sets as in the paper.",
+      "statement": "If two admissible lists agree on a set $A$, then society chooses the same best alternatives from $A$.",
+      "dependsOn": [
+        "swf"
+      ]
+    },
+    {
+      "id": "c3pair",
+      "label": "Pairwise independence",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Arr50.independence_iff_pairwise",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 343,
+      "summary": "Condition 3 is equivalent to its version for pairs, which the paper uses in every proof.",
+      "statement": "Condition 3 holds exactly when the social ranking of $x$ and $y$ depends only on how each individual ranks $x$ and $y$.",
+      "dependsOn": [
+        "c3"
+      ]
+    },
+    {
+      "id": "c4",
+      "label": "Imposed (Condition 4)",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Arr50.ImposedOn",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 200,
+      "summary": "Definition 4, on a set $S$. Condition 4 is the negation.",
+      "statement": "$F$ is imposed on $S$ if some distinct $x,y\\in S$ satisfy $xRy$ for every admissible list.",
+      "dependsOn": [
+        "swf"
+      ]
+    },
+    {
+      "id": "c5",
+      "label": "Dictator (Condition 5)",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "Arr50.DictatorOn",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 212,
+      "summary": "Definition 5, on a set $S$. Condition 5 says that there is no dictator.",
+      "statement": "Individual $i$ is a dictator on $S$ if $xP_iy$ implies $xPy$ for all $x,y\\in S$ and every admissible list.",
+      "dependsOn": [
+        "swf"
+      ]
+    },
+    {
+      "id": "q1",
+      "label": "Consequence 1",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Arr50.consequence1",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 421,
+      "summary": "Unanimous strict preference is followed. Condition 2 is read on the free set $S$.",
+      "statement": "Let $S$ be free, let Condition 2 hold on $S$, let Condition 3 hold, and let $F$ not be imposed on $S$. For distinct $x,y\\in S$, if $xP_iy$ for every $i$, then $xPy$.",
+      "dependsOn": [
+        "free",
+        "c2",
+        "c3pair",
+        "c4"
+      ]
+    },
+    {
+      "id": "q2",
+      "label": "Consequence 2",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Arr50.consequence2",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 457,
+      "summary": "If a coalition prevails against the opposition of all others, it always prevails.",
+      "statement": "Let $S$ be free and let Condition 2 hold on $S$. Suppose $xPy$ holds each time $V$ prefers $x$ to $y$ and everyone else prefers $y$ to $x$. Then $xPy$ holds each time $V$ prefers $x$ to $y$. The paper has $V=\\{1\\}$.",
+      "dependsOn": [
+        "free",
+        "c2"
+      ]
+    },
+    {
+      "id": "steps",
+      "label": "Steps (1)–(6)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Arr50.Prevails.all_pairs",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 502,
+      "summary": "A coalition that prevails for one pair prevails for every pair of $S$.",
+      "statement": "Let $S$ be free with at least three alternatives, with Condition 2 on $S$, Condition 3, and $F$ not imposed on $S$. If $V$ prevails for one pair of distinct alternatives of $S$ when all others are opposed, then it does so for every such pair.",
+      "dependsOn": [
+        "q1",
+        "c3pair"
+      ]
+    },
+    {
+      "id": "q3",
+      "label": "Consequence 3",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Arr50.consequence3",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 572,
+      "summary": "Two individuals with opposite preferences: society is indifferent, or someone is a dictator.",
+      "statement": "There are two individuals. Under the assumptions of steps (1)–(6), if $xP_1y$, $yP_2x$ and not $xIy$ for some admissible list, then one individual is a dictator on $S$.",
+      "dependsOn": [
+        "q2",
+        "steps",
+        "c5"
+      ]
+    },
+    {
+      "id": "thmon",
+      "label": "Theorem on a free set",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Arr50.possibility_theorem_on",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 600,
+      "summary": "Corrected form: Condition 2 is read on the free set, and so is the conclusion.",
+      "statement": "Let $N$ be finite and let $S$ contain at least three alternatives that can be ordered freely. If Condition 2 holds on $S$ and Condition 3 holds, then $F$ is imposed on $S$ or some individual is a dictator on $S$.",
+      "dependsOn": [
+        "q1",
+        "q2",
+        "steps",
+        "c4",
+        "c5"
+      ]
+    },
+    {
+      "id": "thm",
+      "label": "Possibility Theorem",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Arr50.possibility_theorem",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 668,
+      "summary": "Corrected form: every list of orderings is admissible. Any finite number of individuals.",
+      "statement": "Let there be at least three alternatives and finitely many individuals, and let every list of individual orderings be admissible. A social welfare function that satisfies Conditions 2 and 3 is imposed or dictatorial.",
+      "dependsOn": [
+        "thmon"
+      ]
+    },
+    {
+      "id": "contra",
+      "label": "Conditions 1–5 conflict",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Arr50.no_social_welfare_function",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 677,
+      "summary": "No social welfare function defined for all lists satisfies all the conditions.",
+      "statement": "With at least three alternatives and finitely many individuals, no function defined for every list of orderings satisfies Conditions 2 and 3 and is neither imposed nor dictatorial.",
+      "dependsOn": [
+        "thm"
+      ]
+    },
+    {
+      "id": "printed",
+      "label": "Theorem as printed",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "Arr50.printed_theorem_fails",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 785,
+      "summary": "False when only some of the alternatives can be ordered freely.",
+      "statement": "The printed theorem asks only that at least three alternatives can be ordered freely. With six alternatives, three of them free, some function satisfies Conditions 1–4 and has no dictator.",
+      "dependsOn": [
+        "free",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ]
+    },
+    {
+      "id": "split",
+      "label": "No global dictator",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "Arr50.split_not_dictatorial",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 883,
+      "summary": "A dictator on the free alternatives need not be a dictator over all alternatives.",
+      "statement": "Individual 1 ranks three free alternatives and individual 2 places a fourth one above or below them. Condition 2 holds on every set, Condition 3 holds, and the rule is not imposed. Nobody is a dictator over the four alternatives.",
+      "dependsOn": [
+        "free",
+        "c2",
+        "c3",
+        "c5"
+      ]
+    },
+    {
+      "id": "table",
+      "label": "Two-commodity example",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Arr50.individualisticLists_freeOn",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 912,
+      "summary": "Under the individualistic assumptions, the three tabulated distributions can be ordered freely.",
+      "statement": "Each individual cares only about the own bundle and prefers larger bundles. The distributions $((5,1),(5,9))$, $((4,2),(6,8))$ and $((3,3),(7,7))$ can still be ordered in any way by each individual.",
+      "dependsOn": [
+        "free"
+      ]
+    },
+    {
+      "id": "econgap",
+      "label": "Condition 2 in the example",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "Arr50.mirrorEconomy_no_dictator",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 1016,
+      "summary": "With Condition 2 over all distributions, the argument does not reach the example.",
+      "statement": "In the two-commodity example, the opposite of the ordering of individual 1 satisfies Conditions 1–3 and is not imposed on the three tabulated distributions. Nobody is a dictator on them.",
+      "dependsOn": [
+        "table",
+        "c2",
+        "c3",
+        "c5"
+      ]
+    },
+    {
+      "id": "econ",
+      "label": "Theorem for the example",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Arr50.economy_possibility_theorem",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 1116,
+      "summary": "With Condition 2 on the table, the function is imposed or dictatorial on the table.",
+      "statement": "In the two-commodity example, if Condition 2 holds on the three tabulated distributions and Condition 3 holds, then $F$ is imposed on them or some individual is a dictator on them.",
+      "dependsOn": [
+        "thmon",
+        "table"
+      ]
+    },
+    {
+      "id": "one",
+      "label": "One commodity",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "Arr50.imposed_of_single_list",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 1049,
+      "summary": "With a single admissible list, every function is imposed in the sense of Definition 4.",
+      "statement": "If only one list of orderings is admissible and there are two distinct alternatives, then $F$ is imposed.",
+      "dependsOn": [
+        "c4"
+      ]
+    },
+    {
+      "id": "serial",
+      "label": "Serial rule",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Arr50.serial_dictatorial",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 1099,
+      "summary": "The theorem applied to a concrete rule: its hypotheses hold together.",
+      "statement": "Two individuals rank three alternatives. Society follows individual 1, and individual 2 breaks ties. This rule satisfies Conditions 1–4, so by the theorem it is dictatorial.",
+      "dependsOn": [
+        "thm"
+      ]
+    },
+    {
+      "id": "splitapp",
+      "label": "Split rule",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Arr50.split_dictator_exists",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 1105,
+      "summary": "The theorem on a free set applied to a rule with a restricted domain.",
+      "statement": "For the rule where individual 2 places the fourth alternative, the theorem gives a dictator on the three free alternatives.",
+      "dependsOn": [
+        "thmon"
+      ]
+    },
+    {
+      "id": "game",
+      "label": "Orderings from a game",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "Arr50.isNashEquilibrium_iff_gameOrderings",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 241,
+      "summary": "Link with the library: the players of a game order the action profiles by payoff.",
+      "statement": "A profile $s$ is a Nash equilibrium exactly when each player ranks $s$ at least as high as every profile reached by a unilateral deviation.",
+      "dependsOn": [
+        "order"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.StrategicGame",
+        "GameTheoryLib.StrategicGame.IsNashEquilibrium"
+      ]
+    },
+    {
+      "id": "disc",
+      "label": "Parts I and V",
+      "kind": "theorem",
+      "status": "out_of_scope",
+      "leanDecl": null,
+      "file": null,
+      "line": null,
+      "summary": "Voting paradox, rank-order voting, and the discussion of welfare economics.",
+      "statement": "The examples of Part I, the rank-order example of Part III, and the informal discussion of Part V are not formalized."
+    }
+  ],
+  "errata": [
+    {
+      "id": "free-triple",
+      "kind": "counterexample",
+      "title": "Three free alternatives are not enough",
+      "paperRef": "Possibility Theorem, p. 342; proof of Consequence 1, p. 340",
+      "resultId": "printed",
+      "leanDecl": "Arr50.printed_theorem_fails",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 785,
+      "printed": "If at least three alternatives can be ordered freely by the members of society, then every social welfare function that satisfies Conditions 2 and 3 is imposed or dictatorial.",
+      "issue": "The proof treats the case of exactly three alternatives. With more alternatives, the admissible lists may be restricted on the others. Condition 2 compares two admissible lists that differ only in the position of one alternative, and there may be none. Then Consequence 1 fails. J. H. Blau gave a counterexample to the theorem in 1957 (Econometrica 25(2), 302–313).",
+      "counterexample": "Take two copies of three alternatives. Each individual orders the three alternatives in any way, repeats the ordering on the second copy, and puts one copy entirely above the other. Society takes the opposite of the ordering of individual 1. No alternative can rise alone, so Condition 2 holds trivially. Condition 3 holds, and no pair is imposed. The failing claim is that some individual $i$ satisfies $xP_iy\\Rightarrow xPy$: when both individuals prefer $x$ to $y$ in the first copy, society has $yPx$.",
+      "latexFix": "Either assume that every list of orderings of all alternatives is admissible, or let $S$ be the set of free alternatives, state Condition 2 for the orderings restricted to $S$, and conclude that the function is imposed on $S$ or that some individual is a dictator on $S$.",
+      "leanSnippet": "theorem printed_theorem_fails : ¬ PrintedTheorem\n\ntheorem mirror_against_all :\n    ∃ x ∈ firstCopy, ∃ y ∈ firstCopy, ∃ p : mirrorLists,\n      (∀ i, (p.1 i).P x y) ∧ (mirror p).P y x"
+    },
+    {
+      "id": "local-dictator",
+      "kind": "counterexample",
+      "title": "The dictator rules only over the free alternatives",
+      "paperRef": "Possibility Theorem, p. 342; Definition 5, p. 339; remark on more alternatives, p. 336",
+      "resultId": "split",
+      "leanDecl": "Arr50.split_not_dictatorial",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 883,
+      "printed": "A function that satisfies the conditions is dictatorial, which by Definition 5 concerns all alternatives. An impossibility for three alternatives is said to carry over a fortiori to more.",
+      "issue": "Even when Condition 2 holds on every set of alternatives, the argument gives a dictator only on the alternatives that can be ordered freely.",
+      "counterexample": "Each individual orders three alternatives freely and puts a fourth one, $w$, above or below all of them. Individual 1 ranks the three for society, and individual 2 places $w$. Conditions 1–4 hold. The failing claim is Definition 5 for all pairs: individual 1 can have $xP_1w$ while $wPx$, and individual 2 can have $xP_2y$ while $yPx$.",
+      "latexFix": "Replace “dictatorial” by “dictatorial on the set of alternatives that can be ordered freely”.",
+      "leanSnippet": "theorem split_not_dictatorial : ¬ Dictatorial split\n\ntheorem split_dictatorOn : DictatorOn split regular 0"
+    },
+    {
+      "id": "economy",
+      "kind": "counterexample",
+      "title": "Condition 2 is empty in the two-commodity example",
+      "paperRef": "Part IV, Section 1, pp. 339–340; Part V, Section 2, p. 343",
+      "resultId": "econgap",
+      "leanDecl": "Arr50.mirrorEconomy_no_dictator",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 1016,
+      "printed": "Under the individualistic assumptions the three tabulated distributions can be ordered freely, so the theorem applies, and no satisfactory social welfare function exists with more than one commodity.",
+      "issue": "Each distribution is tied with every other one that gives the individual the same bundle. So no distribution can rise alone, and Condition 2 over all distributions says nothing. Condition 4 over all distributions cannot hold either, because the individuals always agree on some pairs. The paper notes on p. 338 that Condition 4 is needed only on three alternatives.",
+      "counterexample": "Let society take the opposite of the ordering of individual 1. Conditions 1–3 hold, and no pair of tabulated distributions is imposed. The failing claim is that some $i$ satisfies $xP_iy\\Rightarrow xPy$ on the table: if both individuals prefer the first distribution to the second, society prefers the second.",
+      "latexFix": "State Conditions 2 and 4 for the three tabulated distributions only. Then the function is imposed or dictatorial on them.",
+      "leanSnippet": "theorem mirrorEconomy_no_dictator : ¬ ∃ i, DictatorOn mirrorEconomy (range table) i\n\ntheorem economy_possibility_theorem (F : SocialWelfareFunction individualisticLists)\n    (h2 : PositiveAssociationOn F (range table)) (h3 : Independence F) :\n    ImposedOn F (range table) ∨ ∃ i, DictatorOn F (range table) i"
+    },
+    {
+      "id": "one-commodity",
+      "kind": "fixed",
+      "title": "With one commodity, Condition 4 fails",
+      "paperRef": "Part V, Section 3, p. 344",
+      "resultId": "one",
+      "leanDecl": "Arr50.imposed_of_single_list",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 1049,
+      "printed": "With one commodity, a social ordering that does not coincide with the ordering of any individual is a social welfare function compatible with all the conditions.",
+      "issue": "There is only one admissible list, so the social ranking of each pair is fixed, and the function is imposed in the sense of Definition 4. The paper does call Conditions 2–4 irrelevant in this case.",
+      "latexFix": "Replace “compatible with all the conditions” by “compatible with Conditions 1, 2 and 3”, and require for Condition 5 that society reverses or ignores some strict preference of each individual.",
+      "leanSnippet": "theorem imposed_of_single_list {D : Set (Profile N X)} [Subsingleton D]\n    (F : SocialWelfareFunction D) {x y : X} (hne : x ≠ y) : Imposed F"
+    },
+    {
+      "id": "any-number",
+      "kind": "omitted_case",
+      "title": "Any finite number of individuals",
+      "paperRef": "Part III, Section 1, p. 336; Possibility Theorem, p. 342",
+      "resultId": "thm",
+      "leanDecl": "Arr50.possibility_theorem",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 668,
+      "printed": "The proof covers two individuals and three alternatives. The paper says that the results hold for any number of individuals.",
+      "issue": "The step from two to any finite number is not proved in the paper. The Lean proof takes a coalition that prevails and splits it: either one member already prevails alone, or the rest prevails. The number of alternatives is any number from three on, possibly infinite.",
+      "latexFix": "Add the general proof. If $V$ prevails, pick $i\\in V$ and let $i$ rank $x,y,z$, the rest of $V$ rank $z,x,y$, and the others rank $y,z,x$. Then $xPy$. If $xPz$, then $i$ prevails alone. Otherwise $zPy$, and $V\\setminus\\{i\\}$ prevails.",
+      "leanSnippet": "theorem possibility_theorem [Finite N] (F : SocialWelfareFunction (univ : Set (Profile N X)))\n    (hX : 3 ≤ ENat.card X) (h2 : PositiveAssociation F) (h3 : Independence F) :\n    Imposed F ∨ Dictatorial F"
+    },
+    {
+      "id": "coalitions",
+      "kind": "strengthening",
+      "title": "Consequence 2 for coalitions",
+      "paperRef": "Consequence 2, pp. 340–341",
+      "resultId": "q2",
+      "leanDecl": "Arr50.consequence2",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 457,
+      "printed": "If the will of individual 1 prevails against the opposition of individual 2 for some pair, then individual 1 prevails for that pair whatever individual 2 thinks.",
+      "issue": "The same argument works for any coalition in a society of any size, finite or not. It uses only Condition 2 on the free set.",
+      "latexFix": "Replace individual 1 by a coalition $V$ and individual 2 by all individuals outside $V$.",
+      "leanSnippet": "theorem consequence2 (hD : FreeOn D S) (h2 : PositiveAssociationOn F S) (hx : x ∈ S) (hy : y ∈ S)\n    (hne : x ≠ y) {V : Set N} (hV : Prevails F V x y) (p : D) (hp : ∀ i ∈ V, (p.1 i).P x y) :\n    (F p).P x y"
+    }
+  ],
+  "modelingAssumptions": [
+    {
+      "scope": "Individuals",
+      "paper": "A community of $n$ individuals. The proof takes $n=2$.",
+      "lean": "Any finite set of individuals (`Finite N`). Consequence 3 keeps two individuals.",
+      "boundary": "Finiteness is used in the theorem. The file does not study infinite societies."
+    },
+    {
+      "scope": "Alternatives",
+      "paper": "Three alternatives in the proof, at least three in the theorem.",
+      "lean": "Any set with at least three alternatives, possibly infinite.",
+      "boundary": "No finiteness is needed."
+    },
+    {
+      "scope": "Condition 1",
+      "paper": "The function is defined for every admissible list of orderings.",
+      "lean": "The admissible lists form a set $D$, and $F$ is a function on $D$ (`SocialWelfareFunction`).",
+      "boundary": "The main theorem takes all lists. The theorem on a free set allows any $D$ that is free on $S$."
+    },
+    {
+      "scope": "Condition 2",
+      "paper": "Stated in words: $x$ rises or does not fall, without any other change.",
+      "lean": "The order of the other alternatives is unchanged, and $x$ keeps every weak and strict advantage (`RisesOn`).",
+      "boundary": "Read on a set $S$. The printed condition is the case where $S$ contains all alternatives."
+    },
+    {
+      "scope": "Condition 3",
+      "paper": "The social choice from a set $S$ depends only on the orderings within $S$.",
+      "lean": "The choice is the set of all best alternatives, as in footnote 9. It may be empty for infinite sets.",
+      "boundary": "Proved equivalent to the pairwise form that the paper uses."
+    },
+    {
+      "scope": "Library model",
+      "paper": "Orderings and a rule, with no strategic behavior.",
+      "lean": "No structure of the library fits, so `WeakOrdering` and `SocialWelfareFunction` are new.",
+      "boundary": "A small lemma relates the payoffs of a strategic game to orderings. The theorem does not use it."
+    }
+  ],
+  "blindAuditProtocol": "Sections 1–6 come from a separate Claude Opus 5.6 agent that saw the Lean code with comments and proofs removed and was not given the paper. The formalizing agent edited the wording lightly and wrote Section 7, which compares the result with the paper. One lemma was added after the blind reading, and Section 6 says which one. No human has checked the audit. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.",
+  "provenance": {
+    "auditDate": "2026-12-30",
+    "paperVersion": "Published version, Journal of Political Economy 58(4), 328–346, August 1950 (scanned PDF)",
+    "formalizerModel": "Claude Opus 5.6",
+    "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
+    "humanReviewedBy": "None yet. No human has reviewed this work.",
+    "nonVacuityWitness": {
+      "leanDecl": "Arr50.serial_dictatorial",
+      "file": "papers/Arr50/Arr50.lean",
+      "line": 1099,
+      "note": "Applies the Possibility Theorem to the rule where individual 1 decides and individual 2 breaks ties, with three alternatives. All hypotheses hold together."
+    },
+    "errataStatus": "Found during formalization. That the printed theorem fails has been known since Blau (1957). The findings have not been reviewed by a human.",
+    "license": "Apache-2.0"
+  },
+  "repo": "https://github.com/GameTheoryLib/papers",
+  "commit": "main",
+  "graphUrl": "https://gametheorylib.org/papers/Arr50/dep_graph.html",
+  "reportUrl": "https://gametheorylib.org/papers/Arr50/AUDIT_REPORT.html",
+  "pdfUrl": "AUDIT_REPORT.pdf"
+}
