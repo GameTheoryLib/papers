@@ -58,17 +58,17 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \sloppy
 \maketitle
 
-\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Verification Certificate}]
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Lean Axiom Check and Paper Status}]
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
-\textbf{Axiom audit:} & \bppill{bpProvedBg}{bpProvedStroke}{PASS} \,Zero \texttt{sorry}; only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) \\
+\textbf{Axiom audit:} & Verified $\cdot$ 27/27 results checked $\cdot$ only standard axioms (InspectPaper.lean) \\
 \textbf{Scorecard:} & 17 proved as stated $\cdot$ 9 proved (fixed) $\cdot$ 1 counterexamples $\cdot$ 1 out of scope \\
 \textbf{Findings:} & 3 discrepancies $\cdot$ 1 strengthening $\cdot$ 2 routine cases completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{ccfc6ade}) \\
 \textbf{Paper edition:} & Published version, Econometrica 50(1), 97--109, January 1982 (scanned PDF)~\cite{paper} (audited 2026-12-29) \\
 \textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
 \textbf{Human review:} & One colleague of the contributor read this report. No human has checked the Lean statements against the paper. \\
-\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2212}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem\_\allowbreak half}} --- Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3. \\
+\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean\#L2212}{\texttt{Rub82.\allowbreak main\_\allowbreak theorem\_\allowbreak half}} (Verified) --- Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3. \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Found during formalization. Not reported to the author and not checked against the paper by a human. \\
 \textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Rub82/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Rub82/AUDIT_REPORT.html}{Interactive HTML Report} \\
 \textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
@@ -186,8 +186,8 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \end{center}
 
 \Needspace{0.3\textheight}
-\section*{Summary of Verified Paper Results}\label{sec:map}
-{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration. Some results link to a finding that explains them.}
+\section*{Summary of Paper Results}\label{sec:map}
+{\small\color{bpMuted} The authors classify the listed results. Parenthesized names link to the corresponding Lean declarations. Some results link to a finding that explains them.}
 
 \medskip
 \renewcommand{\arraystretch}{1.35}
@@ -276,7 +276,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Printed in paper:} (A-4) is stated in one direction: if $r_n\to r$ and $(r_n,t_1)\succsim_i(s,t_2)$ for all $n$, then $(r,t_1)\succsim_i(s,t_2)$. The Theorem then claims that $A=\Delta_1$ is a closed interval.
 
 \medskip
-\textbf{Machine-checked counterexample:} Give portion $s$ today the value $v(s)=s$ if $s<1/4$ and $v(s)=s+1$ otherwise. One period of delay changes a value $v$ to $v-3/2$ if $v<3/2$ and to $v-5/4$ otherwise. This player 1 satisfies (A-1)--(A-5) as printed, and $d_1(x)$ jumps from $0$ to $1/4$ at $x=1/2$. Let player 2 have the fixed cost $2/5$. Then $\Delta=\{(2/5,0),(13/20,1/4)\}$, both first coordinates lie in $A$, and $1/2\notin\Delta_1$. The failing claim is that $A=\Delta_1$ is an interval.
+\textbf{Counterexample:} Give portion $s$ today the value $v(s)=s$ if $s<1/4$ and $v(s)=s+1$ otherwise. One period of delay changes a value $v$ to $v-3/2$ if $v<3/2$ and to $v-5/4$ otherwise. This player 1 satisfies (A-1)--(A-5) as printed, and $d_1(x)$ jumps from $0$ to $1/4$ at $x=1/2$. Let player 2 have the fixed cost $2/5$. Then $\Delta=\{(2/5,0),(13/20,1/4)\}$, both first coordinates lie in $A$, and $1/2\notin\Delta_1$. The failing claim is that $A=\Delta_1$ is an interval.
 
 \medskip
 \textbf{Suggested LaTeX revision:} Add to (A-4): if $r_n\to r$ and $(s,t_2)\succsim_i(r_n,t_1)$ for all $n$, then $(s,t_2)\succsim_i(r,t_1)$.
@@ -396,7 +396,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Stated in paper:} Both players satisfy (A-1)--(A-5), including strict impatience and stationarity.
 
 \medskip
-\textbf{Stronger result proved in Lean:} Only one player has to be impatient. Stationarity (A-3) is not used, because the definition of perfect equilibrium already restarts the clock after each rejection. This does not cover preferences over calendar time. As a consequence, Conclusion 2 does not need a strictly positive discounting factor, and Conclusion 1 allows a zero cost.
+\textbf{Stronger result:} Only one player has to be impatient. Stationarity (A-3) is not used, because the definition of perfect equilibrium already restarts the clock after each rejection. This does not cover preferences over calendar time. As a consequence, Conclusion 2 does not need a strictly positive discounting factor, and Conclusion 1 allows a zero cost.
 
 \medskip
 \textbf{Suggested note / revision:} See formalization notes.
@@ -431,16 +431,16 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \rowcolors{1}{}{}
 
 \begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
-\textbf{\sffamily\color{bpProvedStroke} Machine-checked by Lean 4:} Every proved result follows logically from the formalized definitions with zero \texttt{sorry} and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); every counterexample is a constructive, kernel-verified refutation.
+\textbf{Lean axiom check} covers the declarations linked to in-scope results. The only permitted axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \medskip
-\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Equivalence between Lean definitions and the paper's informal prose, external domain cutoffs or parameters left outside the formal statement, and results marked \emph{Out of scope}. The Blind LaTeX Audit below addresses semantic alignment.
+\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Correspondence with the paper, the authors' summaries, status labels and curated graph edges, or results marked \emph{Out of scope}.
 \end{tcolorbox}
 
 \Needspace{0.4\textheight}
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} Sections 1--5 were written by a separate Claude Opus 5.6 agent that saw only the Lean code with comments and proofs removed, not the paper. Section 6 compares the result with the paper and was written by the formalizing agent. No human has checked either. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+{\small\textbf{Audit protocol:} Sections 1--5 were written by a separate Claude Opus 5.6 agent that saw only the Lean code with comments and proofs removed, not the paper. Section 6 compares the result with the paper and was written by the formalizing agent. No human has checked either. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.}
 \end{tcolorbox}
 
 \medskip

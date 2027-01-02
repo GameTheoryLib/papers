@@ -58,17 +58,17 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \sloppy
 \maketitle
 
-\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Verification Certificate}]
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Lean Axiom Check and Paper Status}]
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
-\textbf{Axiom audit:} & \bppill{bpProvedBg}{bpProvedStroke}{PASS} \,Zero \texttt{sorry}; only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) \\
+\textbf{Axiom audit:} & Verified $\cdot$ 14/14 results checked $\cdot$ only standard axioms (InspectPaper.lean) \\
 \textbf{Scorecard:} & 13 proved as stated $\cdot$ 0 proved (fixed) $\cdot$ 1 counterexamples $\cdot$ 0 out of scope \\
 \textbf{Findings:} & 1 discrepancy $\cdot$ 1 strengthening $\cdot$ 2 routine cases completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{ccfc6ade}) \\
 \textbf{Paper edition:} & Published PDF (Annals of Mathematics 54(2), 296--301, 1951; JSTOR scan)~\cite{paper} (audited 2026-12-29) \\
 \textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
 \textbf{Human review:} & One colleague of the contributor read this report. No human has checked the Lean statements against the paper. \\
-\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1075}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies}} --- Applies the Theorem to an explicit vector system of period 8 in matching pennies. \\
+\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean\#L1075}{\texttt{Rob51.\allowbreak main\_\allowbreak theorem\_\allowbreak pennies}} (Verified) --- Applies the Theorem to an explicit vector system of period 8 in matching pennies. \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Findings not yet checked against the paper by a human \\
 \textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Rob51/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Rob51/AUDIT_REPORT.html}{Interactive HTML Report} \\
 \textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
@@ -147,8 +147,8 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \end{center}
 
 \Needspace{0.3\textheight}
-\section*{Summary of Verified Paper Results}\label{sec:map}
-{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration. Some results link to a finding that explains them.}
+\section*{Summary of Paper Results}\label{sec:map}
+{\small\color{bpMuted} The authors classify the listed results. Parenthesized names link to the corresponding Lean declarations. Some results link to a finding that explains them.}
 
 \medskip
 \renewcommand{\arraystretch}{1.35}
@@ -209,7 +209,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Printed in paper:} The proof ends with $\lim \min V(t)/t=\lim \max V(t)/t=v$.
 
 \medskip
-\textbf{Machine-checked counterexample:} Take the matrix with rows $(1)$ and $(0)$, $U(t)=(t)$ and $V(t)=(t,0)$. Then $\min V(t)/t=0$ for all $t$, but $v=1$.
+\textbf{Counterexample:} Take the matrix with rows $(1)$ and $(0)$, $U(t)=(t)$ and $V(t)=(t,0)$. Then $\min V(t)/t=0$ for all $t$, but $v=1$.
 
 \medskip
 \textbf{Suggested LaTeX revision:} Replace $\min V(t)$ by $\min U(t)$ in the last display.
@@ -233,7 +233,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Stated in paper:} Vector systems are required to start with $\min U(0)=\max V(0)$.
 
 \medskip
-\textbf{Stronger result proved in Lean:} Proved for arbitrary $U(0)$ and $V(0)$, under both rules.
+\textbf{Stronger result:} Proved for arbitrary $U(0)$ and $V(0)$, under both rules.
 
 \medskip
 \textbf{Suggested note / revision:} Optionally remark that the Theorem holds for arbitrary $U(0)$ and $V(0)$.
@@ -316,16 +316,16 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \rowcolors{1}{}{}
 
 \begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
-\textbf{\sffamily\color{bpProvedStroke} Machine-checked by Lean 4:} Every proved result follows logically from the formalized definitions with zero \texttt{sorry} and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); every counterexample is a constructive, kernel-verified refutation.
+\textbf{Lean axiom check} covers the declarations linked to in-scope results. The only permitted axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \medskip
-\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Equivalence between Lean definitions and the paper's informal prose, external domain cutoffs or parameters left outside the formal statement, and results marked \emph{Out of scope}. The Blind LaTeX Audit below addresses semantic alignment.
+\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Correspondence with the paper, the authors' summaries, status labels and curated graph edges, or results marked \emph{Out of scope}.
 \end{tcolorbox}
 
 \Needspace{0.4\textheight}
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code, stripped of comments, back into mathematics. It was told not to open the paper, although file names hinted at the source. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code, stripped of comments, back into mathematics. It was told not to open the paper, although file names hinted at the source. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.}
 \end{tcolorbox}
 
 \medskip

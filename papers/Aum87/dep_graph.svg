@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 791 610" width="791" height="610" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 723 488" width="723" height="488" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
 <defs>
   <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
     <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="#57606a"/>
@@ -9,124 +9,124 @@
   .bp-edge { fill: none; stroke: #57606a; stroke-width: 1.45; }
   .bp-label { font-size: 11.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
 </style>
-<rect x="0" y="0" width="791" height="610" rx="8" fill="#ffffff"/>
+<rect x="0" y="0" width="723" height="488" rx="8" fill="#ffffff"/>
 <g class="bp-lib-cluster">
-  <rect x="14.0" y="6.0" width="763.0" height="82.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
-  <text x="24.0" y="18.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+  <rect x="4.0" y="0.0" width="715.0" height="82.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="14.0" y="12.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
 </g>
 <g class="bp-edges">
-  <path class="bp-edge" d="M 327.5 179.0 C 327.5 201.0, 472.5 208.5, 472.5 230.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 309.5 179.0 C 278.9 243.6, 192.4 268.2, 223.0 332.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 400.0 485.0 C 400.0 507.0, 636.5 514.7, 636.5 536.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 472.5 179.0 C 472.5 201.0, 327.5 208.5, 327.5 230.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 264.0 74.0 C 216.4 139.7, 261.9 164.8, 309.5 230.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 87.0 74.0 C 87.0 96.9, 309.5 105.6, 309.5 128.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 105.0 74.0 C 105.0 96.9, 472.5 105.6, 472.5 128.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 462.5 77.0 C 462.5 99.0, 327.5 106.5, 327.5 128.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 667.0 74.0 C 738.6 146.0, 467.6 260.7, 396.0 332.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 685.0 74.0 C 685.0 146.0, 559.5 260.7, 559.5 332.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 232.5 485.0 C 232.5 507.0, 317.5 514.5, 317.5 536.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 214.5 485.0 C 214.5 507.0, 163.5 514.5, 163.5 536.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 268.5 485.0 C 268.5 507.0, 618.5 514.7, 618.5 536.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 250.5 485.0 C 250.5 507.0, 472.5 514.5, 472.5 536.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 463.5 281.0 C 463.5 303.0, 378.0 310.7, 378.0 332.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 481.5 281.0 C 481.5 303.0, 541.5 310.7, 541.5 332.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 318.5 281.0 C 318.5 303.0, 241.0 310.7, 241.0 332.7" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 232.0 383.0 C 232.0 405.0, 400.0 412.5, 400.0 434.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 250.0 383.0 C 250.0 405.0, 554.0 412.5, 554.0 434.5" marker-end="url(#bp-arrow)"/>
-  <path class="bp-edge" d="M 214.0 383.0 C 214.0 405.0, 241.5 412.5, 241.5 434.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M421.5 151V150C421.5 162.5 410.5 162.5 410.5 175V180.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M439.5 151V150C439.5 167 489.5 167 489.5 184V230C489.5 242.5 223 242.5 223 255V260.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M504 391V390C504 402.5 578.5 402.5 578.5 415V420.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M272.5 151V150C272.5 162.5 263.5 162.5 263.5 175V180.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M238 68V70C238 87 351.5 87 351.5 104V150C351.5 162.5 281.5 162.5 281.5 175V180.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M95 68V70C95 82.5 421.5 82.5 421.5 95V100.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M77 68V70C77 82.5 272.5 82.5 272.5 95V100.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M420.5 71V70C420.5 82.5 439.5 82.5 439.5 95V100.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M618 68V70C618 87 509.5 87 509.5 104V150C509.5 167 509.5 167 509.5 184V230C509.5 242.5 362 242.5 362 255V260.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M618 68V70C618 87 509.5 87 509.5 104V150C509.5 167 509.5 167 509.5 184V230C509.5 242.5 509.5 242.5 509.5 255V260.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M214.5 390.8V390C214.5 402.5 291.5 402.5 291.5 415V420.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M196.5 389.1V390C196.5 402.5 153.5 402.5 153.5 415V420.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M250.5 389.1V390C250.5 402.5 560.5 402.5 560.5 415V420.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M232.5 390.8V390C232.5 402.5 430.5 402.5 430.5 415V420.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M401.5 230.8V230C401.5 242.5 344 242.5 344 255V260.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M419.5 230.8V230C419.5 242.5 491.5 242.5 491.5 255V260.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M272.5 231V230C272.5 242.5 205 242.5 205 255V260.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M232 310V310C232 322.5 504 322.5 504 335V340.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M214 311V310C214 322.5 366 322.5 366 335V340.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M196 310V310C196 322.5 223.5 322.5 223.5 335V340.5" marker-end="url(#bp-arrow)"/>
 </g>
 <g class="bp-nodes">
   <g class="bp-node bp-status-proved">
     <title>Def. 2.1 — Proved as stated (Aum87.isCEDistribution_iff)</title>
-    <rect class="bp-shape" x="255.5" y="132.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="318.5" y="155.0" fill="#0b3d1a">Def. 2.1</text>
+    <rect class="bp-shape" x="367.5" y="104.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="430.5" y="127.0" fill="#0b3d1a">Def. 2.1</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>Prop. 2.3 — Proved as stated (Aum87.proposition_2_3)</title>
-    <ellipse class="bp-shape" cx="472.5" cy="257.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="472.5" y="257.0" fill="#0b3d1a">Prop. 2.3</text>
+    <ellipse class="bp-shape" cx="410.5" cy="207.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="410.5" y="207.0" fill="#0b3d1a">Prop. 2.3</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>Info. system — Proved as stated (Aum87.InformationSystem)</title>
-    <rect class="bp-shape" x="409.5" y="132.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="472.5" y="155.0" fill="#0b3d1a">Info. system</text>
+    <rect class="bp-shape" x="209.5" y="104.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="272.5" y="127.0" fill="#0b3d1a">Info. system</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>Rationality — Proved as stated (Aum87.InformationSystem.IsRationalAt)</title>
-    <rect class="bp-shape" x="255.5" y="234.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="318.5" y="257.0" fill="#0b3d1a">Rationality</text>
+    <rect class="bp-shape" x="209.5" y="184.0" width="126.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="272.5" y="207.0" fill="#0b3d1a">Rationality</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>Main Theorem — Proved as stated (Aum87.mainTheorem)</title>
-    <ellipse class="bp-shape" cx="241.5" cy="461.0" rx="67.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="241.5" y="461.0" fill="#0b3d1a">Main Theorem</text>
+    <ellipse class="bp-shape" cx="223.5" cy="367.0" rx="67.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="223.5" y="367.0" fill="#0b3d1a">Main Theorem</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>Converse — Proved as stated (Aum87.converse)</title>
-    <ellipse class="bp-shape" cx="400.0" cy="461.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="400.0" y="461.0" fill="#0b3d1a">Converse</text>
+    <ellipse class="bp-shape" cx="504.0" cy="367.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="504.0" y="367.0" fill="#0b3d1a">Converse</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>§4(g) — Proved as stated (Aum87.isCEDistribution_iff_1974)</title>
-    <ellipse class="bp-shape" cx="627.5" cy="563.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="627.5" y="563.0" fill="#0b3d1a">§4(g)</text>
+    <ellipse class="bp-shape" cx="569.5" cy="447.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="569.5" y="447.0" fill="#0b3d1a">§4(g)</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>§4(h) — Proved as stated (Aum87.mainTheorem_commonKnowledge)</title>
-    <ellipse class="bp-shape" cx="163.5" cy="563.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="163.5" y="563.0" fill="#0b3d1a">§4(h)</text>
+    <ellipse class="bp-shape" cx="153.5" cy="447.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="153.5" y="447.0" fill="#0b3d1a">§4(h)</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>§5, priors — Proved as stated (Aum87.mainTheorem_subjective)</title>
-    <ellipse class="bp-shape" cx="232.0" cy="359.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="232.0" y="359.0" fill="#0b3d1a">§5, priors</text>
+    <ellipse class="bp-shape" cx="214.0" cy="287.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="214.0" y="287.0" fill="#0b3d1a">§5, priors</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>Figs. 4–5 — Proved as stated (Aum87.chicken_mainTheorem)</title>
-    <ellipse class="bp-shape" cx="317.5" cy="563.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="317.5" y="563.0" fill="#0b3d1a">Figs. 4–5</text>
+    <ellipse class="bp-shape" cx="291.5" cy="447.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="291.5" y="447.0" fill="#0b3d1a">Figs. 4–5</text>
   </g>
   <g class="bp-node bp-status-proved">
     <title>Figs. 6–7 — Proved as stated (Aum87.figure7_not_isCEDistribution)</title>
-    <ellipse class="bp-shape" cx="554.0" cy="461.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
-    <text class="bp-label" x="554.0" y="461.0" fill="#0b3d1a">Figs. 6–7</text>
+    <ellipse class="bp-shape" cx="366.0" cy="367.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="366.0" y="367.0" fill="#0b3d1a">Figs. 6–7</text>
   </g>
   <g class="bp-node bp-status-counterexample">
     <title>Footnote 14 — Refuted (counterexample proved) (Aum87.footnote14_counterexample)</title>
-    <ellipse class="bp-shape" cx="387.0" cy="359.0" rx="64.0" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
-    <text class="bp-label" x="387.0" y="359.0" fill="#6b0b22">Footnote 14</text>
+    <ellipse class="bp-shape" cx="353.0" cy="287.0" rx="64.0" ry="23.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="353.0" y="287.0" fill="#6b0b22">Footnote 14</text>
   </g>
   <g class="bp-node bp-status-fixed">
     <title>Note 14 fixed — Proved (corrected / extra hypothesis) (Aum87.footnote14_corrected)</title>
-    <ellipse class="bp-shape" cx="550.5" cy="359.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
-    <text class="bp-label" x="550.5" y="359.0" fill="#5c2b06">Note 14 fixed</text>
+    <ellipse class="bp-shape" cx="500.5" cy="287.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="500.5" y="287.0" fill="#5c2b06">Note 14 fixed</text>
   </g>
   <g class="bp-node bp-status-out_of_scope">
     <title>Not covered — Not formalized / out of scope</title>
-    <ellipse class="bp-shape" cx="472.5" cy="563.0" rx="64.0" ry="23.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
-    <text class="bp-label" x="472.5" y="563.0" fill="#475569">Not covered</text>
+    <ellipse class="bp-shape" cx="430.5" cy="447.0" rx="64.0" ry="23.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="430.5" y="447.0" fill="#475569">Not covered</text>
   </g>
   <g class="bp-node bp-status-library">
     <title>Conditional law — GameTheoryLib foundation (GameTheoryLib.MathlibExtras.condOn)</title>
-    <rect class="bp-shape" x="192.0" y="27.0" width="144.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
-    <text class="bp-label" x="264.0" y="50.0" fill="#321963">Conditional law</text>
+    <rect class="bp-shape" x="166.0" y="21.0" width="144.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="238.0" y="44.0" fill="#321963">Conditional law</text>
   </g>
   <g class="bp-node bp-status-library">
     <title>Strategic game — GameTheoryLib foundation (GameTheoryLib.StrategicGame)</title>
-    <rect class="bp-shape" x="28.0" y="27.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
-    <text class="bp-label" x="96.0" y="50.0" fill="#321963">Strategic game</text>
+    <rect class="bp-shape" x="18.0" y="21.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="86.0" y="44.0" fill="#321963">Strategic game</text>
   </g>
   <g class="bp-node bp-status-library">
     <title>Correlated equilibrium (law) — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsCorrelatedEquilibrium)</title>
-    <rect class="bp-shape" x="364.0" y="24.0" width="197.0" height="52.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
-    <text class="bp-label" x="462.5" y="43.0" fill="#321963">Correlated equilibrium</text>
-    <text class="bp-label" x="462.5" y="57.0" fill="#321963">(law)</text>
+    <rect class="bp-shape" x="322.0" y="18.0" width="197.0" height="52.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="420.5" y="37.0" fill="#321963">Correlated equilibrium</text>
+    <text class="bp-label" x="420.5" y="51.0" fill="#321963">(law)</text>
   </g>
   <g class="bp-node bp-status-library">
     <title>Mixed zero-sum game — GameTheoryLib foundation (GameTheoryLib.ZeroSumGame.mixedExtension)</title>
-    <rect class="bp-shape" x="589.0" y="27.0" width="174.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
-    <text class="bp-label" x="676.0" y="50.0" fill="#321963">Mixed zero-sum game</text>
+    <rect class="bp-shape" x="531.0" y="21.0" width="174.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="618.0" y="44.0" fill="#321963">Mixed zero-sum game</text>
   </g>
 </g>
 </svg>
