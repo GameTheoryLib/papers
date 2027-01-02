@@ -1,6 +1,6 @@
 # Perfect Equilibrium in a Bargaining Model (Lean 4)
 
-![Axioms Verified](https://img.shields.io/badge/axioms-Verified-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache-2.0-475569)
+![Axioms Verified](https://img.shields.io/badge/axioms-Verified-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-475569)
 
 Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaining Model*, Econometrica, 50(1), 97–109, (1982), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
@@ -98,6 +98,9 @@ lake env lean Check.lean   # print axioms of headline theorems
 Regenerate the reports with fresh axiom evidence.
 
 ```sh
+lake env lean --run \
+  .lake/packages/GameTheoryLib/scripts/paper-report/InspectPaper.lean \
+  Rub82 Rub82 inspect.json
 node .lake/packages/GameTheoryLib/scripts/paper-report/generate.mjs \
   --manifest paper.json --inspect inspect.json --audit BLIND_AUDIT.md --out .
 ```
