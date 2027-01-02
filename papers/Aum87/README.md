@@ -1,6 +1,6 @@
 # Correlated Equilibrium as an Expression of Bayesian Rationality (Lean 4)
 
-![0 sorry](https://img.shields.io/badge/sorry-0-146c43) ![Standard axioms](https://img.shields.io/badge/axioms-standard%20only-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache-2.0-475569)
+![Axioms Verified](https://img.shields.io/badge/axioms-Verified-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache-2.0-475569)
 
 Lean 4 formalization of **Robert J. Aumann**, *Correlated Equilibrium as an Expression of Bayesian Rationality*, Econometrica, 55(1), 1–18, (1987), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
@@ -8,9 +8,13 @@ Lean 4 formalization of **Robert J. Aumann**, *Correlated Equilibrium as an Expr
 
 ## Formalization scorecard
 
-| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope | Axioms |
-|---:|---:|---:|---:|---|
-| **11** | **1** | **1** | **1** | `propext`, `Classical.choice`, `Quot.sound` |
+**Lean axiom check** · Verified · 13/13 results checked · only standard axioms (InspectPaper.lean)
+
+The report authors classify the paper results below. The axiom check covers the in-scope Lean declarations.
+
+| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope |
+|---:|---:|---:|---:|
+| **11** | **1** | **1** | **1** |
 
 ## Audit provenance & disclosure
 
@@ -18,7 +22,7 @@ Lean 4 formalization of **Robert J. Aumann**, *Correlated Equilibrium as an Expr
 - **Formalization model / tooling:** Claude Opus 5.6
 - **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
 - **Human semantic review:** One colleague of the contributor read this report. No human has checked the Lean statements against the paper.
-- **Non-vacuity witness:** [`Aum87.chicken_mainTheorem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476) — Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5).
+- **Non-vacuity witness:** [`Aum87.chicken_mainTheorem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean#L476) *(Verified: compiled · standard axioms · applies paper result)* — Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5).
 - **Errata / author status:** Found by the AI formalizer and checked in Lean. Not checked against the paper by a human and not sent to the author or the journal.
 - **License:** Apache-2.0
 
@@ -26,7 +30,7 @@ Lean 4 formalization of **Robert J. Aumann**, *Correlated Equilibrium as an Expr
 
 *Summary: 1 discrepancy / counterexample · 1 strengthening · 1 routine case completed.*
 
-- ❌ **Correlated equilibria of zero-sum games need not mix optimal pairs** (Footnote 14, p. 14 · *Counterexample*): The failing claim is $\mu\in\mathrm{conv}\{x\otimes y: x,y\text{ optimal}\}$. A correlated equilibrium only requires each conditional law of the opponent's action to be optimal, which is weaker. The Main Theorem does not use the footnote. The remark it is attached to (a unique pair of optimal strategies, both pure, is the only correlated equilibrium) follows by hand from the corrected statement. (`Aum87.footnote14_counterexample`)
+- ❌ **Correlated equilibria of zero-sum games need not mix optimal pairs** (Footnote 14, p. 14 · *Counterexample*): The failing claim is $`\mu\in\mathrm{conv}\{x\otimes y: x,y\text{ optimal}\}`$. A correlated equilibrium only requires each conditional law of the opponent's action to be optimal, which is weaker. The Main Theorem does not use the footnote. The remark it is attached to (a unique pair of optimal strategies, both pure, is the only correlated equilibrium) follows by hand from the corrected statement. (`Aum87.footnote14_counterexample`)
 - 📝 **States whose information cell has probability zero** (Section 3, p. 7 and Section 4(d), p. 11 · *Routine case*): The paper does not say what happens at cells of prior probability zero, where the conditional expectation is undefined. Condition (2.2) says nothing about suggestions of probability zero, so the converse needs a convention there. (`Aum87.converse`)
 - ✨ **Only the support of the prior has to be finite** (Section 3, p. 6 and Section 4(c), p. 10 · *Strengthening*): The proof uses finiteness only to sum over cells of positive probability. (`Aum87.mainTheorem`)
 
@@ -69,13 +73,13 @@ Lean 4 formalization of **Robert J. Aumann**, *Correlated Equilibrium as an Expr
 
 ```sh
 lake exe cache get          # download Mathlib binaries
-lake build                  # verify 0 sorry (-EhasSorry)
+lake build --wfail          # build with warnings as errors
 lake env lean Check.lean   # print axioms of headline theorems
 ```
 
-Regenerate this README, `dep_graph.svg`, `AUDIT_REPORT.html`, and `AUDIT_REPORT.tex` from the pinned `GameTheoryLib` checkout:
+Regenerate the reports with fresh axiom evidence.
 
 ```sh
 node .lake/packages/GameTheoryLib/scripts/paper-report/generate.mjs \
-  --manifest paper.json --audit BLIND_AUDIT.md --out .
+  --manifest paper.json --inspect inspect.json --audit BLIND_AUDIT.md --out .
 ```

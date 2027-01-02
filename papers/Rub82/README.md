@@ -1,6 +1,6 @@
 # Perfect Equilibrium in a Bargaining Model (Lean 4)
 
-![0 sorry](https://img.shields.io/badge/sorry-0-146c43) ![Standard axioms](https://img.shields.io/badge/axioms-standard%20only-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache-2.0-475569)
+![Axioms Verified](https://img.shields.io/badge/axioms-Verified-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache-2.0-475569)
 
 Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaining Model*, Econometrica, 50(1), 97–109, (1982), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
@@ -8,9 +8,13 @@ Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaini
 
 ## Formalization scorecard
 
-| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope | Axioms |
-|---:|---:|---:|---:|---|
-| **17** | **9** | **1** | **1** | `propext`, `Classical.choice`, `Quot.sound` |
+**Lean axiom check** · Verified · 27/27 results checked · only standard axioms (InspectPaper.lean)
+
+The report authors classify the paper results below. The axiom check covers the in-scope Lean declarations.
+
+| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope |
+|---:|---:|---:|---:|
+| **17** | **9** | **1** | **1** |
 
 ## Audit provenance & disclosure
 
@@ -18,7 +22,7 @@ Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaini
 - **Formalization model / tooling:** Claude Opus 5.6
 - **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
 - **Human semantic review:** One colleague of the contributor read this report. No human has checked the Lean statements against the paper.
-- **Non-vacuity witness:** [`Rub82.main_theorem_half`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2212) — Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3.
+- **Non-vacuity witness:** [`Rub82.main_theorem_half`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2212) *(Verified: compiled · standard axioms · applies paper result)* — Applies the Theorem to discounting factors 1/2 and 1/2 and computes the unique equilibrium partition 2/3.
 - **Errata / author status:** Found during formalization. Not reported to the author and not checked against the paper by a human.
 - **License:** Apache-2.0
 
@@ -27,7 +31,7 @@ Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaini
 *Summary: 3 discrepancies / counterexamples · 1 strengthening · 2 routine cases completed.*
 
 - ❌ **Continuity (A-4) must hold in both directions** ((A-4), p. 101; Propositions 2–3 and Theorem, pp. 105–106 · *Counterexample*): The proofs treat $d_1$ and $d_2$ as continuous and assume that an exact indifference exists. That needs the reverse closure as well. With the printed form, $d_1$ can jump, (A-5) can hold vacuously, and $\Delta$ need not be connected. (`Rub82.printed_theorem_fails`)
-- 🔧 **Conclusion 1 (1) needs a cost of at most 1** (Conclusion 1, p. 107 · *Discrepancy*): When $c_2>1$ the number $c_2$ is not a partition. The equation $x=\min\{y+c_2,1\}$ used in the proof gives $x=1$. In part (2) the lower end of the interval is $\min(c,1)$ for the same reason. (`Rub82.printed_conclusion1_fails`)
+- 🔧 **Conclusion 1 (1) needs a cost of at most 1** (Conclusion 1, p. 107 · *Discrepancy*): When $c_2>1$ the number $c_2$ is not a partition. The equation $`x=\min\{y+c_2,1\}`$ used in the proof gives $x=1$. In part (2) the lower end of the interval is $\min(c,1)$ for the same reason. (`Rub82.printed_conclusion1_fails`)
 - 📝 **A discounting factor of 1 is outside the assumptions** (Family II, p. 101; Conclusion 2, p. 108 · *Routine case*): With $\delta_i=1$ player $i$ is indifferent to delay, so (A-2) fails and the Theorem does not apply. Conclusion 2 is still true. We prove it from a version of the Theorem in which only one player needs to be impatient. (`Rub82.discount_one_violates_time`)
 - 📝 **Every perfect equilibrium must be shown to reach agreement** (Lemmas 1–4, pp. 103–104 · *Routine case*): A continuation could be perpetual disagreement, where neither exists. We rule this out using continuity and the impatience of one player. Continuity is also used for a player whose portion is zero, a case on which (A-2) is silent. We have not settled whether the lemmas can fail from (A-1) and (A-2) alone. (`Rub82.IsPerfect.exists_agree`)
 - 🔧 **Reversed sign in the example of delayed agreement** (§6, p. 108 · *Discrepancy*): Player 2 rejects $s^1$ only if $1-\varepsilon(s^1)-c\ge 1-s^1$, which means $\varepsilon(s^1)\le s^1-c$. This agrees with the definition of $\varepsilon$ on p. 107. The last restriction concerns $\varepsilon(x_0)$. The partition that both players prefer to reach at once is $\varepsilon(x_0)$. (`Rub82.delayed_agreement`)
@@ -72,7 +76,7 @@ Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaini
 | **Proposition 4** | 🔧 Proved (fixed) | [`Rub82.proposition4`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1423) | Every perfect equilibrium partition comes from $\Delta$. |
 | **Theorem** | 🔧 Proved (fixed) | [`Rub82.main_theorem`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1494) | $A=\Delta_1$ and $B=\Delta_2$ are nonempty closed intervals, and $B=A-\varepsilon$. |
 | **Theorem, weaker assumptions** | ✅ Proved | [`Rub82.main_theorem_weak`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1446) | The same conclusion when delay is costless for one of the players. |
-| **Theorem as printed** | ❌ Counterexample | [`Rub82.printed_theorem_fails`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2158) | With (A-4) read literally, $\Delta_1$ can be the two-point set $\{2/5,13/20\}$. |
+| **Theorem as printed** | ❌ Counterexample | [`Rub82.printed_theorem_fails`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L2158) | With (A-4) read literally, $\Delta_1$ can be the two-point set $`\{2/5,13/20\}`$. |
 | **Conclusion 1 (1)** | 🔧 Proved (fixed) | [`Rub82.conclusion1_gt`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1743) | If $c_1>c_2$, the only equilibrium partition is $\min(c_2,1)$. |
 | **Conclusion 1 (2)** | 🔧 Proved (fixed) | [`Rub82.conclusion1_eq`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1767) | If $c_1=c_2=c$, the equilibrium partitions are $[\min(c,1),1]$. |
 | **Conclusion 1 (3)** | ✅ Proved | [`Rub82.conclusion1_lt`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rub82/Rub82.lean#L1798) | If $c_1<c_2$, player 1 gets the whole pie. |
@@ -87,13 +91,13 @@ Lean 4 formalization of **Ariel Rubinstein**, *Perfect Equilibrium in a Bargaini
 
 ```sh
 lake exe cache get          # download Mathlib binaries
-lake build                  # verify 0 sorry (-EhasSorry)
+lake build --wfail          # build with warnings as errors
 lake env lean Check.lean   # print axioms of headline theorems
 ```
 
-Regenerate this README, `dep_graph.svg`, `AUDIT_REPORT.html`, and `AUDIT_REPORT.tex` from the pinned `GameTheoryLib` checkout:
+Regenerate the reports with fresh axiom evidence.
 
 ```sh
 node .lake/packages/GameTheoryLib/scripts/paper-report/generate.mjs \
-  --manifest paper.json --audit BLIND_AUDIT.md --out .
+  --manifest paper.json --inspect inspect.json --audit BLIND_AUDIT.md --out .
 ```

@@ -58,17 +58,17 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \sloppy
 \maketitle
 
-\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Verification Certificate}]
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Lean Axiom Check and Paper Status}]
 \renewcommand{\arraystretch}{1.25}
 \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
-\textbf{Axiom audit:} & \bppill{bpProvedBg}{bpProvedStroke}{PASS} \,Zero \texttt{sorry}; only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) \\
+\textbf{Axiom audit:} & Verified $\cdot$ 13/13 results checked $\cdot$ only standard axioms (InspectPaper.lean) \\
 \textbf{Scorecard:} & 11 proved as stated $\cdot$ 1 proved (fixed) $\cdot$ 1 counterexamples $\cdot$ 1 out of scope \\
 \textbf{Findings:} & 1 discrepancy $\cdot$ 1 strengthening $\cdot$ 1 routine case completed \\
 \textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{ccfc6ade}) \\
 \textbf{Paper edition:} & Published PDF from JSTOR (Econometrica 55(1), 1--18, 1987)~\cite{paper} (audited 2026-12-29) \\
 \textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
 \textbf{Human review:} & One colleague of the contributor read this report. No human has checked the Lean statements against the paper. \\
-\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L476}{\texttt{Aum87.\allowbreak chicken\_\allowbreak main\allowbreak Theorem}} --- Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5). \\
+\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/Aum87/Aum87.lean\#L476}{\texttt{Aum87.\allowbreak chicken\_\allowbreak main\allowbreak Theorem}} (Verified) --- Applies the Main Theorem to a three-state information system for chicken (Figures 4 and 5). \\
 \textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Found by the AI formalizer and checked in Lean. Not checked against the paper by a human and not sent to the author or the journal. \\
 \textbf{Interactive web:} & \href{https://gametheorylib.org/papers/Aum87/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/Aum87/AUDIT_REPORT.html}{Interactive HTML Report} \\
 \textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
@@ -147,8 +147,8 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \end{center}
 
 \Needspace{0.3\textheight}
-\section*{Summary of Verified Paper Results}\label{sec:map}
-{\small\color{bpMuted} Each row summarizes what was established in standard mathematical notation; parenthesized names link directly to the corresponding Lean declaration. Some results link to a finding that explains them.}
+\section*{Summary of Paper Results}\label{sec:map}
+{\small\color{bpMuted} The authors classify the listed results. Parenthesized names link to the corresponding Lean declarations. Some results link to a finding that explains them.}
 
 \medskip
 \renewcommand{\arraystretch}{1.35}
@@ -209,7 +209,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Printed in paper:} The footnote claims, for every two-person zero-sum game, that each correlated equilibrium is a convex combination of pairs of optimal strategies.
 
 \medskip
-\textbf{Machine-checked counterexample:} Row payoffs $M=\begin{pmatrix}0&0&-1&2\\0&0&2&-1\\1&-2&0&0\\-2&1&0&0\end{pmatrix}$, value $0$. Take $\mu=\frac13$ on $(1,1)$ and $(2,2)$, and $\frac16$ on $(1,2)$ and $(2,1)$. This is a correlated equilibrium distribution. Optimal strategies use only the first two actions, each with probability in $[\frac13,\frac23]$, so every optimal pair satisfies $x_1y_1+x_2y_2\le\frac59$, and so does every mixture. But $\mu(1,1)+\mu(2,2)=\frac23>\frac59$.
+\textbf{Counterexample:} Row payoffs $M=\begin{pmatrix}0&0&-1&2\\0&0&2&-1\\1&-2&0&0\\-2&1&0&0\end{pmatrix}$, value $0$. Take $\mu=\frac13$ on $(1,1)$ and $(2,2)$, and $\frac16$ on $(1,2)$ and $(2,1)$. This is a correlated equilibrium distribution. Optimal strategies use only the first two actions, each with probability in $[\frac13,\frac23]$, so every optimal pair satisfies $x_1y_1+x_2y_2\le\frac59$, and so does every mixture. But $\mu(1,1)+\mu(2,2)=\frac23>\frac59$.
 
 \medskip
 \textbf{Suggested LaTeX revision:} More generally, in any 2-person 0-sum game, for every correlated equilibrium and every action suggested with positive probability, the conditional distribution of the other player's action is an optimal strategy of the other player.
@@ -257,7 +257,7 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \textbf{Stated in paper:} The game has $n$ players and the set $\Omega$ of states is finite.
 
 \medskip
-\textbf{Stronger result proved in Lean:} The players, the actions and the states may be infinite in number, provided the prior has finite support.
+\textbf{Stronger result:} The players, the actions and the states may be infinite in number, provided the prior has finite support.
 
 \medskip
 \textbf{Suggested note / revision:} No correction needed. One may remark that $\Omega$ can be any set and $p$ any probability with finite support.
@@ -290,16 +290,16 @@ Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
 \rowcolors{1}{}{}
 
 \begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
-\textbf{\sffamily\color{bpProvedStroke} Machine-checked by Lean 4:} Every proved result follows logically from the formalized definitions with zero \texttt{sorry} and only standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}); every counterexample is a constructive, kernel-verified refutation.
+\textbf{Lean axiom check} covers the declarations linked to in-scope results. The only permitted axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \medskip
-\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Equivalence between Lean definitions and the paper's informal prose, external domain cutoffs or parameters left outside the formal statement, and results marked \emph{Out of scope}. The Blind LaTeX Audit below addresses semantic alignment.
+\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Correspondence with the paper, the authors' summaries, status labels and curated graph edges, or results marked \emph{Out of scope}.
 \end{tcolorbox}
 
 \Needspace{0.4\textheight}
 \section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
 \begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
-{\small\textbf{Audit protocol:} A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND\_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first. Because the blind auditor inspects only the \texttt{.lean} source without the paper, internal Lean declaration names may appear below.}
+{\small\textbf{Audit protocol:} A separate AI session read the Lean file with all comments removed, together with the library definitions it uses, and wrote its translation without access to the paper or to the commented file. The formalizing session then compared that translation with the paper and edited it into BLIND\_AUDIT.md. Declaration names such as mainTheorem or footnote14 were visible to the blind session. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.}
 \end{tcolorbox}
 
 \medskip

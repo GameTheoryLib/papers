@@ -1,6 +1,6 @@
 # An Iterative Method of Solving a Game (Lean 4)
 
-![0 sorry](https://img.shields.io/badge/sorry-0-146c43) ![Standard axioms](https://img.shields.io/badge/axioms-standard%20only-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache-2.0-475569)
+![Axioms Verified](https://img.shields.io/badge/axioms-Verified-146c43) ![Lean v4.36.0](https://img.shields.io/badge/Lean-v4.36.0-4d227a) [![Built with GameTheoryLib](https://img.shields.io/badge/Built%20with-GameTheoryLib-4a237a)](https://gametheorylib.org/) ![Blind LaTeX Audit](https://img.shields.io/badge/blind%20audit-included-9c1963) ![License Apache-2.0](https://img.shields.io/badge/license-Apache-2.0-475569)
 
 Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Game*, Annals of Mathematics, 54(2), 296–301, (1951), built on [GameTheoryLib](https://github.com/GameTheoryLib/GameTheoryLib).
 
@@ -8,9 +8,13 @@ Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Ga
 
 ## Formalization scorecard
 
-| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope | Axioms |
-|---:|---:|---:|---:|---|
-| **13** | **0** | **1** | **0** | `propext`, `Classical.choice`, `Quot.sound` |
+**Lean axiom check** · Verified · 14/14 results checked · only standard axioms (InspectPaper.lean)
+
+The report authors classify the paper results below. The axiom check covers the in-scope Lean declarations.
+
+| Proved as stated | Proved (fixed / qualified) | Refuted (counterexample) | Out of scope |
+|---:|---:|---:|---:|
+| **13** | **0** | **1** | **0** |
 
 ## Audit provenance & disclosure
 
@@ -18,7 +22,7 @@ Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Ga
 - **Formalization model / tooling:** Claude Opus 5.6
 - **Blind audit model:** Claude Opus 5.6 (two separate sessions, neither given the paper)
 - **Human semantic review:** One colleague of the contributor read this report. No human has checked the Lean statements against the paper.
-- **Non-vacuity witness:** [`Rob51.main_theorem_pennies`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1075) — Applies the Theorem to an explicit vector system of period 8 in matching pennies.
+- **Non-vacuity witness:** [`Rob51.main_theorem_pennies`](https://github.com/GameTheoryLib/papers/blob/main/papers/Rob51/Rob51.lean#L1075) *(Verified: compiled · standard axioms · applies paper result)* — Applies the Theorem to an explicit vector system of period 8 in matching pennies.
 - **Errata / author status:** Findings not yet checked against the paper by a human
 - **License:** Apache-2.0
 
@@ -28,7 +32,7 @@ Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Ga
 
 - ❌ **The last display prints min V(t) instead of min U(t)** (Last display, p. 301 · *Counterexample*): The failing claim is $\lim_{t\to\infty}\min V(t)/t=v$. The Theorem on p. 297 has $\min U(t)$, which is what the proof shows. This is a misprint. (`Rob51.last_display_min_V_false`)
 - ✨ **The starting condition is not needed for the Theorem** (Definition 1, p. 296; Theorem, p. 297 · *Strengthening*): The limits hold from any starting vectors. Adding a constant to all entries of $U$ changes no choice, and the constant vanishes after division by $t$. Lemmas 3 and 4 do use the condition. (`Rob51.main_theorem_of_step`)
-- 📝 **Small times in the explicit threshold of Lemma 4** (Proof of Lemma 4, pp. 300–301 · *Routine case*): The times $0<t\le t^*$ follow from the growth bound $2at$. At $t=0$ the announced bound fails for the zero matrix, where $a=0$ and it reads $0<0$. This was checked by hand, not in Lean. Lemma 4 as stated is not affected. (`Rob51.lemma4`)
+- 📝 **Small times in the explicit threshold of Lemma 4** (Proof of Lemma 4, pp. 300–301 · *Routine case*): The times $`0<t\le t^*`$ follow from the growth bound $2at$. At $t=0$ the announced bound fails for the zero matrix, where $a=0$ and it reads $0<0$. This was checked by hand, not in Lean. Lemma 4 as stated is not affected. (`Rob51.lemma4`)
 - 📝 **Deleting a column, and the alternating rule** (Proof of Lemma 4, pp. 299–300; remark on p. 297 · *Routine case*): Both deletions are proved, and every lemma holds for both rules. The induction uses paths that follow the rule up to a finite time, so the restricted path need not be extended. (`Rob51.inequality_three_col`)
 
 ## Modeling assumptions & verification scope
@@ -71,13 +75,13 @@ Lean 4 formalization of **Julia Robinson**, *An Iterative Method of Solving a Ga
 
 ```sh
 lake exe cache get          # download Mathlib binaries
-lake build                  # verify 0 sorry (-EhasSorry)
+lake build --wfail          # build with warnings as errors
 lake env lean Check.lean   # print axioms of headline theorems
 ```
 
-Regenerate this README, `dep_graph.svg`, `AUDIT_REPORT.html`, and `AUDIT_REPORT.tex` from the pinned `GameTheoryLib` checkout:
+Regenerate the reports with fresh axiom evidence.
 
 ```sh
 node .lake/packages/GameTheoryLib/scripts/paper-report/generate.mjs \
-  --manifest paper.json --audit BLIND_AUDIT.md --out .
+  --manifest paper.json --inspect inspect.json --audit BLIND_AUDIT.md --out .
 ```
