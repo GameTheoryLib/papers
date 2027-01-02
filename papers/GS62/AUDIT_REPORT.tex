@@ -1,0 +1,575 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning}
+\usepackage[colorlinks=true,linkcolor=bpPlum,citecolor=bpPlum,urlcolor=bpAccent]{hyperref}
+
+\definecolor{bpPlum}{HTML}{4D227A}
+\definecolor{bpAccent}{HTML}{9C1963}
+\definecolor{bpMuted}{HTML}{524B5C}
+\definecolor{bpEdge}{HTML}{6B6375}
+\definecolor{bpRowAlt}{HTML}{FAF7FC}
+\definecolor{bpProvedFill}{HTML}{9CEC8B}
+\definecolor{bpProvedBg}{HTML}{EAF7F0}
+\definecolor{bpProvedStroke}{HTML}{1A7F37}
+\definecolor{bpStrengthBg}{HTML}{E6F7F5}
+\definecolor{bpStrengthStroke}{HTML}{0F766E}
+\definecolor{bpFixedFill}{HTML}{FDE68A}
+\definecolor{bpFixedStroke}{HTML}{B45309}
+\definecolor{bpFixedBg}{HTML}{FEF9E7}
+\definecolor{bpCounterFill}{HTML}{FECDD3}
+\definecolor{bpCounterStroke}{HTML}{BE123C}
+\definecolor{bpCounterBg}{HTML}{FFF1F4}
+\definecolor{bpScopeFill}{HTML}{F4F6F8}
+\definecolor{bpScopeStroke}{HTML}{64748B}
+\definecolor{bpLibFill}{HTML}{F0EAF7}
+\definecolor{bpLibStroke}{HTML}{4D227A}
+
+\newcommand{\bppill}[3]{%
+  \tcbox[on line, colback=#1, colframe=#2!65!white, boxrule=0.5pt, arc=6pt,
+         left=5pt, right=5pt, top=1.5pt, bottom=1.5pt, boxsep=0pt,
+         fontupper=\sffamily\scriptsize\bfseries\color{#2}]{#3}%
+}
+
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\LTpre}{0pt}
+\setlength{\LTpost}{\medskipamount}
+
+\title{\vspace{-1.3cm}{\small\sffamily\bfseries\color{bpPlum} GAMETHEORYLIB $\cdot$ FORMALIZATION AUDIT REPORT}\\[5pt]
+\textbf{College Admissions and the Stability of Marriage}}
+\author{D. Gale, L. S. Shapley\\{\small\emph{The American Mathematical Monthly, 69(1), 9--15, (1962)}}}
+\date{\small Formalized by: Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor\\[2pt]
+Built on: \href{https://gametheorylib.org/}{GameTheoryLib}~\cite{gametheorylib}}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.8pt, arc=4pt, left=10pt, right=10pt, top=7pt, bottom=7pt, title={\sffamily\bfseries Lean Axiom Check and Paper Status}]
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\textbf{Axiom audit:} & Verified $\cdot$ 21/21 results checked $\cdot$ only standard axioms (InspectPaper.lean) \\
+\textbf{Scorecard:} & 18 proved as stated $\cdot$ 2 proved (fixed) $\cdot$ 1 counterexamples $\cdot$ 1 out of scope \\
+\textbf{Findings:} & 2 discrepancies $\cdot$ 3 strengthenings $\cdot$ 1 routine case completed \\
+\textbf{Environment:} & Lean v4.36.0 $\cdot$ GameTheoryLib (\texttt{d32707d1}) \\
+\textbf{Paper edition:} & Published PDF (The American Mathematical Monthly 69(1), 9--15, 1962; JSTOR scan)~\cite{paper} (audited 2026-12-30) \\
+\textbf{AI / tooling:} & Formalization: Claude Opus 5.6 $\cdot$ Blind audit: Claude Opus 5.6 (two separate sessions, neither given the paper) \\
+\textbf{Human review:} & None yet. No human has reviewed this work. \\
+\textbf{Non-vacuity:} & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1185}{\texttt{GS62.\allowbreak theorem2\_\allowbreak sample}} (Verified) --- Applies Theorem 2 to four applicants and two colleges. Theorem 1 is applied to Example 1 in {\footnotesize\texttt{theorem1\_\allowbreak example1}}. \\
+\textbf{License:} & \texttt{Apache-2.\allowbreak 0} $\cdot$ Findings not yet reviewed by a human \\
+\textbf{Interactive web:} & \href{https://gametheorylib.org/papers/GS62/dep_graph.html}{Interactive Blueprint Graph} $\cdot$ \href{https://gametheorylib.org/papers/GS62/AUDIT_REPORT.html}{Interactive HTML Report} \\
+\textbf{Repository:} & \url{https://github.com/GameTheoryLib/papers}~\cite{formalization} \\
+\textbf{Paper DOI:} & \href{https://doi.org/10.2307/2312726}{\texttt{10.2307/2312726}} \\
+\textbf{In this report:} & {\small \hyperref[sec:graph]{Blueprint Graph (p.~\pageref{sec:graph})} $\cdot$ \hyperref[sec:map]{Summary Table (p.~\pageref{sec:map})} $\cdot$ \hyperref[sec:errata]{Findings (p.~\pageref{sec:errata})} $\cdot$ \hyperref[sec:scope]{Scope \& Deltas (p.~\pageref{sec:scope})} $\cdot$ \hyperref[sec:audit]{Blind Audit (p.~\pageref{sec:audit})} $\cdot$ \hyperref[sec:appendix]{Lean Index (p.~\pageref{sec:appendix})} $\cdot$ \hyperref[sec:references]{References (p.~\pageref{sec:references})}} \\
+\end{tabularx}
+\end{tcolorbox}
+
+\section*{Dependency Graph (Classical Lean Blueprint)}\label{sec:graph}
+\begin{center}
+\resizebox{0.94\linewidth}{!}{%
+\begin{tikzpicture}[
+  >={Stealth[length=2.4mm, width=1.8mm, inset=0.75mm]},
+  bpdef/.style={rectangle, rounded corners=3pt, draw, line width=0.95pt, align=center, font=\sffamily\scriptsize\bfseries, inner sep=4.5pt, minimum height=0.72cm},
+  bpthm/.style={ellipse, draw, line width=0.95pt, align=center, font=\sffamily\scriptsize\bfseries, inner sep=3pt, minimum height=0.76cm},
+  bpedge/.style={->, draw=bpEdge, line width=0.75pt}
+]
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n0) at (11.09,9.56) {Admissions problem};
+  \node[bpdef, fill=bpFixedFill, draw=bpFixedStroke] (n1) at (7.26,7.37) {Unstable assignment};
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n2) at (2.37,5.17) {Optimal assignment};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n3) at (14.32,2.98) {Uniqueness of the\\optimum};
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n4) at (15.07,9.56) {Marriage problem};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n5) at (19.30,7.37) {Example 1};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n6) at (22.57,7.37) {Example 2};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n7) at (18.65,9.56) {Example 3\\(roommates)};
+  \node[bpdef, fill=bpProvedFill, draw=bpProvedStroke] (n8) at (11.55,7.37) {Deferred acceptance};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n9) at (6.67,5.17) {Stability (Section\\4)};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n10) at (12.69,0.90) {Number of stages};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n11) at (27.13,5.17) {Ten iterations};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n12) at (16.39,0.90) {Theorem 1};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n13) at (18.44,2.98) {Unequal numbers};
+  \node[bpthm, fill=bpFixedFill, draw=bpFixedStroke] (n14) at (10.71,5.17) {Filled quotas};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n15) at (10.54,2.98) {Theorem 2};
+  \node[bpthm, fill=bpCounterFill, draw=bpCounterStroke] (n16) at (23.01,5.17) {Theorem 2, printed\\definition};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n17) at (20.26,0.90) {The two procedures};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n18) at (14.60,5.17) {Fair assignments};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n19) at (18.72,5.17) {Application game};
+  \node[bpthm, fill=bpProvedFill, draw=bpProvedStroke] (n20) at (8.73,0.90) {Worked example};
+  \node[bpthm, fill=bpScopeFill, draw=bpScopeStroke, dashed] (n21) at (15.68,7.37) {College-optimal\\assignment};
+  \node[bpdef, fill=bpLibFill, draw=bpLibStroke] (n22) at (12.74,11.63) {Strategic Game};
+  \node[bpdef, fill=bpLibFill, draw=bpLibStroke] (n23) at (16.40,11.63) {Nash Equilibrium};
+  \draw[bpedge] (n8) -- (n18);
+  \draw[bpedge] (n8) -- (n16);
+  \draw[bpedge] (n8) -- (n9);
+  \draw[bpedge] (n8) -- (n11);
+  \draw[bpedge] (n18) -- (n15);
+  \draw[bpedge] (n22) -- (n19);
+  \draw[bpedge] (n23) -- (n19);
+  \draw[bpedge] (n4) -- (n17);
+  \draw[bpedge] (n4) -- (n10);
+  \draw[bpedge] (n4) -- (n5);
+  \draw[bpedge] (n4) -- (n6);
+  \draw[bpedge] (n4) -- (n11);
+  \draw[bpedge] (n4) -- (n12);
+  \draw[bpedge] (n4) -- (n13);
+  \draw[bpedge] (n0) -- (n21);
+  \draw[bpedge] (n0) -- (n8);
+  \draw[bpedge] (n0) -- (n1);
+  \draw[bpedge] (n2) -- (n15);
+  \draw[bpedge] (n2) -- (n3);
+  \draw[bpedge] (n14) -- (n17);
+  \draw[bpedge] (n14) -- (n10);
+  \draw[bpedge] (n14) -- (n12);
+  \draw[bpedge] (n9) -- (n15);
+  \draw[bpedge] (n9) -- (n13);
+  \draw[bpedge] (n15) -- (n17);
+  \draw[bpedge] (n15) -- (n10);
+  \draw[bpedge] (n15) -- (n20);
+  \draw[bpedge] (n15) -- (n12);
+  \draw[bpedge] (n1) -- (n16);
+  \draw[bpedge] (n1) -- (n19);
+  \draw[bpedge] (n1) -- (n2);
+  \draw[bpedge] (n1) -- (n14);
+  \draw[bpedge] (n1) -- (n9);
+\end{tikzpicture}%
+}
+\par\smallskip\nopagebreak
+% Visual classical blueprint legend (two crisp aligned rows)
+\begin{tikzpicture}[baseline=-0.5ex, font=\sffamily\scriptsize]
+  \node[rectangle, rounded corners=1.5pt, draw=bpScopeStroke, fill=bpScopeFill, minimum width=0.55cm, minimum height=0.28cm] (l1) at (0,0) {};
+  \node[right=3pt of l1, text=bpMuted] {Definition};
+  \node[ellipse, draw=bpScopeStroke, fill=bpScopeFill, minimum width=0.6cm, minimum height=0.3cm] (l2) at (3.4,0) {};
+  \node[right=3pt of l2, text=bpMuted] {Theorem / Lemma};
+  \node[rectangle, rounded corners=1.5pt, draw=bpLibStroke, fill=bpLibFill, minimum width=0.55cm, minimum height=0.28cm] (l7) at (7.4,0) {};
+  \node[right=3pt of l7, text=bpMuted] {GameTheoryLib foundation};
+  \node[ellipse, draw=bpProvedStroke, fill=bpProvedFill, minimum width=0.55cm, minimum height=0.28cm] (l3) at (0,-0.55) {};
+  \node[right=3pt of l3, text=bpMuted] {Proved};
+  \node[ellipse, draw=bpFixedStroke, fill=bpFixedFill, minimum width=0.55cm, minimum height=0.28cm] (l4) at (3.4,-0.55) {};
+  \node[right=3pt of l4, text=bpMuted] {Fixed};
+  \node[ellipse, draw=bpCounterStroke, fill=bpCounterFill, minimum width=0.55cm, minimum height=0.28cm] (l5) at (7.4,-0.55) {};
+  \node[right=3pt of l5, text=bpMuted] {Counterexample};
+  \node[ellipse, draw=bpScopeStroke, fill=bpScopeFill, dashed, minimum width=0.55cm, minimum height=0.28cm] (l6) at (11.2,-0.55) {};
+  \node[right=3pt of l6, text=bpMuted] {Out of scope};
+\end{tikzpicture}
+\end{center}
+
+\Needspace{0.3\textheight}
+\section*{Summary of Paper Results}\label{sec:map}
+{\small\color{bpMuted} The authors classify the listed results. Parenthesized names link to the corresponding Lean declarations. Some results link to a finding that explains them.}
+
+\medskip
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\centering\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-6.1cm-4\tabcolsep\relax}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Status} & \textbf{\sffamily Mathematical summary} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\leavevmode\phantomsection\label{result:1}\textbf{Admissions problem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L51}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Applicants and colleges rank each other on lists without ties. College $A$ has quota $q_A$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:2}\textbf{Unstable assignment}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L104}{\texttt{Is\allowbreak Stable}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & Stability, completed so that it covers unassigned applicants and free places. The printed version is {\footnotesize\texttt{IsUnstableAsPrinted}}.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:2]{Finding 2 (p.~\pageref{finding:2})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:3}\textbf{Optimal assignment}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L130}{\texttt{Is\allowbreak Optimal}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & A stable assignment that every applicant likes at least as much as any other stable one. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:4}\textbf{Uniqueness of the optimum}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L304}{\texttt{unique}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & There is at most one optimal assignment. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:5}\textbf{Marriage problem}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L856}{\texttt{Is\allowbreak Stable}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Men and women rank each other. A set of marriages is stable if no man and woman prefer each other to their mates. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:6}\textbf{Example 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1063}{\texttt{GS62.\allowbreak example1\_\allowbreak is\allowbreak Stable\_\allowbreak iff}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Exactly three of the six sets of marriages are stable. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:7}\textbf{Example 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1070}{\texttt{GS62.\allowbreak example2\_\allowbreak is\allowbreak Stable\_\allowbreak iff}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The circled set of marriages is the only stable one. Nobody gets a first choice in it ({\footnotesize\texttt{example2\_\allowbreak no\_\allowbreak first\_\allowbreak choice}}). \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:8}\textbf{Example 3 (roommates)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1088}{\texttt{GS62.\allowbreak example3\_\allowbreak no\_\allowbreak stable\_\allowbreak pairing}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Four boys who have no stable division into pairs, whatever the preferences of $\delta$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:9}\textbf{Deferred acceptance}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L178}{\texttt{deferred\allowbreak Acceptance}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The procedure in stages: applicants apply to the best college that has not rejected them, and colleges keep the best applicants up to the quota. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:10}\textbf{Stability (Section 4)}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L627}{\texttt{is\allowbreak Stable\_\allowbreak deferred\allowbreak Acceptance}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The procedure for college admissions gives a stable assignment. The paper leaves the proof to the reader.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:3]{Finding 3 (p.~\pageref{finding:3})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:11}\textbf{Number of stages}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L978}{\texttt{exists\_\allowbreak proposal}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & With $n$ men and $n$ women, every woman has a proposal by stage $n^2-2n+2$.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:5]{Finding 5 (p.~\pageref{finding:5})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:12}\textbf{Ten iterations}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1131}{\texttt{GS62.\allowbreak example\allowbreak Ten\_\allowbreak stages}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The procedure takes exactly ten stages in the example on p. 13, so the bound is attained for $n=4$. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:13}\textbf{Theorem 1}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1021}{\texttt{theorem1}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & There is always a stable set of marriages. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:14}\textbf{Unequal numbers}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L926}{\texttt{exists\_\allowbreak wife}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & In a stable assignment, nobody on the smaller side stays single. The case of more men than women is {\footnotesize\texttt{exists\_\allowbreak husband}}. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:15}\textbf{Filled quotas}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L321}{\texttt{card\_\allowbreak eq\_\allowbreak quota}})} & \bppill{bpFixedBg}{bpFixedStroke}{Fixed} & With enough applicants, every college gets precisely its quota. The condition that everybody is on every list is added. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:16}\textbf{Theorem 2}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L678}{\texttt{theorem2}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & The procedure gives the optimal assignment. For marriages, see {\footnotesize\texttt{exists\_\allowbreak isManOptimal}}. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:17}\textbf{Theorem 2, printed definition}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1153}{\texttt{GS62.\allowbreak theorem2\_\allowbreak as\_\allowbreak printed\_\allowbreak false}})} & \bppill{bpCounterBg}{bpCounterStroke}{Counterexample} & With the printed definition of an unstable assignment, Theorem 2 fails if someone is unassigned. It holds if nobody is ({\footnotesize\texttt{theorem2\_\allowbreak as\_\allowbreak printed}}).\newline{\footnotesize\color{bpMuted}See \hyperref[finding:1]{Finding 1 (p.~\pageref{finding:1})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:18}\textbf{The two procedures}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L989}{\texttt{procedures\_\allowbreak agree\_\allowbreak iff}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Men proposing and women proposing give the same marriages exactly when only one stable set exists.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:6]{Finding 6 (p.~\pageref{finding:6})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:19}\textbf{Fair assignments}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L665}{\texttt{deferred\allowbreak Acceptance\_\allowbreak le\_\allowbreak of\_\allowbreak is\allowbreak Fair}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Not in the paper: the procedure is at least as good for the applicants as any assignment without justified envy.\newline{\footnotesize\color{bpMuted}See \hyperref[finding:4]{Finding 4 (p.~\pageref{finding:4})}.} \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:20}\textbf{Application game}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L824}{\texttt{is\allowbreak Stable\_\allowbreak iff\_\allowbreak exists\_\allowbreak is\allowbreak Nash\allowbreak Equilibrium}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Not in the paper: stable assignments are the Nash equilibrium outcomes when every applicant applies to one college. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:21}\textbf{Worked example}\newline{\scriptsize\color{bpMuted}(Lean: \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1185}{\texttt{GS62.\allowbreak theorem2\_\allowbreak sample}})} & \bppill{bpProvedBg}{bpProvedStroke}{Proved} & Theorem 2 applied to four applicants and two colleges, with a second stable assignment that is worse. \\
+\addlinespace[5pt]
+\leavevmode\phantomsection\label{result:22}\textbf{College-optimal assignment} & \bppill{bpScopeFill}{bpScopeStroke}{Out of scope} & The remark on p. 14 that an inverted procedure is best for the colleges. \\
+\end{longtable}
+\rowcolors{1}{}{}
+
+\Needspace{0.3\textheight}
+\section*{Audit Findings: Discrepancies, Counterexamples, and Strengthenings}\label{sec:errata}
+{\small\color{bpMuted} Each finding explains a result in the table above, in the paper's own notation. Formal Lean witnesses appear in each card footer.}
+
+\medskip
+\begin{tcolorbox}[
+  colback=bpFixedBg, colframe=bpCounterStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 1: The printed definition of an unstable assignment overlooks unassigned applicants},
+  phantomlabel={finding:1},
+  subtitle style={boxrule=0pt, colback=bpCounterStroke!14!white, colupper=bpCounterStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{First Definition of Section 2, p. 10; Theorem 2, p. 14 $\cdot$ Counterexample proved $\cdot$ \hyperref[result:17]{Table entry: Theorem 2, printed definition}}
+\textbf{Printed in paper:} An assignment is unstable if applicants $\alpha$ and $\beta$ are assigned to colleges $A$ and $B$, although $\beta$ prefers $A$ to $B$ and $A$ prefers $\beta$ to $\alpha$.
+
+\medskip
+\textbf{Counterexample:} One college $A$ with one place, two applicants $\alpha,\beta$ who both want it, and $A$ prefers $\beta$. The assignment $\alpha\mapsto A$ with $\beta$ unassigned is not unstable in the printed sense. The procedure rejects $\alpha$, so $\alpha$ is strictly better off in this assignment than under the procedure, against Theorem 2. If unassigned applicants are included in the definition, Theorem 2 is correct and proved.
+
+\medskip
+\textbf{Suggested LaTeX revision:} Add to the definition: ``or if $\beta$ is not assigned to any college, would accept $A$, and $A$ prefers $\beta$ to $\alpha$''.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1153}{\texttt{GS62.\allowbreak theorem2\_\allowbreak as\_\allowbreak printed\_\allowbreak false}} \,(in \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpFixedBg, colframe=bpFixedStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 2: The printed definition also overlooks free places},
+  phantomlabel={finding:2},
+  subtitle style={boxrule=0pt, colback=bpFixedStroke!14!white, colupper=bpFixedStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{First Definition of Section 2, p. 10 $\cdot$ Discrepancy / extra hypothesis $\cdot$ \hyperref[result:2]{Table entry: Unstable assignment}}
+\textbf{Printed in paper:} The definition compares $\beta$ only with an applicant $\alpha$ whom $A$ has admitted.
+
+\medskip
+\textbf{Exact gap \& diagnosis:} A college with a free place and an applicant who wants it can also upset an assignment, but the definition does not say so. In the printed sense, leaving everybody out is never unstable. The Lean definition includes free places.
+
+\medskip
+\textbf{Suggested LaTeX revision:} Add to the definition: ``or if $A$ has a free place, would admit $\beta$, and $\beta$ prefers $A$ to the present outcome''.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L279}{\texttt{not\_\allowbreak is\allowbreak Unstable\allowbreak As\allowbreak Printed\_\allowbreak none}} \,(in \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpScopeFill, colframe=bpScopeStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 3: The stability proof for college admissions},
+  phantomlabel={finding:3},
+  subtitle style={boxrule=0pt, colback=bpScopeStroke!14!white, colupper=bpScopeStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Section 4, p. 14 $\cdot$ Routine case completed $\cdot$ \hyperref[result:10]{Table entry: Stability (Section 4)}}
+\textbf{Omitted in paper proof:} The proof is said to be analogous to the one for marriages and is left to the reader.
+
+\medskip
+\textbf{Completed explicitly in Lean:} A college that has rejected an applicant has a full quota of better applicants at every later stage. This gives stability for all quotas, including zero.
+
+\medskip
+\textbf{Suggested note:} No change needed.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L627}{\texttt{is\allowbreak Stable\_\allowbreak deferred\allowbreak Acceptance}} \,(in \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpStrengthBg, colframe=bpStrengthStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 4: Theorem 2 holds against a larger class of assignments},
+  phantomlabel={finding:4},
+  subtitle style={boxrule=0pt, colback=bpStrengthStroke!14!white, colupper=bpStrengthStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Theorem 2, p. 14 $\cdot$ Strengthening (weaker hypothesis) $\cdot$ \hyperref[result:19]{Table entry: Fair assignments}}
+\textbf{Stated in paper:} The procedure is compared with all other stable assignments.
+
+\medskip
+\textbf{Stronger result:} The procedure is at least as good for every applicant as any assignment in which no applicant prefers a college that admitted someone it likes less. Such an assignment may have free places that applicants want.
+
+\medskip
+\textbf{Suggested note / revision:} Optionally remark that Theorem 2 also holds for assignments with free places.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L665}{\texttt{deferred\allowbreak Acceptance\_\allowbreak le\_\allowbreak of\_\allowbreak is\allowbreak Fair}} \,(in \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpStrengthBg, colframe=bpStrengthStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 5: The bound on the number of stages depends only on the number of applicants},
+  phantomlabel={finding:5},
+  subtitle style={boxrule=0pt, colback=bpStrengthStroke!14!white, colupper=bpStrengthStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Proof of Theorem 1, p. 12 $\cdot$ Strengthening (weaker hypothesis) $\cdot$ \hyperref[result:11]{Table entry: Number of stages}}
+\textbf{Stated in paper:} With $n$ boys and $n$ girls there are at most $n^2-2n+2$ stages.
+
+\medskip
+\textbf{Stronger result:} With $n$ applicants there are at most $n^2-2n+2$ stages, for any number of colleges and any positive quotas. The example on p. 13 attains the bound for $n=4$.
+
+\medskip
+\textbf{Suggested note / revision:} Optionally remark that the bound does not depend on the number of girls.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L618}{\texttt{rejections\_\allowbreak stop}} \,(in \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean})\par}
+\end{tcolorbox}
+
+\medskip
+
+\begin{tcolorbox}[
+  colback=bpStrengthBg, colframe=bpStrengthStroke,
+  colbacklower=white,
+  boxrule=0.8pt, arc=3.5pt,
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  title={\sffamily\bfseries Finding 6: When the two procedures agree},
+  phantomlabel={finding:6},
+  subtitle style={boxrule=0pt, colback=bpStrengthStroke!14!white, colupper=bpStrengthStroke, fontupper=\sffamily\scriptsize\bfseries},
+  breakable
+]
+\tcbsubtitle{Section 3, p. 13 $\cdot$ Strengthening (weaker hypothesis) $\cdot$ \hyperref[result:18]{Table entry: The two procedures}}
+\textbf{Stated in paper:} The two procedures give the same solution only when there is a unique stable set of marriages.
+
+\medskip
+\textbf{Stronger result:} The two procedures agree if and only if there is a unique stable set of marriages.
+
+\medskip
+\textbf{Suggested note / revision:} Replace ``only when'' by ``if and only if''.
+\tcblower
+{\raggedright\footnotesize\color{bpMuted}\textbf{Formal proof witness:} \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L989}{\texttt{procedures\_\allowbreak agree\_\allowbreak iff}} \,(in \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean})\par}
+\end{tcolorbox}
+
+
+\Needspace{0.4\textheight}
+\section*{Modeling Assumptions and What Lean Does Not Check}\label{sec:scope}
+\renewcommand{\arraystretch}{1.35}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-7.6cm-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Scope} & \textbf{\sffamily Paper vs.\ Lean representation} & \textbf{\sffamily Explicit boundary} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textbf{New structure} & \textbf{Paper:} Applicants, colleges, quotas and two sets of rankings.\newline \textbf{Lean:} GameTheoryLib has no matching model, so {\footnotesize\texttt{AdmissionsProblem}} and {\footnotesize\texttt{MarriageProblem}} are new. The library enters only through the application game. & Theorems 1 and 2 rest on Mathlib alone. \\
+\addlinespace[5pt]
+\textbf{Preferences} & \textbf{Paper:} Everyone orders the acceptable members of the other side, without ties.\newline \textbf{Lean:} Numerical ranks as in the ranking matrices, distinct on each list. A smaller rank is better. & Only the order of the ranks matters. \\
+\addlinespace[5pt]
+\textbf{Unassigned applicants} & \textbf{Paper:} Applicants omit the colleges that they would never accept.\newline \textbf{Lean:} Being unassigned is worse than every college on the list. & Implicit in the paper. \\
+\addlinespace[5pt]
+\textbf{Permitted applications} & \textbf{Paper:} A student does not apply to a college that would not admit them.\newline \textbf{Lean:} The procedure uses only pairs that are on each other's lists. Assignments respect both lists. & As in Section 4. \\
+\addlinespace[5pt]
+\textbf{Finiteness} & \textbf{Paper:} $n$ applicants and $m$ colleges.\newline \textbf{Lean:} Finitely many applicants. The set of colleges may be infinite, since each list is finite. Quotas may be zero, except in the bound on the stages. & More general than the paper. \\
+\addlinespace[5pt]
+\textbf{End of the procedure} & \textbf{Paper:} The courtship ends when the last girl gets a proposal, and admissions end when nobody is left to apply.\newline \textbf{Lean:} The procedure is over at the first stage without rejections. For equal numbers of men and women, every woman then has a proposal. & Same final assignment. \\
+\addlinespace[5pt]
+\textbf{Enough applicants} & \textbf{Paper:} With enough applicants, each college gets precisely its quota.\newline \textbf{Lean:} The quotas add up to at most the number of applicants, and everybody is on every list. & The second condition is added. Without it, a college with an empty list admits nobody. \\
+\end{longtable}
+\rowcolors{1}{}{}
+
+\begin{tcolorbox}[colback=bpScopeFill, colframe=bpPlum, boxrule=0.7pt, arc=3.5pt, left=10pt, right=10pt, top=7pt, bottom=7pt]
+\textbf{Lean axiom check} covers the declarations linked to in-scope results. The only permitted axioms are \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\medskip
+\textbf{\sffamily\color{bpPlum} What Lean does not automatically check:} Correspondence with the paper, the authors' summaries, status labels and curated graph edges, or results marked \emph{Out of scope}.
+\end{tcolorbox}
+
+\Needspace{0.4\textheight}
+\section*{Blind LaTeX Audit (Technical Appendix)}\label{sec:audit}
+\begin{tcolorbox}[colback=bpLibFill, colframe=bpPlum, boxrule=0.5pt, arc=3pt, left=9pt, right=9pt, top=6pt, bottom=6pt]
+{\small\textbf{Audit protocol:} A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.}
+\end{tcolorbox}
+
+\medskip
+
+A separate AI session translated the Lean code back into mathematics. It received a copy without comments and with
+neutral names, and it was told not to open any other file of the project. It ran the same model that wrote the
+formalization, and it recognized the subject from the content. The text below edits its report for length and restores the
+names. The comparison in section 4 was then made by the formalizing session, which had the paper. No human has reviewed
+either part yet.
+
+\subsection*{1. Definitions}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Admissions problem} ({\footnotesize\texttt{AdmissionsProblem}}): applicants $i$, colleges $A$, quotas $q_A \ge 0$, finite lists $L_i$ of colleges and $R_A$ of applicants. Applicant $i$ gives rank $\ell_i(A)$ to college $A$, and $A$ gives rank $r_A(i)$ to $i$. Smaller ranks are better. Ranks are distinct on each list and carry no meaning outside it.
+  \item \textbf{Rank of an outcome} ({\footnotesize\texttt{outcomeRank}}): $\ell_i(A)$ if $i$ goes to a college $A \in L_i$. Being unassigned, or going to an unlisted college, has rank $\infty$.
+  \item \textbf{Assignment} ({\footnotesize\texttt{IsAssignment}}): each applicant $i$ gets one college $\mu(i)$ or none. If $\mu(i) = A$, then $A \in L_i$ and $i \in R_A$. At most $q_A$ applicants go to $A$.
+  \item \textbf{Blocking pair} ({\footnotesize\texttt{Blocks}}): applicant $i$ strictly prefers $A$ to $\mu(i)$, $i \in R_A$, and either $A$ has a free place or some $j$ with $\mu(j) = A$ has $r_A(i) < r_A(j)$.
+  \item \textbf{Stable assignment} ({\footnotesize\texttt{IsStable}}): an assignment without a blocking pair.
+  \item \textbf{Unstable in the narrow sense} ({\footnotesize\texttt{IsUnstableAsPrinted}}): there are $i, j, A, B$ with $\mu(i) = A$ and $\mu(j) = B$, $j$ strictly prefers $A$ to $B$, $j \in R_A$ and $r_A(j) < r_A(i)$. The applicant $j$ must be assigned.
+  \item \textbf{Fair assignment} ({\footnotesize\texttt{IsFair}}): no applicant, assigned or not, prefers a college $A$ that would admit them and that has admitted someone it likes less. Free places are ignored.
+  \item \textbf{Optimal assignment} ({\footnotesize\texttt{IsOptimal}}): stable, and every applicant ranks it at least as well as every stable assignment.
+  \item \textbf{One stage} ({\footnotesize\texttt{stage}}): every applicant $i$ applies ({\footnotesize\texttt{Applies}}) to the best college $A \in L_i$ with $i \in R_A$ that has not rejected $i$. A college $A$ rejects ({\footnotesize\texttt{Rejects}}) an applicant if at least $q_A$ of its present applicants are better. All rejections happen at the same time.
+  \item \textbf{Procedure} ({\footnotesize\texttt{rejections}}, {\footnotesize\texttt{deferredAcceptance}}): the stage is repeated, starting without rejections. After sufficiently many stages, everyone is assigned to the college to which they then apply, if any.
+  \item \textbf{Application game} ({\footnotesize\texttt{applicationGame}}): every applicant applies to one college or none. A college admits an applicant if fewer than $q_A$ of its acceptable applicants are better. The payoff is the rank of the outcome in reversed order.
+  \item \textbf{Marriage problem} ({\footnotesize\texttt{MarriageProblem}}): men $m$ and women $w$ rank all members of the other side without ties. A bijection $\sigma$ is stable if no $m$ and $w$ exist such that $m$ strictly prefers $w$ to $\sigma(m)$ and $w$ strictly prefers $m$ to $\sigma^{-1}(w)$.
+\end{itemize}
+\subsection*{2. Statements}
+
+The number of applicants is finite throughout. The set of colleges may be infinite unless stated otherwise.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Stability} ({\footnotesize\texttt{isStable\_\allowbreak deferredAcceptance}}): the procedure gives a stable assignment.
+  \item \textbf{Optimality} ({\footnotesize\texttt{theorem2}}): the procedure gives an optimal assignment.
+  \item \textbf{Uniqueness} ({\footnotesize\texttt{IsOptimal.\allowbreak unique}}, {\footnotesize\texttt{existsUnique\_\allowbreak isOptimal}}): there is exactly one optimal assignment.
+  \item \textbf{Fair assignments} ({\footnotesize\texttt{deferredAcceptance\_\allowbreak le\_\allowbreak of\_\allowbreak isFair}}): every applicant ranks the procedure at least as well as any fair assignment.
+  \item \textbf{Narrow definition} ({\footnotesize\texttt{theorem2\_\allowbreak as\_\allowbreak printed}}): the same holds for every assignment that leaves nobody unassigned and is not unstable in the narrow sense.
+  \item \textbf{Comparison of the definitions} ({\footnotesize\texttt{isStable\_\allowbreak iff\_\allowbreak not\_\allowbreak isUnstableAsPrinted}}): if everybody is assigned and every quota is filled exactly, an assignment is stable if and only if it is not unstable in the narrow sense.
+  \item \textbf{Failure of the narrow definition} ({\footnotesize\texttt{theorem2\_\allowbreak as\_\allowbreak printed\_\allowbreak false}}): there is a problem with one place and two applicants, and an assignment that is not unstable in the narrow sense, in which one applicant is strictly better off than under the procedure.
+  \item \textbf{Filled quotas} ({\footnotesize\texttt{IsStable.\allowbreak card\_\allowbreak eq\_\allowbreak quota}}): let the colleges be finite in number, everybody be on every list, and $\sum_A q_A$ be at most the number of applicants. Then every stable assignment fills every quota exactly.
+  \item \textbf{Number of rejections} ({\footnotesize\texttt{sum\_\allowbreak card\_\allowbreak rejections\_\allowbreak le}}, {\footnotesize\texttt{rejections\_\allowbreak stop}}): let $q_A \ge 1$ for all $A$, and let there be $n$ applicants. There are at most $(n-1)^2$ rejections in total, and none at stage $(n-1)^2 + 1$.
+  \item \textbf{Nash equilibria} ({\footnotesize\texttt{isStable\_\allowbreak iff\_\allowbreak exists\_\allowbreak isNashEquilibrium}}): an assignment is stable if and only if it is the outcome of a pure Nash equilibrium of the application game.
+  \item \textbf{Stable marriages} ({\footnotesize\texttt{theorem1}}): with equal finite numbers of men and women, a stable bijection exists.
+  \item \textbf{Best for the men} ({\footnotesize\texttt{exists\_\allowbreak isManOptimal}}): with equal numbers, the procedure with men proposing gives a stable bijection that every man ranks at least as well as every other stable bijection.
+  \item \textbf{Proposals} ({\footnotesize\texttt{exists\_\allowbreak proposal}}): with $n$ men and $n$ women, every woman has a proposal at stage $(n-1)^2 + 1$.
+  \item \textbf{Unequal numbers} ({\footnotesize\texttt{exists\_\allowbreak wife}}, {\footnotesize\texttt{exists\_\allowbreak husband}}): in a stable assignment, every man is matched if there are at least as many women, and every woman is matched if there are at least as many men.
+  \item \textbf{Two procedures} ({\footnotesize\texttt{procedures\_\allowbreak agree\_\allowbreak iff}}): with equal numbers, men proposing and women proposing give the same result if and only if there is exactly one stable bijection.
+\end{itemize}
+\subsection*{3. Non-vacuity and soundness checks}
+
+The auditor recomputed all examples with its own script.
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item \textbf{Four applicants, two colleges} ({\footnotesize\texttt{theorem2\_\allowbreak sample}}): the quotas are $2$ and $1$. The first college rejects the fourth applicant at the first stage, and nothing changes after that. There are exactly two stable assignments. The first applicant is strictly better off in the one given by the procedure.
+  \item \textbf{Three men, three women} ({\footnotesize\texttt{example1\_\allowbreak isStable\_\allowbreak iff}}, {\footnotesize\texttt{theorem1\_\allowbreak example1}}): exactly three stable bijections. The men get their first, second or third choices, and the women their third, second or first choices.
+  \item \textbf{Four men, four women} ({\footnotesize\texttt{example2\_\allowbreak isStable\_\allowbreak iff}}, {\footnotesize\texttt{example2\_\allowbreak no\_\allowbreak first\_\allowbreak choice}}): one stable bijection, in which nobody has a first choice.
+  \item \textbf{Four roommates} ({\footnotesize\texttt{example3\_\allowbreak no\_\allowbreak stable\_\allowbreak pairing}}): checked for all three pairings and all six rankings of the fourth boy.
+  \item \textbf{Ten stages} ({\footnotesize\texttt{exampleTen\_\allowbreak stages}}): there is one rejection at each of the first nine stages. The fourth woman gets her first proposal at stage ten:
+\end{itemize}
+\[
+\begin{array}{c|cccc}
+\text{stage} & \text{man 1} & \text{man 2} & \text{man 3} & \text{man 4} \\ \hline
+1 & 1 & 1 & 2 & 3 \\
+2 & 1 & 2 & 2 & 3 \\
+3 & 1 & 2 & 3 & 3 \\
+4 & 1 & 2 & 3 & 1 \\
+5 & 2 & 2 & 3 & 1 \\
+6 & 2 & 3 & 3 & 1 \\
+7 & 2 & 3 & 1 & 1 \\
+8 & 2 & 3 & 1 & 2 \\
+9 & 3 & 3 & 1 & 2 \\
+10 & 3 & 4 & 1 & 2
+\end{array}
+\]
+
+The auditor also tested the general theorems on 3000 small random problems and found no failure. It found no contradictory
+hypotheses and no vacuous theorem. It noted these limits:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item Quotas of zero are harmless in the main theorems. The bound on the number of rejections needs positive quotas.
+  \item The narrow definition misses unassigned applicants and free places. It must not be read as the negation of stability without the extra hypotheses.
+  \item {\footnotesize\texttt{theorem1}} states existence only. The link to the procedure is in {\footnotesize\texttt{exists\_\allowbreak isManOptimal}}.
+  \item That the bound on the stages is attained is shown only for four men and four women.
+  \item {\footnotesize\texttt{theorem1\_\allowbreak example1}} adds nothing beyond {\footnotesize\texttt{theorem1}} and {\footnotesize\texttt{example1\_\allowbreak isStable\_\allowbreak iff}}.
+  \item Nothing is said about optimality for colleges with quotas.
+\end{itemize}
+The auditor did not compile the code. The formalizing session did. Every theorem depends only on Lean's standard axioms
+({\footnotesize\texttt{propext}}, {\footnotesize\texttt{Classical.\allowbreak choice}}, {\footnotesize\texttt{Quot.\allowbreak sound}}).
+
+\subsection*{4. Comparison with the paper}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item The narrow definition is the one printed on p. 10. {\footnotesize\texttt{IsStable}} completes it with unassigned applicants and free places. Theorem 2 is proved for the completed definition.
+  \item The marriage problem, Theorem 1, Theorem 2, the bound $n^2 - 2n + 2 = (n-1)^2 + 1$, the uniqueness of the optimal assignment and all four examples match the paper. All claims about the examples are correct.
+  \item The statement on filled quotas adds the condition that everybody is on every list.
+  \item The paper states only one direction of the comparison of the two procedures.
+  \item Fair assignments and the application game are not in the paper.
+  \item The remark on a college-optimal assignment (p. 14) is not formalized.
+  \item One small lemma was added after the blind reading: leaving everybody unassigned is never unstable in the narrow sense ({\footnotesize\texttt{not\_\allowbreak isUnstableAsPrinted\_\allowbreak none}}). The auditor did not see it.
+\end{itemize}
+\subsection*{5. Second blind reading}
+
+A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 3. It checked all examples by hand and again with its own simulation of the procedure, including the ten stages of the example on p. 13. It found no error. It added these remarks:
+
+\begin{itemize}[leftmargin=1.4em,itemsep=4pt,topsep=4pt]
+  \item Theorem 2 uses the completed definition of stability. The two definitions are proved equivalent only when every applicant is assigned and every quota is filled.
+  \item The version of Theorem 2 for the printed definition says nothing about problems in which no assignment places every applicant.
+  \item Applicants never apply to a college that does not list them. If they applied and were refused, the outcome should be the same, but the number of stages could differ.
+  \item Nothing is claimed about whether applicants could gain by misreporting their preferences.
+\end{itemize}
+
+
+\clearpage
+\section*{Appendix: Lean Declaration Index and Reproducibility}\label{sec:appendix}
+{\small\textbf{GameTheoryLib foundations reused:} \href{https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html\#GameTheoryLib.StrategicGame}{\texttt{Game\allowbreak Theory\allowbreak Lib.\allowbreak Strategic\allowbreak Game}}, \href{https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html\#GameTheoryLib.StrategicGame.IsNashEquilibrium}{\texttt{Is\allowbreak Nash\allowbreak Equilibrium}}.}\par\medskip
+{\small\color{bpMuted} Full Lean 4 identifiers and source locations for reproducibility. Verify locally with \texttt{lake build} and \texttt{lake env lean Check.lean}.}
+
+\medskip
+\footnotesize
+\renewcommand{\arraystretch}{1.3}
+\rowcolors{2}{bpRowAlt}{white}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{\dimexpr\linewidth-8.2cm-4\tabcolsep\relax}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\rowcolor{bpLibFill}
+\textbf{\sffamily Paper result} & \textbf{\sffamily Full Lean identifier} & \textbf{\sffamily Source location} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Admissions problem & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L51}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:51} \\
+Unstable assignment & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L104}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem.\allowbreak Is\allowbreak Stable}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:104} \\
+Optimal assignment & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L130}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem.\allowbreak Is\allowbreak Optimal}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:130} \\
+Uniqueness of the optimum & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L304}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem.\allowbreak Is\allowbreak Optimal.\allowbreak unique}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:304} \\
+Marriage problem & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L856}{\texttt{GS62.\allowbreak Marriage\allowbreak Problem.\allowbreak Is\allowbreak Stable}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:856} \\
+Example 1 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1063}{\texttt{GS62.\allowbreak example1\_\allowbreak is\allowbreak Stable\_\allowbreak iff}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:1063} \\
+Example 2 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1070}{\texttt{GS62.\allowbreak example2\_\allowbreak is\allowbreak Stable\_\allowbreak iff}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:1070} \\
+Example 3 (roommates) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1088}{\texttt{GS62.\allowbreak example3\_\allowbreak no\_\allowbreak stable\_\allowbreak pairing}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:1088} \\
+Deferred acceptance & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L178}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem.\allowbreak deferred\allowbreak Acceptance}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:178} \\
+Stability (Section 4) & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L627}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem.\allowbreak is\allowbreak Stable\_\allowbreak deferred\allowbreak Acceptance}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:627} \\
+Number of stages & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L978}{\texttt{GS62.\allowbreak Marriage\allowbreak Problem.\allowbreak exists\_\allowbreak proposal}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:978} \\
+Ten iterations & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1131}{\texttt{GS62.\allowbreak example\allowbreak Ten\_\allowbreak stages}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:1131} \\
+Theorem 1 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1021}{\texttt{GS62.\allowbreak Marriage\allowbreak Problem.\allowbreak theorem1}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:1021} \\
+Unequal numbers & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L926}{\texttt{GS62.\allowbreak Marriage\allowbreak Problem.\allowbreak exists\_\allowbreak wife}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:926} \\
+Filled quotas & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L321}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem.\allowbreak Is\allowbreak Stable.\allowbreak card\_\allowbreak eq\_\allowbreak quota}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:321} \\
+Theorem 2 & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L678}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem.\allowbreak theorem2}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:678} \\
+Theorem 2, printed definition & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1153}{\texttt{GS62.\allowbreak theorem2\_\allowbreak as\_\allowbreak printed\_\allowbreak false}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:1153} \\
+The two procedures & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L989}{\texttt{GS62.\allowbreak Marriage\allowbreak Problem.\allowbreak procedures\_\allowbreak agree\_\allowbreak iff}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:989} \\
+Fair assignments & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L665}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem.\allowbreak deferred\allowbreak Acceptance\_\allowbreak le\_\allowbreak of\_\allowbreak is\allowbreak Fair}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:665} \\
+Application game & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L824}{\texttt{GS62.\allowbreak Admissions\allowbreak Problem.\allowbreak is\allowbreak Stable\_\allowbreak iff\_\allowbreak exists\_\allowbreak is\allowbreak Nash\allowbreak Equilibrium}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:824} \\
+Worked example & \href{https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean\#L1185}{\texttt{GS62.\allowbreak theorem2\_\allowbreak sample}} & \texttt{papers/\allowbreak GS62/\allowbreak GS62.\allowbreak lean:1185} \\
+\end{longtable}
+\rowcolors{1}{}{}
+
+
+\normalsize
+\Needspace{0.25\textheight}
+\phantomsection\label{sec:references}
+\begin{thebibliography}{9}
+\bibitem{gametheorylib} Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. \emph{GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4}. Version 0.1.0, commit d32707d1, 2026. \href{https://doi.org/10.5281/zenodo.25460552}{doi:10.5281/zenodo.25460552}. \url{https://github.com/GameTheoryLib/GameTheoryLib}.
+\bibitem{paper} D. Gale, L. S. Shapley. College Admissions and the Stability of Marriage. \emph{The American Mathematical Monthly} 69(1), 9--15, 1962. \href{https://doi.org/10.2307/2312726}{doi:10.2307/2312726}.
+\bibitem{formalization} Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. \emph{Lean 4 formalization of ``College Admissions and the Stability of Marriage''}. \url{https://github.com/GameTheoryLib/papers}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,536 @@
+{
+  "key": "GS62",
+  "title": "College Admissions and the Stability of Marriage",
+  "formalizer": "Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor",
+  "lean": "4.36.0",
+  "gtlRev": "d32707d1d36495082b8388e0cd2d75fbe4925cc1",
+  "checkFile": "Check.lean",
+  "gtlDocsBase": "https://gametheorylib.org/docs/",
+  "gtlBlueprintBase": "https://gametheorylib.org/blueprint/",
+  "paper": {
+    "title": "College Admissions and the Stability of Marriage",
+    "authors": [
+      "D. Gale",
+      "L. S. Shapley"
+    ],
+    "journal": "The American Mathematical Monthly",
+    "volume": 69,
+    "number": 1,
+    "pages": "9–15",
+    "year": 1962,
+    "doi": "10.2307/2312726"
+  },
+  "libraryNodes": [
+    {
+      "id": "GameTheoryLib.StrategicGame",
+      "label": "Strategic Game",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.Basic",
+      "blueprintLabel": "def:strategic-game",
+      "summary": "Players choose actions, and each profile of actions gives every player a payoff."
+    },
+    {
+      "id": "GameTheoryLib.StrategicGame.IsNashEquilibrium",
+      "label": "Nash Equilibrium",
+      "kind": "definition",
+      "module": "GameTheoryLib.NormalForm.Basic",
+      "blueprintLabel": "def:nash-eq",
+      "summary": "No player can get a higher payoff by changing only their own action."
+    }
+  ],
+  "results": [
+    {
+      "id": "model",
+      "label": "Admissions problem",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "GS62.AdmissionsProblem",
+      "file": "papers/GS62/GS62.lean",
+      "line": 51,
+      "summary": "Applicants and colleges rank each other on lists without ties. College $A$ has quota $q_A$.",
+      "statement": "Each applicant ranks the colleges on a finite list and each college ranks the applicants on a finite list, without ties. College $A$ can admit at most $q_A$ applicants. Smaller ranks are better.",
+      "dependsOn": [],
+      "usesLibrary": []
+    },
+    {
+      "id": "unstable",
+      "label": "Unstable assignment",
+      "kind": "definition",
+      "status": "fixed",
+      "leanDecl": "GS62.AdmissionsProblem.IsStable",
+      "file": "papers/GS62/GS62.lean",
+      "line": 104,
+      "summary": "Stability, completed so that it covers unassigned applicants and free places. The printed version is `IsUnstableAsPrinted`.",
+      "statement": "An assignment is stable if there are no applicant $\\beta$ and college $A$, acceptable to each other, such that $\\beta$ prefers $A$ to the present outcome (possibly none) and $A$ has a free place or prefers $\\beta$ to someone it has admitted.",
+      "dependsOn": [
+        "model"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "optimal",
+      "label": "Optimal assignment",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "GS62.AdmissionsProblem.IsOptimal",
+      "file": "papers/GS62/GS62.lean",
+      "line": 130,
+      "summary": "A stable assignment that every applicant likes at least as much as any other stable one.",
+      "statement": "A stable assignment $\\mu$ is optimal if every applicant is at least as well off under $\\mu$ as under every stable assignment $\\nu$.",
+      "dependsOn": [
+        "unstable"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "unique",
+      "label": "Uniqueness of the optimum",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.AdmissionsProblem.IsOptimal.unique",
+      "file": "papers/GS62/GS62.lean",
+      "line": 304,
+      "summary": "There is at most one optimal assignment.",
+      "statement": "If $\\mu$ and $\\nu$ are optimal, then $\\mu=\\nu$.",
+      "dependsOn": [
+        "optimal"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "marriage",
+      "label": "Marriage problem",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "GS62.MarriageProblem.IsStable",
+      "file": "papers/GS62/GS62.lean",
+      "line": 856,
+      "summary": "Men and women rank each other. A set of marriages is stable if no man and woman prefer each other to their mates.",
+      "statement": "A set of marriages $\\sigma$ is a bijection from men to women. It is stable if no man $m$ and woman $w$ exist such that $m$ prefers $w$ to $\\sigma(m)$ and $w$ prefers $m$ to $\\sigma^{-1}(w)$.",
+      "dependsOn": [],
+      "usesLibrary": []
+    },
+    {
+      "id": "ex1",
+      "label": "Example 1",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.example1_isStable_iff",
+      "file": "papers/GS62/GS62.lean",
+      "line": 1063,
+      "summary": "Exactly three of the six sets of marriages are stable.",
+      "statement": "For the first ranking matrix, the stable sets of marriages are $(A,B,C)$, $(B,C,A)$ and $(C,A,B)$ for the men $(\\alpha,\\beta,\\gamma)$, and no others.",
+      "dependsOn": [
+        "marriage"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "ex2",
+      "label": "Example 2",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.example2_isStable_iff",
+      "file": "papers/GS62/GS62.lean",
+      "line": 1070,
+      "summary": "The circled set of marriages is the only stable one. Nobody gets a first choice in it (`example2_no_first_choice`).",
+      "statement": "For the second ranking matrix, the only stable set of marriages gives $C,D,A,B$ to $\\alpha,\\beta,\\gamma,\\delta$. No man and no woman gets a first choice.",
+      "dependsOn": [
+        "marriage"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "ex3",
+      "label": "Example 3 (roommates)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.example3_no_stable_pairing",
+      "file": "papers/GS62/GS62.lean",
+      "line": 1088,
+      "summary": "Four boys who have no stable division into pairs, whatever the preferences of $\\delta$.",
+      "statement": "Let $\\alpha$, $\\beta$, $\\gamma$ rank $\\beta$, $\\gamma$, $\\alpha$ first and $\\delta$ last. Then in every division into two pairs, two boys who are not roommates prefer each other to their roommates.",
+      "dependsOn": [],
+      "usesLibrary": []
+    },
+    {
+      "id": "da",
+      "label": "Deferred acceptance",
+      "kind": "definition",
+      "status": "proved",
+      "leanDecl": "GS62.AdmissionsProblem.deferredAcceptance",
+      "file": "papers/GS62/GS62.lean",
+      "line": 178,
+      "summary": "The procedure in stages: applicants apply to the best college that has not rejected them, and colleges keep the best applicants up to the quota.",
+      "statement": "At each stage, every applicant applies to the best permitted college that has not rejected them. College $A$ keeps the $q_A$ best present applicants and rejects the others. The assignment is read off when there are no more rejections.",
+      "dependsOn": [
+        "model"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "sec4",
+      "label": "Stability (Section 4)",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.AdmissionsProblem.isStable_deferredAcceptance",
+      "file": "papers/GS62/GS62.lean",
+      "line": 627,
+      "summary": "The procedure for college admissions gives a stable assignment. The paper leaves the proof to the reader.",
+      "statement": "For every admissions problem with finitely many applicants, the deferred acceptance procedure gives a stable assignment.",
+      "dependsOn": [
+        "da",
+        "unstable"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "bound",
+      "label": "Number of stages",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.MarriageProblem.exists_proposal",
+      "file": "papers/GS62/GS62.lean",
+      "line": 978,
+      "summary": "With $n$ men and $n$ women, every woman has a proposal by stage $n^2-2n+2$.",
+      "statement": "With $n$ men and $n$ women, every woman has received a proposal by stage $(n-1)^2+1=n^2-2n+2$.",
+      "dependsOn": [
+        "da",
+        "marriage"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "ten",
+      "label": "Ten iterations",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.exampleTen_stages",
+      "file": "papers/GS62/GS62.lean",
+      "line": 1131,
+      "summary": "The procedure takes exactly ten stages in the example on p. 13, so the bound is attained for $n=4$.",
+      "statement": "For the third ranking matrix, woman $D$ has no proposal at stage 9, and every woman has one at stage 10.",
+      "dependsOn": [
+        "da",
+        "marriage"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "thm1",
+      "label": "Theorem 1",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.MarriageProblem.theorem1",
+      "file": "papers/GS62/GS62.lean",
+      "line": 1021,
+      "summary": "There is always a stable set of marriages.",
+      "statement": "For $n$ men and $n$ women with any strict preferences, there is a stable set of marriages.",
+      "dependsOn": [
+        "marriage",
+        "thm2"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "unequal",
+      "label": "Unequal numbers",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.MarriageProblem.exists_wife",
+      "file": "papers/GS62/GS62.lean",
+      "line": 926,
+      "summary": "In a stable assignment, nobody on the smaller side stays single. The case of more men than women is `exists_husband`.",
+      "statement": "With $b$ boys and $g$ girls, a stable assignment exists by Section 4. If $b\\le g$, every boy is married in it, and if $b\\ge g$, every girl is.",
+      "dependsOn": [
+        "sec4",
+        "marriage"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "quota",
+      "label": "Filled quotas",
+      "kind": "theorem",
+      "status": "fixed",
+      "leanDecl": "GS62.AdmissionsProblem.IsStable.card_eq_quota",
+      "file": "papers/GS62/GS62.lean",
+      "line": 321,
+      "summary": "With enough applicants, every college gets precisely its quota. The condition that everybody is on every list is added.",
+      "statement": "If $\\sum_A q_A\\le n$ and all applicants and colleges accept each other, then every stable assignment gives each college $A$ exactly $q_A$ applicants.",
+      "dependsOn": [
+        "unstable"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "thm2",
+      "label": "Theorem 2",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.AdmissionsProblem.theorem2",
+      "file": "papers/GS62/GS62.lean",
+      "line": 678,
+      "summary": "The procedure gives the optimal assignment. For marriages, see `exists_isManOptimal`.",
+      "statement": "Every applicant is at least as well off under the assignment of the deferred acceptance procedure as under any other stable assignment. That assignment is itself stable.",
+      "dependsOn": [
+        "sec4",
+        "optimal",
+        "fair"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "literal",
+      "label": "Theorem 2, printed definition",
+      "kind": "theorem",
+      "status": "counterexample",
+      "leanDecl": "GS62.theorem2_as_printed_false",
+      "file": "papers/GS62/GS62.lean",
+      "line": 1153,
+      "summary": "With the printed definition of an unstable assignment, Theorem 2 fails if someone is unassigned. It holds if nobody is (`theorem2_as_printed`).",
+      "statement": "One college with one place prefers $\\beta$ to $\\alpha$. Admitting $\\alpha$ and leaving out $\\beta$ is not unstable in the printed sense, but $\\alpha$ is better off than under the procedure.",
+      "dependsOn": [
+        "unstable",
+        "da"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "agree",
+      "label": "The two procedures",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.MarriageProblem.procedures_agree_iff",
+      "file": "papers/GS62/GS62.lean",
+      "line": 989,
+      "summary": "Men proposing and women proposing give the same marriages exactly when only one stable set exists.",
+      "statement": "With $n$ men and $n$ women, the two procedures give the same set of marriages if and only if there is exactly one stable set of marriages.",
+      "dependsOn": [
+        "thm2",
+        "marriage"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "fair",
+      "label": "Fair assignments",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair",
+      "file": "papers/GS62/GS62.lean",
+      "line": 665,
+      "summary": "Not in the paper: the procedure is at least as good for the applicants as any assignment without justified envy.",
+      "statement": "If in the assignment $\\nu$ no applicant prefers a college that admitted someone it likes less, then every applicant is at least as well off under the procedure as under $\\nu$. Free places in $\\nu$ do not matter.",
+      "dependsOn": [
+        "da"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "nash",
+      "label": "Application game",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium",
+      "file": "papers/GS62/GS62.lean",
+      "line": 824,
+      "summary": "Not in the paper: stable assignments are the Nash equilibrium outcomes when every applicant applies to one college.",
+      "statement": "Let every applicant apply to at most one college, and let each college admit its best applicants up to the quota. An assignment is stable if and only if it is the outcome of a Nash equilibrium of this game.",
+      "dependsOn": [
+        "unstable"
+      ],
+      "usesLibrary": [
+        "GameTheoryLib.StrategicGame",
+        "GameTheoryLib.StrategicGame.IsNashEquilibrium"
+      ]
+    },
+    {
+      "id": "example",
+      "label": "Worked example",
+      "kind": "theorem",
+      "status": "proved",
+      "leanDecl": "GS62.theorem2_sample",
+      "file": "papers/GS62/GS62.lean",
+      "line": 1185,
+      "summary": "Theorem 2 applied to four applicants and two colleges, with a second stable assignment that is worse.",
+      "statement": "Colleges $A$ and $B$ have quotas 2 and 1. The procedure gives $A,B,A$ to the first three applicants and nothing to the fourth. This is optimal. The assignment $B,A,A$ is also stable, and the first applicant is worse off in it.",
+      "dependsOn": [
+        "thm2"
+      ],
+      "usesLibrary": []
+    },
+    {
+      "id": "college",
+      "label": "College-optimal assignment",
+      "kind": "theorem",
+      "status": "out_of_scope",
+      "leanDecl": null,
+      "file": null,
+      "line": null,
+      "summary": "The remark on p. 14 that an inverted procedure is best for the colleges.",
+      "statement": "An inverted procedure, in which colleges make offers, gives the unique “college optimal” assignment. The paper gives no proof and does not define how a college compares sets of applicants.",
+      "dependsOn": [
+        "model"
+      ],
+      "usesLibrary": []
+    }
+  ],
+  "errata": [
+    {
+      "id": "unassigned",
+      "kind": "counterexample",
+      "title": "The printed definition of an unstable assignment overlooks unassigned applicants",
+      "paperRef": "First Definition of Section 2, p. 10; Theorem 2, p. 14",
+      "resultId": "literal",
+      "leanDecl": "GS62.theorem2_as_printed_false",
+      "file": "papers/GS62/GS62.lean",
+      "line": 1153,
+      "printed": "An assignment is unstable if applicants $\\alpha$ and $\\beta$ are assigned to colleges $A$ and $B$, although $\\beta$ prefers $A$ to $B$ and $A$ prefers $\\beta$ to $\\alpha$.",
+      "issue": "The definition requires $\\beta$ to be assigned to a college, but in Section 4 applicants can end up without one. The failing claim is that every applicant is at least as well off under the procedure as in any assignment that is not unstable in this sense. With the completed definition, Theorem 2 is correct. The proof of Theorem 2 has the same gap: a displaced $\\beta_i$ may have no college at all.",
+      "counterexample": "One college $A$ with one place, two applicants $\\alpha,\\beta$ who both want it, and $A$ prefers $\\beta$. The assignment $\\alpha\\mapsto A$ with $\\beta$ unassigned is not unstable in the printed sense. The procedure rejects $\\alpha$, so $\\alpha$ is strictly better off in this assignment than under the procedure, against Theorem 2. If unassigned applicants are included in the definition, Theorem 2 is correct and proved.",
+      "latexFix": "Add to the definition: “or if $\\beta$ is not assigned to any college, would accept $A$, and $A$ prefers $\\beta$ to $\\alpha$”.",
+      "leanSnippet": "theorem theorem2_as_printed_false :\n    onePlace.IsAssignment ![some 0, none] ∧ ¬ onePlace.IsUnstableAsPrinted ![some 0, none] ∧\n      onePlace.outcomeRank 0 (some 0) <\n        onePlace.outcomeRank 0 (onePlace.deferredAcceptance 0)"
+    },
+    {
+      "id": "free-places",
+      "kind": "fixed",
+      "title": "The printed definition also overlooks free places",
+      "paperRef": "First Definition of Section 2, p. 10",
+      "resultId": "unstable",
+      "leanDecl": "GS62.AdmissionsProblem.not_isUnstableAsPrinted_none",
+      "file": "papers/GS62/GS62.lean",
+      "line": 279,
+      "printed": "The definition compares $\\beta$ only with an applicant $\\alpha$ whom $A$ has admitted.",
+      "issue": "A college with a free place and an applicant who wants it can also upset an assignment. In the printed sense, admitting nobody at all is never unstable, so existence of a stable assignment would be trivial for college admissions. The Lean definition includes free places, and Section 4 is proved for it. If everybody is assigned and all quotas are filled, both definitions agree.",
+      "counterexample": "A college with a free place and an applicant who wants it can also upset an assignment, but the definition does not say so. In the printed sense, leaving everybody out is never unstable. The Lean definition includes free places.",
+      "latexFix": "Add to the definition: “or if $A$ has a free place, would admit $\\beta$, and $\\beta$ prefers $A$ to the present outcome”.",
+      "leanSnippet": "def Blocks [Fintype I] (μ : I → Option C) (i : I) (A : C) : Prop :=\n  P.outcomeRank i (some A) < P.outcomeRank i (μ i) ∧ i ∈ P.collegeList A ∧\n    (#{j | μ j = some A} < P.quota A ∨\n      ∃ j, μ j = some A ∧ P.collegeRank A i < P.collegeRank A j)"
+    },
+    {
+      "id": "section4",
+      "kind": "omitted_case",
+      "title": "The stability proof for college admissions",
+      "paperRef": "Section 4, p. 14",
+      "resultId": "sec4",
+      "leanDecl": "GS62.AdmissionsProblem.isStable_deferredAcceptance",
+      "file": "papers/GS62/GS62.lean",
+      "line": 627,
+      "printed": "The proof is said to be analogous to the one for marriages and is left to the reader.",
+      "issue": "The proof is written out in Lean. The main step is that a college that has rejected an applicant has a full quota of better applicants at every later stage.",
+      "counterexample": "A college that has rejected an applicant has a full quota of better applicants at every later stage. This gives stability for all quotas, including zero.",
+      "latexFix": "No change needed.",
+      "leanSnippet": "theorem isStable_deferredAcceptance (P : AdmissionsProblem I C) :\n    P.IsStable P.deferredAcceptance"
+    },
+    {
+      "id": "fair",
+      "kind": "strengthening",
+      "title": "Theorem 2 holds against a larger class of assignments",
+      "paperRef": "Theorem 2, p. 14",
+      "resultId": "fair",
+      "leanDecl": "GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair",
+      "file": "papers/GS62/GS62.lean",
+      "line": 665,
+      "printed": "The procedure is compared with all other stable assignments.",
+      "issue": "The proof never uses that the other assignment fills its free places. It is enough that no applicant prefers a college that admitted someone it likes less.",
+      "counterexample": "The procedure is at least as good for every applicant as any assignment in which no applicant prefers a college that admitted someone it likes less. Such an assignment may have free places that applicants want.",
+      "latexFix": "Optionally remark that Theorem 2 also holds for assignments with free places.",
+      "leanSnippet": "theorem deferredAcceptance_le_of_isFair {ν : I → Option C} (hν : P.IsFair ν) (i : I) :\n    P.outcomeRank i (P.deferredAcceptance i) ≤ P.outcomeRank i (ν i)"
+    },
+    {
+      "id": "stages",
+      "kind": "strengthening",
+      "title": "The bound on the number of stages depends only on the number of applicants",
+      "paperRef": "Proof of Theorem 1, p. 12",
+      "resultId": "bound",
+      "leanDecl": "GS62.AdmissionsProblem.rejections_stop",
+      "file": "papers/GS62/GS62.lean",
+      "line": 618,
+      "printed": "With $n$ boys and $n$ girls there are at most $n^2-2n+2$ stages.",
+      "issue": "The same bound holds for $n$ applicants, any number of colleges and any positive quotas. At most $n-1$ colleges ever reject somebody, and each of them rejects at most $n-1$ applicants.",
+      "counterexample": "With $n$ applicants there are at most $n^2-2n+2$ stages, for any number of colleges and any positive quotas. The example on p. 13 attains the bound for $n=4$.",
+      "latexFix": "Optionally remark that the bound does not depend on the number of girls.",
+      "leanSnippet": "theorem rejections_stop (hq : ∀ A, 0 < P.quota A) :\n    P.rejections ((Fintype.card I - 1) ^ 2 + 1) = P.rejections ((Fintype.card I - 1) ^ 2)"
+    },
+    {
+      "id": "agree-converse",
+      "kind": "strengthening",
+      "title": "When the two procedures agree",
+      "paperRef": "Section 3, p. 13",
+      "resultId": "agree",
+      "leanDecl": "GS62.MarriageProblem.procedures_agree_iff",
+      "file": "papers/GS62/GS62.lean",
+      "line": 989,
+      "printed": "The two procedures give the same solution only when there is a unique stable set of marriages.",
+      "issue": "The converse holds as well.",
+      "counterexample": "The two procedures agree if and only if there is a unique stable set of marriages.",
+      "latexFix": "Replace “only when” by “if and only if”.",
+      "leanSnippet": "theorem procedures_agree_iff (h : Fintype.card M = Fintype.card W) :\n    (∀ m w, P.toAdmissions.deferredAcceptance m = some w ↔\n      P.swap.toAdmissions.deferredAcceptance w = some m) ↔ ∃! σ, P.IsStable σ"
+    }
+  ],
+  "modelingAssumptions": [
+    {
+      "scope": "New structure",
+      "paper": "Applicants, colleges, quotas and two sets of rankings.",
+      "lean": "GameTheoryLib has no matching model, so `AdmissionsProblem` and `MarriageProblem` are new. The library enters only through the application game.",
+      "boundary": "Theorems 1 and 2 rest on Mathlib alone."
+    },
+    {
+      "scope": "Preferences",
+      "paper": "Everyone orders the acceptable members of the other side, without ties.",
+      "lean": "Numerical ranks as in the ranking matrices, distinct on each list. A smaller rank is better.",
+      "boundary": "Only the order of the ranks matters."
+    },
+    {
+      "scope": "Unassigned applicants",
+      "paper": "Applicants omit the colleges that they would never accept.",
+      "lean": "Being unassigned is worse than every college on the list.",
+      "boundary": "Implicit in the paper."
+    },
+    {
+      "scope": "Permitted applications",
+      "paper": "A student does not apply to a college that would not admit them.",
+      "lean": "The procedure uses only pairs that are on each other's lists. Assignments respect both lists.",
+      "boundary": "As in Section 4."
+    },
+    {
+      "scope": "Finiteness",
+      "paper": "$n$ applicants and $m$ colleges.",
+      "lean": "Finitely many applicants. The set of colleges may be infinite, since each list is finite. Quotas may be zero, except in the bound on the stages.",
+      "boundary": "More general than the paper."
+    },
+    {
+      "scope": "End of the procedure",
+      "paper": "The courtship ends when the last girl gets a proposal, and admissions end when nobody is left to apply.",
+      "lean": "The procedure is over at the first stage without rejections. For equal numbers of men and women, every woman then has a proposal.",
+      "boundary": "Same final assignment."
+    },
+    {
+      "scope": "Enough applicants",
+      "paper": "With enough applicants, each college gets precisely its quota.",
+      "lean": "The quotas add up to at most the number of applicants, and everybody is on every list.",
+      "boundary": "The second condition is added. Without it, a college with an empty list admits nobody."
+    }
+  ],
+  "blindAuditProtocol": "A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.",
+  "provenance": {
+    "auditDate": "2026-12-30",
+    "paperVersion": "Published PDF (The American Mathematical Monthly 69(1), 9–15, 1962; JSTOR scan)",
+    "formalizerModel": "Claude Opus 5.6",
+    "blindAuditModel": "Claude Opus 5.6 (two separate sessions, neither given the paper)",
+    "humanReviewedBy": "None yet. No human has reviewed this work.",
+    "nonVacuityWitness": {
+      "leanDecl": "GS62.theorem2_sample",
+      "file": "papers/GS62/GS62.lean",
+      "line": 1185,
+      "note": "Applies Theorem 2 to four applicants and two colleges. Theorem 1 is applied to Example 1 in `theorem1_example1`."
+    },
+    "errataStatus": "Findings not yet reviewed by a human",
+    "license": "Apache-2.0"
+  },
+  "repo": "https://github.com/GameTheoryLib/papers",
+  "commit": "main",
+  "graphUrl": "https://gametheorylib.org/papers/GS62/dep_graph.html",
+  "reportUrl": "https://gametheorylib.org/papers/GS62/AUDIT_REPORT.html",
+  "pdfUrl": "AUDIT_REPORT.pdf"
+}

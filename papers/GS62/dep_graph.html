@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>{try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{}}</script>
+  <title>Dependency graph · College Admissions and the Stability of Marriage</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --ink: #000000;
+      --muted: #404046;
+      --line: #e4dae2;
+      --accent: #9c1963;
+      --accent-dark: #7a114d;
+      --plum: #4d227a;
+      --bg: #fff;
+      --surface: #fff;
+      --paper: #fcf9fb;
+      --paper-alt: #f5f0f5;
+      --panel: rgba(255, 255, 255, 0.96);
+      --text: #24292f;
+      --text-soft: #57606a;
+      --bar-line: #d8dee4;
+      --control: #f6f8fa;
+      --control-hover: #eaeef2;
+      --control-line: #d0d7de;
+      --on: #ddf4ff;
+      --on-line: #54aeff;
+      --dep-prereq: #8250df;
+      --dep-dependent: #0969da;
+      --good: #146c43; --good-bg: #eaf7f0; --good-line: #a7dfc0;
+      --fixed: #9a4708; --fixed-bg: #fef7e0; --fixed-line: #f3d27a;
+      --counter: #a61439; --counter-bg: #fff0f3; --counter-line: #f6b2c2;
+      --scope: #475569; --scope-bg: #f1f5f9; --scope-line: #cbd5e1;
+      --edge: #57606a;
+      --sans: 'Open Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+    }
+    * { box-sizing: border-box }
+    html, body { margin: 0; padding: 0; height: 100% }
+    body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; background: var(--bg); color: var(--ink); font-family: var(--sans) }
+    code { font-family: var(--mono); font-size: .88em; background: var(--paper-alt); padding: .1em .32em; border-radius: 4px }
+
+    /* Header matching GameTheoryLib blueprint/src/dep-graph.html */
+    body > header {
+      flex-shrink: 0; display: flex; align-items: center; justify-content: flex-start; gap: 0 14px;
+      min-height: 54px; padding: 4px 20px; background: var(--bg); border-bottom: 1px solid var(--line);
+    }
+    body > header h1#doc_title {
+      position: static; margin: 0 auto 0 0; font: 600 18px/1.25 var(--sans); color: var(--ink);
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    body > header a, body > header a:visited { margin: 0; color: var(--ink); text-decoration: none }
+    .brand-mark { display: inline-flex; align-items: center; color: var(--plum); flex-shrink: 0 }
+    .brand-mark .mark-accent { color: #b01e6e }
+    [data-theme="dark"] .brand-mark .mark-accent { color: #f285bd }
+    .site-nav { display: flex; flex-wrap: wrap; gap: 0 20px; font: 14.5px/1.4 var(--sans) }
+    .site-nav a { padding: 8px 0 }
+    .site-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+    .site-nav a[aria-current] { font-weight: 600; color: var(--accent) }
+    .site-nav a.nav-back { color: var(--plum); font-weight: 600 }
+    .ax-pill { font: 700 11.5px/1 var(--sans); padding: 3px 8px; border-radius: 999px; border: 1px solid var(--good-line); background: var(--good-bg); color: var(--good) }
+    .ax-pill.warn { border-color: var(--counter-line); background: var(--counter-bg); color: var(--counter) }
+
+    #theme { display: flex; padding: 4px; border: 0; color: var(--ink); background: none; cursor: pointer }
+    #theme:hover { color: var(--accent) }
+    [data-theme="dark"] #theme .theme-light, :root:not([data-theme="dark"]) #theme .theme-dark { display: none }
+
+    /* Toolbar matching blueprint/src/dep-graph.html */
+    #dep-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 7px 16px;
+      background: var(--bg); border-bottom: 1px solid var(--bar-line); flex-shrink: 0;
+      font: 0.85rem/1.2 var(--sans);
+    }
+    #dep-toolbar label { display: inline-flex; align-items: center; gap: 5px; color: var(--text); cursor: pointer; margin: 0 }
+    #dep-toolbar select, #dep-toolbar input[type="search"], #dep-toolbar button {
+      padding: 4px 8px; border: 1px solid var(--control-line); border-radius: 6px;
+      font-size: 0.84rem; color: var(--text); background: var(--bg);
+    }
+    #dep-toolbar input[type="search"] { width: 205px }
+    #dep-toolbar button { padding: 4px 10px; background: var(--control); cursor: pointer }
+    #dep-toolbar button:hover { background: var(--control-hover) }
+    #dep-stats { margin-left: auto; color: var(--text-soft); font-size: 0.8rem }
+
+    /* Stage & Graph */
+    div.wrapper { position: relative; flex: 1; min-height: 0; width: 100%; overflow: hidden; display: flex }
+    div#graph { position: relative; flex: 1; width: 100%; height: 100%; overflow: hidden; background: var(--bg); touch-action: none; cursor: grab; user-select: none }
+    div#graph.panning { cursor: grabbing }
+    .bp-canvas { position: absolute; top: 0; left: 0; transform-origin: 0 0; will-change: transform }
+    .bp-svg { display: block }
+    .bp-edge { fill: none; stroke: var(--edge); stroke-width: 1.5; color: var(--edge); transition: opacity .12s, stroke .12s }
+    .bp-node { cursor: pointer; transition: opacity .12s }
+    .bp-node:hover .bp-shape, .bp-node:focus-visible .bp-shape { stroke-width: 3px }
+    .bp-node.is-hidden, .bp-edge.is-hidden, .bp-lib-cluster.is-hidden { display: none }
+    .bp-label { font: 600 11.5px var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none }
+
+    /* Hover / Pin directional focus matching blueprint/src/dep-graph.html */
+    svg.dep-focus .bp-node, svg.dep-focus .bp-edge { opacity: 0.12 }
+    svg.dep-focus .bp-node.dep-self, svg.dep-focus .bp-node.dep-anc, svg.dep-focus .bp-node.dep-desc { opacity: 1 }
+    svg.dep-focus .bp-node.dep-self .bp-shape { stroke-width: 3.8px }
+    svg.dep-focus .bp-edge.dep-anc { opacity: 1; stroke: var(--dep-prereq); stroke-width: 2.3px; marker-end: url(#bp-arrow-prereq) }
+    svg.dep-focus .bp-edge.dep-desc { opacity: 1; stroke: var(--dep-dependent); stroke-width: 2.3px; marker-end: url(#bp-arrow-dep) }
+    .bp-node.search-match .bp-shape { stroke: #d97706 !important; stroke-width: 3.8px !important }
+
+    /* Collapsible Legend matching blueprint/src/dep-graph.html */
+    #Legend {
+      position: absolute; top: 10px; left: 12px; z-index: 20; max-width: 320px; max-height: calc(100% - 24px);
+      overflow-y: auto; padding: 7px 12px; background: var(--panel);
+      border: 1px solid var(--control-line); border-radius: 8px; box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+      font: 0.82rem/1.25 var(--sans);
+    }
+    #Legend span.title {
+      font-size: 0.86rem; font-weight: 600; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; cursor: pointer; user-select: none; color: var(--text);
+    }
+    #Legend .legend-body { display: none; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--control-hover) }
+    #Legend.open .legend-body { display: block }
+    #Legend .legend-group { font-size: 0.71rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-soft); margin: 8px 0 4px }
+    #Legend .legend-group:first-child { margin-top: 0 }
+    #Legend .legend-row { display: flex; align-items: center; gap: 9px; margin: 5px 0; color: var(--text) }
+    #Legend .legend-swatch { flex-shrink: 0; width: 38px; height: 18px; display: block }
+
+    /* Floating #node-actions popup matching blueprint/src/dep-graph.html */
+    #node-actions {
+      position: absolute; z-index: 25; display: none; flex-direction: column; gap: 3px; padding: 4px;
+      background: var(--bg); border: 1px solid var(--control-line); border-radius: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14); font: 0.78rem var(--sans);
+    }
+    #node-actions button {
+      text-align: left; padding: 3px 8px; border: 1px solid var(--control-line); border-radius: 4px;
+      background: var(--control); color: var(--text); cursor: pointer; font: inherit; white-space: nowrap;
+    }
+    #node-actions button:hover { background: var(--control-hover) }
+    #node-actions button.on { background: var(--on); border-color: var(--on-line) }
+
+    /* Statement Modal matching blueprint/src/dep-graph.html */
+    dialog.dep-modal-dialog {
+      width: min(720px, 94vw); max-height: 84vh; padding: 0; border: 1px solid var(--control-line);
+      border-radius: 8px; background: var(--surface); color: var(--ink);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.28);
+    }
+    dialog.dep-modal-dialog::backdrop { background: rgba(0, 0, 0, 0.42) }
+    .dep-modal-content { padding: 1rem 1.4rem 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; font: 0.94rem/1.58 var(--sans) }
+    .dep-modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px }
+    .dep-modal-breadcrumb { font: 600 0.78rem var(--sans); color: var(--accent); margin-bottom: 2px }
+    .dep-modal-head h2 { margin: 0; font-size: 1.15rem; color: var(--ink) }
+    .dep-closebtn { border: 1px solid var(--control-line); background: var(--control); color: var(--text); border-radius: 6px; padding: 3px 9px; cursor: pointer; font-weight: 700 }
+    .dep-closebtn:hover { background: var(--control-hover) }
+    .modal-stmt { padding: 11px 14px; background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0 }
+    .modal-err { padding: 10px 13px; background: var(--counter-bg); border-left: 3px solid var(--counter); border-radius: 0 6px 6px 0; font-size: .9rem }
+    .modal-err.is-fixed { background: var(--fixed-bg); border-left-color: var(--fixed) }
+    .modal-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px }
+    .modal-chip { border: 1px solid var(--control-line); background: var(--control); color: var(--text); border-radius: 999px; padding: 3px 10px; font-size: .8rem; cursor: pointer }
+    .modal-chip:hover { background: var(--control-hover); border-color: var(--accent); color: var(--accent) }
+    #dep-modal-focus {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; padding-top: 10px;
+      border-top: 1px solid var(--control-hover); font: 0.82rem var(--sans); color: var(--text-soft);
+    }
+    #dep-modal-focus button { padding: 3px 10px; border: 1px solid var(--control-line); border-radius: 6px; background: var(--control); color: var(--text); cursor: pointer; font: inherit }
+    #dep-modal-focus button:hover { background: var(--control-hover) }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 700 .74rem/1.4 var(--sans); border: 1px solid transparent; white-space: nowrap }
+    .pill-proved { background: var(--good-bg); color: var(--good); border-color: var(--good-line) }
+    .pill-fixed { background: var(--fixed-bg); color: var(--fixed); border-color: var(--fixed-line) }
+    .pill-counterexample { background: var(--counter-bg); color: var(--counter); border-color: var(--counter-line) }
+    .pill-out_of_scope { background: var(--scope-bg); color: var(--scope); border-color: var(--scope-line) }
+    .pill-library { background: #f0eaf7; color: var(--plum); border-color: #cbbbc8 }
+
+    @media (max-width: 700px) {
+      body > header { padding: 6px 14px; flex-wrap: wrap }
+      .site-nav { order: 1; width: 100%; gap: 0 14px; font-size: 13.5px }
+    }
+    @media screen {
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --ink: #ece6ef; --muted: #b3a8ba; --line: #3a3142; --accent: #f285bd; --accent-dark: #ffa6d2; --plum: #c3a6f0;
+        --bg: #131017; --surface: #1e1925; --paper: #18141d; --paper-alt: #251f2c;
+        --panel: rgba(30, 25, 37, 0.96); --text: #ece6ef; --text-soft: #b3a8ba;
+        --bar-line: #3a3142; --control: #2a2238; --control-hover: #3a2d4d; --control-line: #51455f;
+        --on: #4a2340; --on-line: #f285bd;
+        --dep-prereq: #c79bff; --dep-dependent: #6cb6ff; --edge: #b3a8ba;
+        --good: #7ae0a9; --good-bg: #153526; --good-line: #2f6d4c;
+        --fixed: #fcd34d; --fixed-bg: #3b2a0e; --fixed-line: #7a5418;
+        --counter: #fda4af; --counter-bg: #401522; --counter-line: #8c2841;
+        --scope: #cbd5e1; --scope-bg: #24212e; --scope-line: #4b465c;
+      }
+      [data-theme="dark"] .pill-library { background: #2e2340; color: #c3a6f0; border-color: #5a4d63 }
+      [data-theme="dark"] .bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }
+      [data-theme="dark"] .bp-status-proved .bp-label { fill: #d8f3dc }
+      [data-theme="dark"] .bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }
+      [data-theme="dark"] .bp-status-fixed .bp-label { fill: #fef3c7 }
+      [data-theme="dark"] .bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }
+      [data-theme="dark"] .bp-status-counterexample .bp-label { fill: #ffe4e6 }
+      [data-theme="dark"] .bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }
+      [data-theme="dark"] .bp-status-out_of_scope .bp-label { fill: #c4bacc }
+      [data-theme="dark"] .bp-status-library .bp-shape { fill: #2a2433; stroke: #c3a6f0 }
+      [data-theme="dark"] .bp-status-library .bp-label { fill: #ece6ef }
+      [data-theme="dark"] .bp-lib-cluster rect { fill: #17141f; stroke: #5a4d63 }
+      [data-theme="dark"] .bp-lib-cluster text { fill: #c3a6f0 }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1 id="doc_title">
+    <a class="brand-mark" href="https://gametheorylib.org/" title="GameTheoryLib"><svg class="mark" aria-hidden="true" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.8"><path d="M39 11 21 3.4 3.4 12v18L21 38.6 39 30v-9H27M3.4 92.6V57L21 75l18-18v35.6"/><path class="mark-accent" stroke="currentColor" d="m57 3.4 18 35.6L92.6 3.4M66 21h18M57 57h35.6v35.6H57M63 75h29.6"/></svg></a>
+    <span>College Admissions and the Stability of Marriage</span>
+    <span class="ax-pill" title="Verified · 21/21 results checked · only standard axioms · InspectPaper.lean">Axioms · Verified</span>
+  </h1>
+  <nav class="site-nav" aria-label="Site">
+    <a class="nav-back" href="https://gametheorylib.org/papers.html">← All papers</a>
+    <a href="AUDIT_REPORT.html">Audit Report</a>
+    <a href="#" aria-current="page">Dependency graph</a>
+    <a href="AUDIT_REPORT.pdf">PDF</a>
+    <a href="https://doi.org/10.2307/2312726" target="_blank" rel="noopener">Paper DOI ↗</a>
+    <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+  <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">
+    <svg class="theme-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    <svg class="theme-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+  </button>
+</header>
+
+<div id="dep-toolbar" role="toolbar" aria-label="Blueprint dependency graph controls">
+  <label>Status:
+    <select id="status-select">
+      <option value="ALL">All nodes</option>
+      <option value="proved">Proved (18)</option>
+      <option value="fixed">Fixed (2)</option>
+      <option value="counterexample">Counterexample (1)</option>
+      <option value="out_of_scope">Out of scope (1)</option>
+    </select>
+  </label>
+  <label title="Show GameTheoryLib foundation theorems and definitions"><input type="checkbox" id="external-toggle" checked /> External prerequisites</label>
+  <label title="Toggle between paper theorem titles and Lean declaration names"><input type="checkbox" id="titles-toggle" checked /> Human titles</label>
+  <input type="search" id="search-input" placeholder="Find node (press Enter)…" />
+  <button id="zoom-in-btn" type="button" title="Zoom in">+</button>
+  <button id="zoom-out-btn" type="button" title="Zoom out">&minus;</button>
+  <button id="reset-zoom-btn" type="button" title="Back to the starting view">Reset view</button>
+  <button id="btn-export-svg" type="button" title="Download blueprint graph as SVG">Export SVG</button>
+  <button id="exit-focus-btn" type="button" title="Back to the full graph" style="display: none">&larr; Exit focus</button>
+  <span id="dep-stats"></span>
+</div>
+
+<div class="wrapper">
+  <div id="Legend">
+    <span id="legend_title" class="title"><span>Legend</span><span id="legend_arrow">&#9662;</span></span>
+    <div id="legend-body" class="legend-body">
+      <div class="legend-group">Shapes</div>
+      <div class="legend-row"><svg class="legend-swatch" viewBox="0 0 38 18"><rect x="3" y="2" width="32" height="14" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/></svg> Definition / model</div>
+      <div class="legend-row"><svg class="legend-swatch" viewBox="0 0 38 18"><ellipse cx="19" cy="9" rx="16" ry="7" fill="#f8fafc" stroke="#475569" stroke-width="1.6"/></svg> Theorem / lemma / remark</div>
+      <div class="legend-group">Status</div>
+      <div class="legend-row"><svg class="legend-swatch" viewBox="0 0 38 18"><ellipse cx="19" cy="9" rx="16" ry="7" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.6"/></svg> Proved as stated</div>
+      <div class="legend-row"><svg class="legend-swatch" viewBox="0 0 38 18"><ellipse cx="19" cy="9" rx="16" ry="7" fill="#fde68a" stroke="#b45309" stroke-width="1.6"/></svg> Proved (fixed / qualified)</div>
+      <div class="legend-row"><svg class="legend-swatch" viewBox="0 0 38 18"><ellipse cx="19" cy="9" rx="16" ry="7" fill="#fecdd3" stroke="#be123c" stroke-width="1.6"/></svg> Refuted (counterexample)</div>
+      <div class="legend-row"><svg class="legend-swatch" viewBox="0 0 38 18"><ellipse cx="19" cy="9" rx="16" ry="7" fill="#f8fafc" stroke="#64748b" stroke-width="1.6" stroke-dasharray="4,3"/></svg> Out of scope / conjecture</div>
+      <div class="legend-row"><svg class="legend-swatch" viewBox="0 0 38 18"><rect x="3" y="2" width="32" height="14" rx="2" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.6"/></svg> GameTheoryLib foundation</div>
+      <div class="legend-group">Hover highlight</div>
+      <div class="legend-row"><svg class="legend-swatch" viewBox="0 0 38 18"><line x1="3" y1="9" x2="35" y2="9" stroke="var(--dep-prereq)" stroke-width="2.6"/></svg> Prerequisites (uses)</div>
+      <div class="legend-row"><svg class="legend-swatch" viewBox="0 0 38 18"><line x1="3" y1="9" x2="35" y2="9" stroke="var(--dep-dependent)" stroke-width="2.6"/></svg> Dependents (used by)</div>
+    </div>
+  </div>
+
+  <div id="node-actions" role="menu" aria-label="Node actions">
+    <button type="button" data-act="pin" title="Keep this highlight after the mouse leaves (Escape to clear)">Pin highlight</button>
+    <button type="button" data-act="up" title="Show only this node and everything it depends on">Show prerequisites</button>
+    <button type="button" data-act="down" title="Show only this node and everything that depends on it">Show dependents</button>
+    <button type="button" data-act="both" title="Show only this node, its prerequisites and its dependents">Show both</button>
+  </div>
+
+  <div id="graph">
+    <div class="bp-canvas" id="bp-canvas"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1282 530" width="1282" height="530" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--edge, #57606a)"/>
+  </marker>
+  <marker id="bp-arrow-prereq" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-prereq, #8250df)"/>
+  </marker>
+  <marker id="bp-arrow-dep" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-dependent, #0969da)"/>
+  </marker>
+  <marker id="bp-arrow-accent" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--accent, #9c1963)"/>
+  </marker>
+</defs>
+<g class="bp-lib-cluster">
+  <rect x="477.0" y="0.0" width="328.0" height="76.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="487.0" y="12.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" data-from="da" data-to="fair" d="M490 243V248C490 260.5 821 260.5 821 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="literal" d="M472 243V248C472 260.5 644.5 260.5 644.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="sec4" d="M454 243V248C454 260.5 451.5 260.5 451.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="ten" d="M508 243V248C508 260.5 1160 260.5 1160 273V284.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="fair" data-to="thm2" d="M821 335V340C821 352.5 666.5 352.5 666.5 365V377.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame" data-to="nash" d="M559 65V64C559 81 568.5 81 568.5 98V156C568.5 173 754 173 754 190V248C754 260.5 999 260.5 999 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-to="nash" d="M715 65V64C715 81 892.5 81 892.5 98V156C892.5 173 1070 173 1070 190V248C1070 260.5 1017 260.5 1017 273V285" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="agree" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 898 444.5 898 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="bound" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 574.5 444.5 574.5 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="ex1" d="M642.5 151V156C642.5 168.5 833 168.5 833 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="ex2" d="M660.5 151V156C660.5 168.5 971 168.5 971 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="ten" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 260.5 1178 260.5 1178 273V284.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="thm1" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 732.5 444.5 732.5 457V463.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="unequal" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 352.5 811.5 352.5 811.5 365V376.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="college" d="M487 151V156C487 168.5 659 168.5 659 181V186.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="da" d="M469 151V156C469 168.5 481 168.5 481 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="unstable" d="M451 151V156C451 168.5 295 168.5 295 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="optimal" data-to="thm2" d="M110.5 335V340C110.5 352.5 630.5 352.5 630.5 365V377.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="optimal" data-to="unique" d="M92.5 335V340C92.5 352.5 467 352.5 467 365V370.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="quota" data-to="agree" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 862 444.5 862 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="quota" data-to="bound" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 538.5 444.5 538.5 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="quota" data-to="thm1" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 696.5 444.5 696.5 457V463.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="sec4" data-to="thm2" d="M433.5 340.9V340C433.5 352.5 648.5 352.5 648.5 365V376.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="sec4" data-to="unequal" d="M451.5 340.9V340C451.5 352.5 793.5 352.5 793.5 365V376.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="agree" d="M675 424.9V432C675 444.5 880 444.5 880 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="bound" d="M639.7 426.8V432C639.7 444.5 556.5 444.5 556.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="example" d="M622 424.9V432C622 444.5 386.5 444.5 386.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="thm1" d="M657.3 426.8V432C657.3 444.5 714.5 444.5 714.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="literal" d="M313 243V248C313 260.5 626.5 260.5 626.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="nash" d="M331 243V248C331 260.5 981 260.5 981 273V285" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="optimal" d="M259 243V248C259 260.5 101.5 260.5 101.5 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="quota" d="M277 243V248C277 260.5 268.5 260.5 268.5 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="sec4" d="M295 243V248C295 260.5 433.5 260.5 433.5 273V278.6" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved" data-node-id="model" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Admissions problem (Proved)">
+    <title>Admissions problem — Proved as stated (GS62.AdmissionsProblem)</title>
+    <rect class="bp-shape" x="385.5" y="104.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="469.0" y="127.0" fill="#0b3d1a">Admissions problem</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="unstable" data-status="fixed" data-kind="definition" tabindex="0" role="button" aria-label="Unstable assignment (Fixed)">
+    <title>Unstable assignment — Proved (corrected / extra hypothesis) (GS62.AdmissionsProblem.IsStable)</title>
+    <rect class="bp-shape" x="208.0" y="196.0" width="174.0" height="46.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="295.0" y="219.0" fill="#5c2b06">Unstable assignment</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="optimal" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Optimal assignment (Proved)">
+    <title>Optimal assignment — Proved as stated (GS62.AdmissionsProblem.IsOptimal)</title>
+    <rect class="bp-shape" x="18.0" y="288.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="101.5" y="311.0" fill="#0b3d1a">Optimal assignment</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="unique" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Uniqueness of the optimum (Proved)">
+    <title>Uniqueness of the optimum — Proved as stated (GS62.AdmissionsProblem.IsOptimal.unique)</title>
+    <ellipse class="bp-shape" cx="467.0" cy="403.0" rx="86.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="467.0" y="396.0" fill="#0b3d1a">Uniqueness of the</text>
+    <text class="bp-label" x="467.0" y="410.0" fill="#0b3d1a">optimum</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="marriage" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Marriage problem (Proved)">
+    <title>Marriage problem — Proved as stated (GS62.MarriageProblem.IsStable)</title>
+    <rect class="bp-shape" x="584.5" y="104.0" width="152.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="660.5" y="127.0" fill="#0b3d1a">Marriage problem</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ex1" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example 1 (Proved)">
+    <title>Example 1 — Proved as stated (GS62.example1_isStable_iff)</title>
+    <ellipse class="bp-shape" cx="833.0" cy="219.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="833.0" y="219.0" fill="#0b3d1a">Example 1</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ex2" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example 2 (Proved)">
+    <title>Example 2 — Proved as stated (GS62.example2_isStable_iff)</title>
+    <ellipse class="bp-shape" cx="971.0" cy="219.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="971.0" y="219.0" fill="#0b3d1a">Example 2</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ex3" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example 3 (roommates) (Proved)">
+    <title>Example 3 (roommates) — Proved as stated (GS62.example3_no_stable_pairing)</title>
+    <ellipse class="bp-shape" cx="812.5" cy="127.0" rx="64.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="812.5" y="120.0" fill="#0b3d1a">Example 3</text>
+    <text class="bp-label" x="812.5" y="134.0" fill="#0b3d1a">(roommates)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="da" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Deferred acceptance (Proved)">
+    <title>Deferred acceptance — Proved as stated (GS62.AdmissionsProblem.deferredAcceptance)</title>
+    <rect class="bp-shape" x="394.0" y="196.0" width="174.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="481.0" y="219.0" fill="#0b3d1a">Deferred acceptance</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="sec4" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Stability (Section 4) (Proved)">
+    <title>Stability (Section 4) — Proved as stated (GS62.AdmissionsProblem.isStable_deferredAcceptance)</title>
+    <ellipse class="bp-shape" cx="442.5" cy="311.0" rx="90.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="442.5" y="304.0" fill="#0b3d1a">Stability (Section</text>
+    <text class="bp-label" x="442.5" y="318.0" fill="#0b3d1a">4)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="bound" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Number of stages (Proved)">
+    <title>Number of stages — Proved as stated (GS62.MarriageProblem.exists_proposal)</title>
+    <ellipse class="bp-shape" cx="556.5" cy="489.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="556.5" y="489.0" fill="#0b3d1a">Number of stages</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ten" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Ten iterations (Proved)">
+    <title>Ten iterations — Proved as stated (GS62.exampleTen_stages)</title>
+    <ellipse class="bp-shape" cx="1169.0" cy="311.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="1169.0" y="311.0" fill="#0b3d1a">Ten iterations</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="thm1" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem 1 (Proved)">
+    <title>Theorem 1 — Proved as stated (GS62.MarriageProblem.theorem1)</title>
+    <ellipse class="bp-shape" cx="714.5" cy="489.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="714.5" y="489.0" fill="#0b3d1a">Theorem 1</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="unequal" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Unequal numbers (Proved)">
+    <title>Unequal numbers — Proved as stated (GS62.MarriageProblem.exists_wife)</title>
+    <ellipse class="bp-shape" cx="802.5" cy="403.0" rx="79.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="802.5" y="403.0" fill="#0b3d1a">Unequal numbers</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="quota" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Filled quotas (Fixed)">
+    <title>Filled quotas — Proved (corrected / extra hypothesis) (GS62.AdmissionsProblem.IsStable.card_eq_quota)</title>
+    <ellipse class="bp-shape" cx="268.5" cy="311.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="268.5" y="311.0" fill="#5c2b06">Filled quotas</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="thm2" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem 2 (Proved)">
+    <title>Theorem 2 — Proved as stated (GS62.AdmissionsProblem.theorem2)</title>
+    <ellipse class="bp-shape" cx="648.5" cy="403.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="648.5" y="403.0" fill="#0b3d1a">Theorem 2</text>
+  </g>
+  <g class="bp-node bp-status-counterexample" data-node-id="literal" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem 2, printed definition (Counterexample)">
+    <title>Theorem 2, printed definition — Refuted (counterexample proved) (GS62.theorem2_as_printed_false)</title>
+    <ellipse class="bp-shape" cx="635.5" cy="311.0" rx="90.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="635.5" y="304.0" fill="#6b0b22">Theorem 2, printed</text>
+    <text class="bp-label" x="635.5" y="318.0" fill="#6b0b22">definition</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="agree" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="The two procedures (Proved)">
+    <title>The two procedures — Proved as stated (GS62.MarriageProblem.procedures_agree_iff)</title>
+    <ellipse class="bp-shape" cx="880.0" cy="489.0" rx="90.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="880.0" y="489.0" fill="#0b3d1a">The two procedures</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="fair" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Fair assignments (Proved)">
+    <title>Fair assignments — Proved as stated (GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair)</title>
+    <ellipse class="bp-shape" cx="821.0" cy="311.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="821.0" y="311.0" fill="#0b3d1a">Fair assignments</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="nash" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Application game (Proved)">
+    <title>Application game — Proved as stated (GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium)</title>
+    <ellipse class="bp-shape" cx="999.0" cy="311.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="999.0" y="311.0" fill="#0b3d1a">Application game</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="example" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Worked example (Proved)">
+    <title>Worked example — Proved as stated (GS62.theorem2_sample)</title>
+    <ellipse class="bp-shape" cx="386.5" cy="489.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="386.5" y="489.0" fill="#0b3d1a">Worked example</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope" data-node-id="college" data-status="out_of_scope" data-kind="theorem" tabindex="0" role="button" aria-label="College-optimal assignment (Out of scope)">
+    <title>College-optimal assignment — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="659.0" cy="219.0" rx="79.0" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="659.0" y="212.0" fill="#475569">College-optimal</text>
+    <text class="bp-label" x="659.0" y="226.0" fill="#475569">assignment</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Strategic Game (GameTheoryLib)">
+    <title>Strategic Game — GameTheoryLib foundation (GameTheoryLib.StrategicGame)</title>
+    <rect class="bp-shape" x="491.0" y="18.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="559.0" y="41.0" fill="#321963">Strategic Game</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Nash Equilibrium (GameTheoryLib)">
+    <title>Nash Equilibrium — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsNashEquilibrium)</title>
+    <rect class="bp-shape" x="639.0" y="18.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="715.0" y="41.0" fill="#321963">Nash Equilibrium</text>
+  </g>
+</g>
+</svg>
+</div>
+  </div>
+</div>
+
+<dialog class="dep-modal-dialog" id="dep-modal">
+  <div class="dep-modal-content" id="dep-modal-content"></div>
+</dialog>
+
+<script>
+(() => {
+  const DATA = {"nodes":{"model":{"id":"model","label":"Admissions problem","leanShort":"GS62.AdmissionsProblem","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L51","sourceLabel":"papers/GS62/GS62.lean:51","blueprintUrl":null,"summary":"Applicants and colleges rank each other on lists without ties. College $A$ has quota $q_A$.","statement":"Each applicant ranks the colleges on a finite list and each college ranks the applicants on a finite list, without ties. College $A$ can admit at most $q_A$ applicants. Smaller ranks are better.","verification":"Verified","axioms":[],"unexpectedAxioms":[],"axiomLabel":"Verified []","errataIds":[],"preds":[],"succs":["college","da","unstable"],"isLibrary":false},"unstable":{"id":"unstable","label":"Unstable assignment","leanShort":"IsStable","kind":"definition","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"GS62.AdmissionsProblem.IsStable","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L104","sourceLabel":"papers/GS62/GS62.lean:104","blueprintUrl":null,"summary":"Stability, completed so that it covers unassigned applicants and free places. The printed version is `IsUnstableAsPrinted`.","statement":"An assignment is stable if there are no applicant $\\beta$ and college $A$, acceptable to each other, such that $\\beta$ prefers $A$ to the present outcome (possibly none) and $A$ has a free place or prefers $\\beta$ to someone it has admitted.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["free-places"],"preds":["model"],"succs":["literal","nash","optimal","quota","sec4"],"isLibrary":false},"optimal":{"id":"optimal","label":"Optimal assignment","leanShort":"IsOptimal","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.IsOptimal","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L130","sourceLabel":"papers/GS62/GS62.lean:130","blueprintUrl":null,"summary":"A stable assignment that every applicant likes at least as much as any other stable one.","statement":"A stable assignment $\\mu$ is optimal if every applicant is at least as well off under $\\mu$ as under every stable assignment $\\nu$.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["unstable"],"succs":["thm2","unique"],"isLibrary":false},"unique":{"id":"unique","label":"Uniqueness of the optimum","leanShort":"unique","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.IsOptimal.unique","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L304","sourceLabel":"papers/GS62/GS62.lean:304","blueprintUrl":null,"summary":"There is at most one optimal assignment.","statement":"If $\\mu$ and $\\nu$ are optimal, then $\\mu=\\nu$.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["optimal"],"succs":[],"isLibrary":false},"marriage":{"id":"marriage","label":"Marriage problem","leanShort":"IsStable","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.IsStable","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L856","sourceLabel":"papers/GS62/GS62.lean:856","blueprintUrl":null,"summary":"Men and women rank each other. A set of marriages is stable if no man and woman prefer each other to their mates.","statement":"A set of marriages $\\sigma$ is a bijection from men to women. It is stable if no man $m$ and woman $w$ exist such that $m$ prefers $w$ to $\\sigma(m)$ and $w$ prefers $m$ to $\\sigma^{-1}(w)$.","verification":"Verified","axioms":["Quot.sound"],"unexpectedAxioms":[],"axiomLabel":"Verified [Quot.sound]","errataIds":[],"preds":[],"succs":["agree","bound","ex1","ex2","ten","thm1","unequal"],"isLibrary":false},"ex1":{"id":"ex1","label":"Example 1","leanShort":"GS62.example1_isStable_iff","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.example1_isStable_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1063","sourceLabel":"papers/GS62/GS62.lean:1063","blueprintUrl":null,"summary":"Exactly three of the six sets of marriages are stable.","statement":"For the first ranking matrix, the stable sets of marriages are $(A,B,C)$, $(B,C,A)$ and $(C,A,B)$ for the men $(\\alpha,\\beta,\\gamma)$, and no others.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["marriage"],"succs":[],"isLibrary":false},"ex2":{"id":"ex2","label":"Example 2","leanShort":"GS62.example2_isStable_iff","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.example2_isStable_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1070","sourceLabel":"papers/GS62/GS62.lean:1070","blueprintUrl":null,"summary":"The circled set of marriages is the only stable one. Nobody gets a first choice in it (`example2_no_first_choice`).","statement":"For the second ranking matrix, the only stable set of marriages gives $C,D,A,B$ to $\\alpha,\\beta,\\gamma,\\delta$. No man and no woman gets a first choice.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["marriage"],"succs":[],"isLibrary":false},"ex3":{"id":"ex3","label":"Example 3 (roommates)","leanShort":"GS62.example3_no_stable_pairing","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.example3_no_stable_pairing","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1088","sourceLabel":"papers/GS62/GS62.lean:1088","blueprintUrl":null,"summary":"Four boys who have no stable division into pairs, whatever the preferences of $\\delta$.","statement":"Let $\\alpha$, $\\beta$, $\\gamma$ rank $\\beta$, $\\gamma$, $\\alpha$ first and $\\delta$ last. Then in every division into two pairs, two boys who are not roommates prefer each other to their roommates.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":[],"succs":[],"isLibrary":false},"da":{"id":"da","label":"Deferred acceptance","leanShort":"deferredAcceptance","kind":"definition","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.deferredAcceptance","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L178","sourceLabel":"papers/GS62/GS62.lean:178","blueprintUrl":null,"summary":"The procedure in stages: applicants apply to the best college that has not rejected them, and colleges keep the best applicants up to the quota.","statement":"At each stage, every applicant applies to the best permitted college that has not rejected them. College $A$ keeps the $q_A$ best present applicants and rejects the others. The assignment is read off when there are no more rejections.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["model"],"succs":["fair","literal","sec4","ten"],"isLibrary":false},"sec4":{"id":"sec4","label":"Stability (Section 4)","leanShort":"isStable_deferredAcceptance","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.isStable_deferredAcceptance","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L627","sourceLabel":"papers/GS62/GS62.lean:627","blueprintUrl":null,"summary":"The procedure for college admissions gives a stable assignment. The paper leaves the proof to the reader.","statement":"For every admissions problem with finitely many applicants, the deferred acceptance procedure gives a stable assignment.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["section4"],"preds":["da","unstable"],"succs":["thm2","unequal"],"isLibrary":false},"bound":{"id":"bound","label":"Number of stages","leanShort":"exists_proposal","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.exists_proposal","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L978","sourceLabel":"papers/GS62/GS62.lean:978","blueprintUrl":null,"summary":"With $n$ men and $n$ women, every woman has a proposal by stage $n^2-2n+2$.","statement":"With $n$ men and $n$ women, every woman has received a proposal by stage $(n-1)^2+1=n^2-2n+2$.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["stages"],"preds":["marriage","quota","thm2"],"succs":[],"isLibrary":false},"ten":{"id":"ten","label":"Ten iterations","leanShort":"GS62.exampleTen_stages","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.exampleTen_stages","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1131","sourceLabel":"papers/GS62/GS62.lean:1131","blueprintUrl":null,"summary":"The procedure takes exactly ten stages in the example on p. 13, so the bound is attained for $n=4$.","statement":"For the third ranking matrix, woman $D$ has no proposal at stage 9, and every woman has one at stage 10.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["da","marriage"],"succs":[],"isLibrary":false},"thm1":{"id":"thm1","label":"Theorem 1","leanShort":"theorem1","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.theorem1","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1021","sourceLabel":"papers/GS62/GS62.lean:1021","blueprintUrl":null,"summary":"There is always a stable set of marriages.","statement":"For $n$ men and $n$ women with any strict preferences, there is a stable set of marriages.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["marriage","quota","thm2"],"succs":[],"isLibrary":false},"unequal":{"id":"unequal","label":"Unequal numbers","leanShort":"exists_wife","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.exists_wife","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L926","sourceLabel":"papers/GS62/GS62.lean:926","blueprintUrl":null,"summary":"In a stable assignment, nobody on the smaller side stays single. The case of more men than women is `exists_husband`.","statement":"With $b$ boys and $g$ girls, a stable assignment exists by Section 4. If $b\\le g$, every boy is married in it, and if $b\\ge g$, every girl is.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["marriage","sec4"],"succs":[],"isLibrary":false},"quota":{"id":"quota","label":"Filled quotas","leanShort":"card_eq_quota","kind":"theorem","status":"fixed","statusLabel":"Proved (corrected / extra hypothesis)","leanDecl":"GS62.AdmissionsProblem.IsStable.card_eq_quota","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L321","sourceLabel":"papers/GS62/GS62.lean:321","blueprintUrl":null,"summary":"With enough applicants, every college gets precisely its quota. The condition that everybody is on every list is added.","statement":"If $\\sum_A q_A\\le n$ and all applicants and colleges accept each other, then every stable assignment gives each college $A$ exactly $q_A$ applicants.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["unstable"],"succs":["agree","bound","thm1"],"isLibrary":false},"thm2":{"id":"thm2","label":"Theorem 2","leanShort":"theorem2","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.theorem2","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L678","sourceLabel":"papers/GS62/GS62.lean:678","blueprintUrl":null,"summary":"The procedure gives the optimal assignment. For marriages, see `exists_isManOptimal`.","statement":"Every applicant is at least as well off under the assignment of the deferred acceptance procedure as under any other stable assignment. That assignment is itself stable.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["fair","optimal","sec4"],"succs":["agree","bound","example","thm1"],"isLibrary":false},"literal":{"id":"literal","label":"Theorem 2, printed definition","leanShort":"GS62.theorem2_as_printed_false","kind":"theorem","status":"counterexample","statusLabel":"Refuted (counterexample proved)","leanDecl":"GS62.theorem2_as_printed_false","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1153","sourceLabel":"papers/GS62/GS62.lean:1153","blueprintUrl":null,"summary":"With the printed definition of an unstable assignment, Theorem 2 fails if someone is unassigned. It holds if nobody is (`theorem2_as_printed`).","statement":"One college with one place prefers $\\beta$ to $\\alpha$. Admitting $\\alpha$ and leaving out $\\beta$ is not unstable in the printed sense, but $\\alpha$ is better off than under the procedure.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["unassigned"],"preds":["da","unstable"],"succs":[],"isLibrary":false},"agree":{"id":"agree","label":"The two procedures","leanShort":"procedures_agree_iff","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.MarriageProblem.procedures_agree_iff","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L989","sourceLabel":"papers/GS62/GS62.lean:989","blueprintUrl":null,"summary":"Men proposing and women proposing give the same marriages exactly when only one stable set exists.","statement":"With $n$ men and $n$ women, the two procedures give the same set of marriages if and only if there is exactly one stable set of marriages.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["agree-converse"],"preds":["marriage","quota","thm2"],"succs":[],"isLibrary":false},"fair":{"id":"fair","label":"Fair assignments","leanShort":"deferredAcceptance_le_of_isFair","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L665","sourceLabel":"papers/GS62/GS62.lean:665","blueprintUrl":null,"summary":"Not in the paper: the procedure is at least as good for the applicants as any assignment without justified envy.","statement":"If in the assignment $\\nu$ no applicant prefers a college that admitted someone it likes less, then every applicant is at least as well off under the procedure as under $\\nu$. Free places in $\\nu$ do not matter.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":["fair"],"preds":["da"],"succs":["thm2"],"isLibrary":false},"nash":{"id":"nash","label":"Application game","leanShort":"isStable_iff_exists_isNashEquilibrium","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L824","sourceLabel":"papers/GS62/GS62.lean:824","blueprintUrl":null,"summary":"Not in the paper: stable assignments are the Nash equilibrium outcomes when every applicant applies to one college.","statement":"Let every applicant apply to at most one college, and let each college admit its best applicants up to the quota. An assignment is stable if and only if it is the outcome of a Nash equilibrium of this game.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["lib:GameTheoryLib.StrategicGame","lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","unstable"],"succs":[],"isLibrary":false},"example":{"id":"example","label":"Worked example","leanShort":"GS62.theorem2_sample","kind":"theorem","status":"proved","statusLabel":"Proved as stated","leanDecl":"GS62.theorem2_sample","sourceUrl":"https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1185","sourceLabel":"papers/GS62/GS62.lean:1185","blueprintUrl":null,"summary":"Theorem 2 applied to four applicants and two colleges, with a second stable assignment that is worse.","statement":"Colleges $A$ and $B$ have quotas 2 and 1. The procedure gives $A,B,A$ to the first three applicants and nothing to the fourth. This is optimal. The assignment $B,A,A$ is also stable, and the first applicant is worse off in it.","verification":"Verified","axioms":["Classical.choice","Quot.sound","propext"],"unexpectedAxioms":[],"axiomLabel":"Verified [Classical.choice, Quot.sound, propext]","errataIds":[],"preds":["thm2"],"succs":[],"isLibrary":false},"college":{"id":"college","label":"College-optimal assignment","leanShort":"college","kind":"theorem","status":"out_of_scope","statusLabel":"Not formalized / out of scope","leanDecl":null,"sourceUrl":null,"sourceLabel":null,"blueprintUrl":null,"summary":"The remark on p. 14 that an inverted procedure is best for the colleges.","statement":"An inverted procedure, in which colleges make offers, gives the unique “college optimal” assignment. The paper gives no proof and does not define how a college compares sets of applicants.","verification":"Unverified","axioms":null,"unexpectedAxioms":[],"axiomLabel":"Unverified","errataIds":[],"preds":["model"],"succs":[],"isLibrary":false},"lib:GameTheoryLib.StrategicGame":{"id":"lib:GameTheoryLib.StrategicGame","label":"Strategic Game","leanShort":"GameTheoryLib.StrategicGame","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Astrategic-game","summary":"Players choose actions, and each profile of actions gives every player a payoff.","statement":"Players choose actions, and each profile of actions gives every player a payoff.","verification":"Unverified","axioms":null,"unexpectedAxioms":[],"axiomLabel":"No separate evidence","errataIds":[],"preds":[],"succs":["nash"],"isLibrary":true},"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium":{"id":"lib:GameTheoryLib.StrategicGame.IsNashEquilibrium","label":"Nash Equilibrium","leanShort":"IsNashEquilibrium","kind":"definition","status":"library","statusLabel":"GameTheoryLib foundation","leanDecl":"GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceUrl":"https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium","sourceLabel":"API Docs","blueprintUrl":"https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Anash-eq","summary":"No player can get a higher payoff by changing only their own action.","statement":"No player can get a higher payoff by changing only their own action.","verification":"Unverified","axioms":null,"unexpectedAxioms":[],"axiomLabel":"No separate evidence","errataIds":[],"preds":[],"succs":["nash"],"isLibrary":true}},"errata":{"unassigned":{"id":"unassigned","kind":"counterexample","title":"The printed definition of an unstable assignment overlooks unassigned applicants","paperRef":"First Definition of Section 2, p. 10; Theorem 2, p. 14","resultId":"literal","leanDecl":"GS62.theorem2_as_printed_false","file":"papers/GS62/GS62.lean","line":1153,"printed":"An assignment is unstable if applicants $\\alpha$ and $\\beta$ are assigned to colleges $A$ and $B$, although $\\beta$ prefers $A$ to $B$ and $A$ prefers $\\beta$ to $\\alpha$.","issue":"The definition requires $\\beta$ to be assigned to a college, but in Section 4 applicants can end up without one. The failing claim is that every applicant is at least as well off under the procedure as in any assignment that is not unstable in this sense. With the completed definition, Theorem 2 is correct. The proof of Theorem 2 has the same gap: a displaced $\\beta_i$ may have no college at all.","counterexample":"One college $A$ with one place, two applicants $\\alpha,\\beta$ who both want it, and $A$ prefers $\\beta$. The assignment $\\alpha\\mapsto A$ with $\\beta$ unassigned is not unstable in the printed sense. The procedure rejects $\\alpha$, so $\\alpha$ is strictly better off in this assignment than under the procedure, against Theorem 2. If unassigned applicants are included in the definition, Theorem 2 is correct and proved.","latexFix":"Add to the definition: “or if $\\beta$ is not assigned to any college, would accept $A$, and $A$ prefers $\\beta$ to $\\alpha$”.","leanSnippet":"theorem theorem2_as_printed_false :\n    onePlace.IsAssignment ![some 0, none] ∧ ¬ onePlace.IsUnstableAsPrinted ![some 0, none] ∧\n      onePlace.outcomeRank 0 (some 0) \u003c\n        onePlace.outcomeRank 0 (onePlace.deferredAcceptance 0)"},"free-places":{"id":"free-places","kind":"fixed","title":"The printed definition also overlooks free places","paperRef":"First Definition of Section 2, p. 10","resultId":"unstable","leanDecl":"GS62.AdmissionsProblem.not_isUnstableAsPrinted_none","file":"papers/GS62/GS62.lean","line":279,"printed":"The definition compares $\\beta$ only with an applicant $\\alpha$ whom $A$ has admitted.","issue":"A college with a free place and an applicant who wants it can also upset an assignment. In the printed sense, admitting nobody at all is never unstable, so existence of a stable assignment would be trivial for college admissions. The Lean definition includes free places, and Section 4 is proved for it. If everybody is assigned and all quotas are filled, both definitions agree.","counterexample":"A college with a free place and an applicant who wants it can also upset an assignment, but the definition does not say so. In the printed sense, leaving everybody out is never unstable. The Lean definition includes free places.","latexFix":"Add to the definition: “or if $A$ has a free place, would admit $\\beta$, and $\\beta$ prefers $A$ to the present outcome”.","leanSnippet":"def Blocks [Fintype I] (μ : I → Option C) (i : I) (A : C) : Prop :=\n  P.outcomeRank i (some A) \u003c P.outcomeRank i (μ i) ∧ i ∈ P.collegeList A ∧\n    (#{j | μ j = some A} \u003c P.quota A ∨\n      ∃ j, μ j = some A ∧ P.collegeRank A i \u003c P.collegeRank A j)"},"section4":{"id":"section4","kind":"omitted_case","title":"The stability proof for college admissions","paperRef":"Section 4, p. 14","resultId":"sec4","leanDecl":"GS62.AdmissionsProblem.isStable_deferredAcceptance","file":"papers/GS62/GS62.lean","line":627,"printed":"The proof is said to be analogous to the one for marriages and is left to the reader.","issue":"The proof is written out in Lean. The main step is that a college that has rejected an applicant has a full quota of better applicants at every later stage.","counterexample":"A college that has rejected an applicant has a full quota of better applicants at every later stage. This gives stability for all quotas, including zero.","latexFix":"No change needed.","leanSnippet":"theorem isStable_deferredAcceptance (P : AdmissionsProblem I C) :\n    P.IsStable P.deferredAcceptance"},"fair":{"id":"fair","kind":"strengthening","title":"Theorem 2 holds against a larger class of assignments","paperRef":"Theorem 2, p. 14","resultId":"fair","leanDecl":"GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair","file":"papers/GS62/GS62.lean","line":665,"printed":"The procedure is compared with all other stable assignments.","issue":"The proof never uses that the other assignment fills its free places. It is enough that no applicant prefers a college that admitted someone it likes less.","counterexample":"The procedure is at least as good for every applicant as any assignment in which no applicant prefers a college that admitted someone it likes less. Such an assignment may have free places that applicants want.","latexFix":"Optionally remark that Theorem 2 also holds for assignments with free places.","leanSnippet":"theorem deferredAcceptance_le_of_isFair {ν : I → Option C} (hν : P.IsFair ν) (i : I) :\n    P.outcomeRank i (P.deferredAcceptance i) ≤ P.outcomeRank i (ν i)"},"stages":{"id":"stages","kind":"strengthening","title":"The bound on the number of stages depends only on the number of applicants","paperRef":"Proof of Theorem 1, p. 12","resultId":"bound","leanDecl":"GS62.AdmissionsProblem.rejections_stop","file":"papers/GS62/GS62.lean","line":618,"printed":"With $n$ boys and $n$ girls there are at most $n^2-2n+2$ stages.","issue":"The same bound holds for $n$ applicants, any number of colleges and any positive quotas. At most $n-1$ colleges ever reject somebody, and each of them rejects at most $n-1$ applicants.","counterexample":"With $n$ applicants there are at most $n^2-2n+2$ stages, for any number of colleges and any positive quotas. The example on p. 13 attains the bound for $n=4$.","latexFix":"Optionally remark that the bound does not depend on the number of girls.","leanSnippet":"theorem rejections_stop (hq : ∀ A, 0 \u003c P.quota A) :\n    P.rejections ((Fintype.card I - 1) ^ 2 + 1) = P.rejections ((Fintype.card I - 1) ^ 2)"},"agree-converse":{"id":"agree-converse","kind":"strengthening","title":"When the two procedures agree","paperRef":"Section 3, p. 13","resultId":"agree","leanDecl":"GS62.MarriageProblem.procedures_agree_iff","file":"papers/GS62/GS62.lean","line":989,"printed":"The two procedures give the same solution only when there is a unique stable set of marriages.","issue":"The converse holds as well.","counterexample":"The two procedures agree if and only if there is a unique stable set of marriages.","latexFix":"Replace “only when” by “if and only if”.","leanSnippet":"theorem procedures_agree_iff (h : Fintype.card M = Fintype.card W) :\n    (∀ m w, P.toAdmissions.deferredAcceptance m = some w ↔\n      P.swap.toAdmissions.deferredAcceptance w = some m) ↔ ∃! σ, P.IsStable σ"}},"reportHref":"AUDIT_REPORT.html"};
+  const graphEl = document.getElementById('graph');
+  const canvas = document.getElementById('bp-canvas');
+  const svgEl = canvas.querySelector('svg');
+  const legendEl = document.getElementById('Legend');
+  const legendArrow = document.getElementById('legend_arrow');
+  const actionsEl = document.getElementById('node-actions');
+  const modal = document.getElementById('dep-modal');
+  const modalContent = document.getElementById('dep-modal-content');
+  const statusSel = document.getElementById('status-select');
+  const extToggle = document.getElementById('external-toggle');
+  const titlesToggle = document.getElementById('titles-toggle');
+  const searchInput = document.getElementById('search-input');
+  const exitFocusBtn = document.getElementById('exit-focus-btn');
+  const statsEl = document.getElementById('dep-stats');
+  const libCluster = svgEl.querySelector('.bp-lib-cluster');
+  const nodeEls = [...svgEl.querySelectorAll('.bp-node')];
+  const edgeEls = [...svgEl.querySelectorAll('.bp-edge')];
+
+  // 1-click standalone SVG download (theme-aware, with inline styles and hidden/transient state stripped)
+  const exportBtn = document.getElementById('btn-export-svg');
+  if (exportBtn) {
+    exportBtn.onclick = () => {
+      const dark = document.documentElement.dataset.theme === 'dark';
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.classList.remove('dep-focus');
+      for (const hidden of clone.querySelectorAll('.is-hidden')) hidden.remove();
+      for (const el of clone.querySelectorAll('.bp-node')) {
+        el.classList.remove('dep-self', 'dep-anc', 'dep-desc', 'search-match');
+      }
+      for (const el of clone.querySelectorAll('.bp-edge')) {
+        el.classList.remove('dep-anc', 'dep-desc');
+        el.setAttribute('marker-end', 'url(#bp-arrow)');
+      }
+      const edgeHex = dark ? '#b3a8ba' : '#57606a';
+      for (const mPath of clone.querySelectorAll('defs marker path')) {
+        const fill = mPath.getAttribute('fill') || '';
+        if (fill.includes('var(')) {
+          const fallback = fill.match(/,\s*([^)]+)\)/)?.[1]?.trim() || edgeHex;
+          mPath.setAttribute('fill', fill.includes('--edge') ? edgeHex : fallback);
+        }
+      }
+      const ns = 'http://www.w3.org/2000/svg';
+      const styleEl = document.createElementNS(ns, 'style');
+      styleEl.textContent = [
+        '.bp-svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }',
+        '.bp-edge { fill: none; stroke: ' + edgeHex + '; stroke-width: 1.5; }',
+        '.bp-label { font-size: 11.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }',
+        ...(dark ? [
+          '.bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }',
+          '.bp-status-proved .bp-label { fill: #d8f3dc }',
+          '.bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }',
+          '.bp-status-fixed .bp-label { fill: #fef3c7 }',
+          '.bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }',
+          '.bp-status-counterexample .bp-label { fill: #ffe4e6 }',
+          '.bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }',
+          '.bp-status-out_of_scope .bp-label { fill: #c4bacc }',
+          '.bp-status-library .bp-shape { fill: #2a2433; stroke: #c3a6f0 }',
+          '.bp-status-library .bp-label { fill: #ece6ef }',
+          '.bp-lib-cluster rect { fill: #17141f; stroke: #5a4d63 }',
+          '.bp-lib-cluster text { fill: #c3a6f0 }',
+        ] : []),
+      ].join('\n');
+      const bgRect = document.createElementNS(ns, 'rect');
+      bgRect.setAttribute('x', '0');
+      bgRect.setAttribute('y', '0');
+      bgRect.setAttribute('width', clone.getAttribute('width') || '100%');
+      bgRect.setAttribute('height', clone.getAttribute('height') || '100%');
+      bgRect.setAttribute('rx', '8');
+      bgRect.setAttribute('fill', dark ? '#131017' : '#ffffff');
+      const defs = clone.querySelector('defs');
+      if (defs && defs.nextSibling) {
+        clone.insertBefore(bgRect, defs.nextSibling);
+        clone.insertBefore(styleEl, bgRect);
+      } else {
+        clone.prepend(styleEl, bgRect);
+      }
+      const xml = new XMLSerializer().serializeToString(clone);
+      const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'dep_graph.svg';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+  }
+
+  // Standalone theme fallback when site theme.js is not loaded.
+  if (!window.__gtlThemeLoaded && !document.querySelector('script[src*="theme.js"]')) {
+    const btn = document.getElementById('theme');
+    if (btn) btn.addEventListener('click', () => {
+      const r = document.documentElement;
+      const next = r.dataset.theme === 'dark' ? 'light' : 'dark';
+      r.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    });
+  }
+
+  // Collapsible Legend matching blueprint/src/dep-graph.html
+  document.getElementById('legend_title').onclick = () => {
+    const open = legendEl.classList.toggle('open');
+    legendArrow.innerHTML = open ? '&#9652;' : '&#9662;';
+  };
+
+  // Pan & Zoom
+  function graphView(stage, canvas, opts) {
+    const READABLE = 0.75, MAX = 3.5, KEEP = 60, SLOP = 6;
+    const svg = canvas.querySelector('svg');
+    const w = parseFloat(svg.getAttribute('width')) || 800;
+    const h = parseFloat(svg.getAttribute('height')) || 400;
+    const pad = opts.pad;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    const padTop = () => opts.padTop ? opts.padTop() : pad;
+    let scale = 1, fitScale = 1, tx = 0, ty = 0, moved = false, lastW = 0, lastH = 0;
+
+    function apply() {
+      // Part of the graph always stays on the stage.
+      tx = clamp(tx, KEEP - w * scale, stage.clientWidth - KEEP);
+      ty = clamp(ty, KEEP - h * scale, stage.clientHeight - KEEP);
+      canvas.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
+    }
+    function measure() {
+      const sw = stage.clientWidth - 2 * pad;
+      fitScale = Math.min(opts.maxStart, sw / w, (stage.clientHeight - padTop() - pad) / h);
+      lastW = stage.clientWidth;
+      lastH = stage.clientHeight;
+    }
+    function place(s) {
+      scale = s;
+      stage.scrollLeft = stage.scrollTop = 0;
+      const top = padTop();
+      tx = (stage.clientWidth - w * s) / 2;
+      ty = Math.max(top, (stage.clientHeight - h * s) / 2);
+      apply();
+    }
+    function reset() {
+      if (!stage.clientWidth) return;
+      moved = false;
+      measure();
+      place(Math.min(opts.maxStart, Math.max(READABLE, fitScale)));
+    }
+    function zoomAt(factor, cx, cy) {
+      const next = clamp(scale * factor, Math.min(READABLE, fitScale), MAX);
+      tx = cx - next / scale * (cx - tx);
+      ty = cy - next / scale * (cy - ty);
+      scale = next;
+      moved = true;
+      apply();
+    }
+    const zoom = factor => zoomAt(factor, stage.clientWidth / 2, stage.clientHeight / 2);
+    function centre(box, s) {
+      scale = s;
+      tx = stage.clientWidth / 2 - (box.x + box.width / 2) * s;
+      ty = stage.clientHeight / 2 - (box.y + box.height / 2) * s;
+      moved = true;
+      apply();
+    }
+    /** Bring the elements into view if any is outside it: all of them if readable, else the first. */
+    function reveal(els) {
+      if (!els.length) return;
+      const boxes = els.map(el => el.getBBox());
+      const x = Math.min(...boxes.map(b => b.x)), y = Math.min(...boxes.map(b => b.y));
+      const box = { x, y, width: Math.max(...boxes.map(b => b.x + b.width)) - x, height: Math.max(...boxes.map(b => b.y + b.height)) - y };
+      if (tx + x * scale >= 0 && ty + y * scale >= 0 && tx + (x + box.width) * scale <= stage.clientWidth &&
+        ty + (y + box.height) * scale <= stage.clientHeight) return;
+      const all = Math.min((stage.clientWidth - 2 * pad) / box.width, (stage.clientHeight - 2 * pad) / box.height);
+      if (all >= READABLE) centre(box, Math.min(all, Math.max(scale, READABLE)));
+      else centre(boxes[0], Math.max(scale, READABLE));
+    }
+
+    // One pointer drags, two pinch. A drag may start on a node, and then does not open it.
+    const pts = new Map();
+    let start = null, dragged = false;
+    const gesture = () => {
+      const [a, b = a] = [...pts.values()];
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) };
+    };
+    stage.addEventListener('pointerdown', e => {
+      if (!pts.size) dragged = false;
+      if (e.button || pts.size > 1 || (opts.ignore && e.target.closest(opts.ignore))) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      start = { x: e.clientX, y: e.clientY };
+    });
+    window.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      if (!dragged && pts.size === 1 && Math.hypot(e.clientX - start.x, e.clientY - start.y) < SLOP) return;
+      dragged = moved = true;
+      stage.classList.add('panning');
+      const from = gesture();
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const to = gesture();
+      tx += to.x - from.x;
+      ty += to.y - from.y;
+      if (pts.size > 1 && from.d && to.d) {
+        const r = stage.getBoundingClientRect();
+        zoomAt(to.d / from.d, to.x - r.left, to.y - r.top);
+      } else apply();
+    });
+    for (const type of ['pointerup', 'pointercancel']) window.addEventListener(type, e => {
+      pts.delete(e.pointerId);
+      if (!pts.size) stage.classList.remove('panning');
+    });
+    stage.addEventListener('click', e => {
+      if (dragged) { e.preventDefault(); e.stopPropagation(); }
+      dragged = false;
+    }, true);
+    // The page must neither scroll nor zoom during a pinch on the graph.
+    stage.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
+    if (opts.wheel) stage.addEventListener('wheel', e => {
+      e.preventDefault();
+      const r = stage.getBoundingClientRect();
+      zoomAt(e.deltaY < 0 ? 1.14 : 1 / 1.14, e.clientX - r.left, e.clientY - r.top);
+    }, { passive: false });
+
+    reset();
+    // Rotating the phone or resizing the window refits an untouched graph and keeps a moved one centred.
+    new ResizeObserver(() => {
+      const dw = stage.clientWidth - lastW, dh = stage.clientHeight - lastH;
+      if (!stage.clientWidth || (!dw && !dh)) return;
+      if (!moved) return reset();
+      measure();
+      tx += dw / 2;
+      ty += dh / 2;
+      apply();
+    }).observe(stage);
+    return { reset, zoom, centre, reveal };
+  }
+  const view = graphView(graphEl, canvas, {
+    pad: 20,
+    // On a phone the closed legend would cover the first nodes.
+    padTop: () => graphEl.clientWidth < 700 ? 54 : 20,
+    maxStart: 1.25,
+    wheel: true,
+  });
+  document.getElementById('zoom-in-btn').onclick = () => view.zoom(1.25);
+  document.getElementById('zoom-out-btn').onclick = () => view.zoom(1 / 1.25);
+  document.getElementById('reset-zoom-btn').onclick = () => {
+    pinnedId = null;
+    applyHighlight(focusView ? focusView.id : null);
+    view.reset();
+  };
+
+  // Reachability helpers (prerequisites vs. dependents)
+  function reach(startId, key) {
+    const seen = new Set([startId]);
+    const stack = [startId];
+    while (stack.length) {
+      for (const nxt of (DATA.nodes[stack.pop()]?.[key] || [])) {
+        if (!seen.has(nxt)) { seen.add(nxt); stack.push(nxt); }
+      }
+    }
+    return seen;
+  }
+
+  // Hover highlight + Pin + Focused subgraph state
+  let pinnedId = null;
+  let hoveredId = null;
+  let focusView = null; // { id, dir: 'up' | 'down' | 'both' }
+  let hideActionsTimer = null;
+
+  function applyHighlight(id) {
+    svgEl.classList.toggle('dep-focus', Boolean(id));
+    for (const el of nodeEls) el.classList.remove('dep-self', 'dep-anc', 'dep-desc');
+    for (const el of edgeEls) {
+      el.classList.remove('dep-anc', 'dep-desc');
+      el.setAttribute('marker-end', 'url(#bp-arrow)');
+    }
+    if (!id) return;
+    const anc = reach(id, 'preds');
+    const desc = reach(id, 'succs');
+    for (const el of nodeEls) {
+      const nid = el.dataset.nodeId;
+      if (nid === id) el.classList.add('dep-self');
+      else if (anc.has(nid)) el.classList.add('dep-anc');
+      else if (desc.has(nid)) el.classList.add('dep-desc');
+    }
+    for (const el of edgeEls) {
+      const u = el.dataset.from, v = el.dataset.to;
+      if (anc.has(u) && anc.has(v)) {
+        el.classList.add('dep-anc');
+        el.setAttribute('marker-end', 'url(#bp-arrow-prereq)');
+      } else if (desc.has(u) && desc.has(v)) {
+        el.classList.add('dep-desc');
+        el.setAttribute('marker-end', 'url(#bp-arrow-dep)');
+      }
+    }
+  }
+
+  function positionActions(nodeEl, id) {
+    const r = nodeEl.getBoundingClientRect();
+    const wrap = graphEl.parentElement.getBoundingClientRect();
+    actionsEl.style.left = Math.min(wrap.width - 155, Math.max(8, r.right - wrap.left + 6)) + 'px';
+    actionsEl.style.top = Math.min(wrap.height - 120, Math.max(8, r.top - wrap.top)) + 'px';
+    actionsEl.style.display = 'flex';
+    actionsEl.dataset.nodeId = id;
+    const pinBtn = actionsEl.querySelector('[data-act="pin"]');
+    pinBtn.classList.toggle('on', pinnedId === id);
+    pinBtn.textContent = pinnedId === id ? 'Unpin highlight' : 'Pin highlight';
+  }
+  function hideActionsSoon() {
+    clearTimeout(hideActionsTimer);
+    hideActionsTimer = setTimeout(() => { actionsEl.style.display = 'none'; }, 180);
+  }
+  actionsEl.addEventListener('pointerenter', () => clearTimeout(hideActionsTimer));
+  actionsEl.addEventListener('pointerleave', () => {
+    hideActionsSoon();
+    if (!pinnedId) applyHighlight(null);
+  });
+
+  function applyVisibility() {
+    const st = statusSel.value;
+    const showExt = extToggle.checked;
+    let allowed = null;
+    if (focusView) {
+      const up = reach(focusView.id, 'preds');
+      const down = reach(focusView.id, 'succs');
+      allowed = focusView.dir === 'up' ? up : focusView.dir === 'down' ? down : new Set([...up, ...down]);
+    }
+    let visNodes = 0, visExt = 0, visEdges = 0;
+    const visibleIds = new Set();
+    for (const el of nodeEls) {
+      const n = DATA.nodes[el.dataset.nodeId];
+      let show = true;
+      if (n.isLibrary && !showExt) show = false;
+      if (st !== 'ALL' && !n.isLibrary && n.status !== st) show = false;
+      if (allowed && !allowed.has(n.id)) show = false;
+      el.classList.toggle('is-hidden', !show);
+      if (show) { visibleIds.add(n.id); if (n.isLibrary) visExt++; else visNodes++; }
+    }
+    if (libCluster) libCluster.classList.toggle('is-hidden', visExt === 0);
+    for (const el of edgeEls) {
+      const show = visibleIds.has(el.dataset.from) && visibleIds.has(el.dataset.to);
+      el.classList.toggle('is-hidden', !show);
+      if (show) visEdges++;
+    }
+    exitFocusBtn.style.display = focusView ? '' : 'none';
+    const focusLabel = { up: 'Prerequisites of ', down: 'Dependents of ', both: 'Prerequisites & dependents of ' };
+    statsEl.textContent = (focusView ? focusLabel[focusView.dir] + DATA.nodes[focusView.id].label + ': ' : '') +
+      visNodes + ' nodes' + (visExt ? ' (+' + visExt + ' GameTheoryLib)' : '') + ' · ' + visEdges + ' edges';
+  }
+
+  /** Show the nodes left by a filter or a focus, the focused one first. */
+  function revealVisible(id) {
+    const shown = nodeEls.filter(el => !el.classList.contains('is-hidden'));
+    view.reveal(shown.sort((a, b) => (b.dataset.nodeId === id) - (a.dataset.nodeId === id)));
+  }
+
+  function enterFocus(id, dir) {
+    focusView = { id, dir };
+    pinnedId = null;
+    actionsEl.style.display = 'none';
+    applyHighlight(id);
+    applyVisibility();
+    revealVisible(id);
+  }
+
+  exitFocusBtn.onclick = () => {
+    focusView = null;
+    pinnedId = null;
+    applyHighlight(null);
+    applyVisibility();
+    view.reset();
+  };
+
+  for (const btn of actionsEl.querySelectorAll('button[data-act]')) {
+    btn.onclick = () => {
+      const id = actionsEl.dataset.nodeId;
+      const act = btn.dataset.act;
+      if (act === 'pin') {
+        pinnedId = pinnedId === id ? null : id;
+        applyHighlight(pinnedId);
+        positionActions(svgEl.querySelector('[data-node-id="' + CSS.escape(id) + '"]'), id);
+      } else {
+        enterFocus(id, act);
+      }
+    };
+  }
+
+  // Toggle Human titles vs. Lean names
+  const origLines = new Map(nodeEls.map(el => [el.dataset.nodeId, [...el.querySelectorAll('text.bp-label')].map(t => t.textContent)]));
+  titlesToggle.onchange = () => {
+    const human = titlesToggle.checked;
+    for (const el of nodeEls) {
+      const id = el.dataset.nodeId;
+      const texts = [...el.querySelectorAll('text.bp-label')];
+      if (!texts.length) continue;
+      if (human) {
+        const orig = origLines.get(id) || [];
+        texts.forEach((t, i) => { t.textContent = orig[i] || ''; t.style.display = ''; });
+      } else {
+        const short = DATA.nodes[id]?.leanShort || id;
+        texts[0].textContent = short.length > 22 ? short.slice(0, 21) + '…' : short;
+        texts.slice(1).forEach(t => { t.style.display = 'none'; });
+      }
+    }
+  };
+
+  statusSel.onchange = () => {
+    applyVisibility();
+    if (statusSel.value !== 'ALL') revealVisible();
+  };
+  extToggle.onchange = applyVisibility;
+
+  // Search with amber highlight + Enter-to-zoom
+  function runSearch(zoomToFirst) {
+    const q = searchInput.value.trim().toLowerCase();
+    let firstEl = null;
+    if (!q && !pinnedId) applyHighlight(focusView ? focusView.id : null);
+    for (const el of nodeEls) {
+      const n = DATA.nodes[el.dataset.nodeId];
+      const hit = Boolean(q) && (n.label + ' ' + (n.leanDecl || '') + ' ' + n.summary).toLowerCase().includes(q);
+      el.classList.toggle('search-match', hit);
+      if (hit && !firstEl) firstEl = el;
+    }
+    if (zoomToFirst && firstEl) {
+      view.centre(firstEl.getBBox(), 1.35);
+      applyHighlight(firstEl.dataset.nodeId);
+    }
+  }
+  searchInput.addEventListener('input', () => runSearch(false));
+  searchInput.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); runSearch(true); } });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (modal.open) modal.close();
+      else { pinnedId = null; applyHighlight(null); actionsEl.style.display = 'none'; }
+    }
+  });
+
+  function typeset(el) {
+    if (window.renderMathInElement) {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true },
+        ],
+        throwOnError: false,
+      });
+    }
+  }
+  function escHtml(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function fmtStmt(s) {
+    return escHtml(s).replace(/`([^`]+)`/g, '<code>$1</code>');
+  }
+
+  function openModal(id) {
+    const n = DATA.nodes[id];
+    if (!n) return;
+    actionsEl.style.display = 'none';
+    const axClass = n.verification === 'Failed' ? 'pill-counterexample' : 'pill-out_of_scope';
+    const axBadge = n.status === 'out_of_scope' ? '' : '<span class="pill ' + axClass + '">Axiom check · ' +
+      escHtml(n.axiomLabel) + '</span>';
+    const errHtml = n.errataIds.map(eid => {
+      const e = DATA.errata[eid];
+      if (!e) return '';
+      const cls = e.kind === 'counterexample' ? 'modal-err' : 'modal-err is-fixed';
+      return '<div class="' + cls + '"><strong>' + escHtml(e.title) + '</strong> (' + escHtml(e.paperRef || '') + ')<br>' +
+        fmtStmt(e.counterexample || e.issue || '') +
+        (e.latexFix ? '<br><strong>Suggested fix:</strong> ' + fmtStmt(e.latexFix) : '') + '</div>';
+    }).join('');
+    const chips = (ids, label) => ids.length ? '<div><strong>' + label + ':</strong><div class="modal-chips">' +
+      ids.map(cid => '<button type="button" class="modal-chip" data-jump="' + escHtml(cid) + '">' + escHtml(DATA.nodes[cid]?.label || cid) + '</button>').join('') +
+      '</div></div>' : '';
+
+    modalContent.innerHTML =
+      '<div class="dep-modal-head"><div><div class="dep-modal-breadcrumb">' + escHtml(n.isLibrary ? 'GameTheoryLib foundation' : n.kind.toUpperCase()) + '</div><h2>' + escHtml(n.label) + '</h2></div>' +
+      '<button type="button" class="dep-closebtn" id="modal-close" aria-label="Close">✕</button></div>' +
+      '<div><span class="pill pill-' + escHtml(n.status) + '">' + escHtml(n.statusLabel) + '</span> ' + axBadge + '</div>' +
+      '<div class="modal-stmt">' + fmtStmt(n.statement || n.summary) + '</div>' +
+      errHtml +
+      (n.leanDecl ? '<div id="modal-decl"><strong>Lean:</strong> <code>' + escHtml(n.leanDecl) + '</code></div>' : '') +
+      chips(n.preds, 'Prerequisites (uses)') +
+      chips(n.succs, 'Dependents (used by)') +
+      '<div id="dep-modal-focus"><span>Dependency graph of this result:</span>' +
+      '<button type="button" data-dir="up">Prerequisites</button>' +
+      '<button type="button" data-dir="down">Dependents</button>' +
+      '<button type="button" data-dir="both">Both</button></div>';
+    if (DATA.reportHref && !n.isLibrary) {
+      const proof = document.createElement('a');
+      proof.href = DATA.reportHref + '#proof-' + encodeURIComponent(id);
+      proof.textContent = 'Steps of this proof in the report';
+      modalContent.append(proof);
+    }
+
+    if (n.leanDecl) {
+      const row = document.getElementById('modal-decl');
+      if (n.blueprintUrl) {
+        const bpEl = document.createElement('a');
+        bpEl.href = n.blueprintUrl;
+        bpEl.target = '_blank';
+        bpEl.rel = 'noopener';
+        bpEl.textContent = 'GameTheoryLib Blueprint ↗';
+        row.append(' · ', bpEl);
+      }
+      if (n.sourceUrl) {
+        const linkEl = document.createElement('a');
+        linkEl.href = n.sourceUrl;
+        linkEl.target = '_blank';
+        linkEl.rel = 'noopener';
+        linkEl.textContent = (n.sourceLabel || 'Source') + ' ↗';
+        row.append(' · ', linkEl);
+      }
+    }
+    document.getElementById('modal-close').onclick = () => modal.close();
+    for (const b of modalContent.querySelectorAll('[data-jump]')) b.onclick = () => openModal(b.dataset.jump);
+    for (const b of modalContent.querySelectorAll('#dep-modal-focus button')) {
+      b.onclick = () => { modal.close(); enterFocus(id, b.dataset.dir); };
+    }
+    typeset(modalContent);
+    if (!modal.open) modal.showModal();
+  }
+  modal.addEventListener('click', e => { if (e.target === modal) modal.close(); });
+
+  for (const el of nodeEls) {
+    const id = el.dataset.nodeId;
+    // Touch has no hover: the menu would open under the finger. A tap opens the statement, which has the same actions.
+    el.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(hideActionsTimer);
+      hoveredId = id;
+      if (!pinnedId) applyHighlight(id);
+      positionActions(el, id);
+    });
+    el.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'touch') return;
+      hoveredId = null;
+      hideActionsSoon();
+      if (!pinnedId) applyHighlight(focusView ? focusView.id : null);
+    });
+    el.addEventListener('click', () => openModal(id));
+    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(id); } });
+  }
+
+  applyVisibility();
+  // The node count just written can wrap the toolbar, which shrinks the stage.
+  view.reset();
+  if (location.hash.length > 1) {
+    const target = decodeURIComponent(location.hash.slice(1));
+    if (DATA.nodes[target]) enterFocus(target, 'both');
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>{try{const t=localStorage.getItem('theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch{}}</script>
+  <title>Formalization Audit Report · College Admissions and the Stability of Marriage</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #ffffff; --surface: #ffffff; --paper: #fcf9fb; --paper-alt: #f5f0f5;
+      --ink: #000000; --muted: #404046; --line: #e4dae2; --line-strong: #cbbbc8;
+      --plum: #4d227a; --plum-fill: #4d227a; --heading: #8f185d; --accent: #9c1963; --wash-plum: #f0eaf7;
+      --mark: #4a237a; --mark-dot: #b01e6e;
+      --good: #146c43; --good-bg: #eaf7f0; --good-line: #a7dfc0;
+      --strength: #0f766e; --strength-bg: #e6f7f5; --strength-line: #99e2d8;
+      --fixed: #9a4708; --fixed-bg: #fef7e0; --fixed-line: #f3d27a;
+      --counter: #a61439; --counter-bg: #fff0f3; --counter-line: #f6b2c2;
+      --scope: #475569; --scope-bg: #f1f5f9; --scope-line: #cbd5e1;
+      --edge: #6b6375;
+      --sans: 'Open Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', Menlo, monospace;
+    }
+    @media screen {
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #131017; --surface: #1e1925; --paper: #18141d; --paper-alt: #251f2c;
+        --ink: #ece6ef; --muted: #b3a8ba; --line: #3a3142; --line-strong: #5a4d63;
+        --plum: #c3a6f0; --plum-fill: #6b3aa3; --heading: #f08cc0; --accent: #f285bd; --wash-plum: #2e2340;
+        --mark: #c3a6f0; --mark-dot: #f285bd;
+        --good: #7ae0a9; --good-bg: #153526; --good-line: #2f6d4c;
+        --strength: #5eead4; --strength-bg: #123331; --strength-line: #276862;
+        --fixed: #fcd34d; --fixed-bg: #3b2a0e; --fixed-line: #7a5418;
+        --counter: #fda4af; --counter-bg: #401522; --counter-line: #8c2841;
+        --scope: #cbd5e1; --scope-bg: #24212e; --scope-line: #4b465c;
+        --edge: #a79cb5;
+      }
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; font: 15.5px/1.62 var(--sans); background: var(--bg); color: var(--ink) }
+    a { color: var(--accent); text-decoration: none }
+    a:hover { text-decoration: underline }
+    code { font-family: var(--mono); font-size: .88em; background: var(--paper-alt); padding: .12em .35em; border-radius: 4px }
+    .wrap { width: min(1080px, 91vw); margin: 0 auto }
+
+    /* Native GameTheoryLib topbar */
+    header.topbar { border-bottom: 1px solid var(--line); background: var(--surface); position: relative; z-index: 40 }
+    .bar { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 6px 0 }
+    .brand { display: inline-flex; align-items: baseline; gap: .13em; font: 400 1.26rem/1 var(--sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap }
+    .brand:hover { color: var(--accent); text-decoration: none }
+    .brand .mark { width: auto; height: .76em; color: var(--mark); flex-shrink: 0 }
+    .brand .mark-accent { color: var(--mark-dot) }
+    .top-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: .89rem }
+    .top-nav a { color: var(--ink); font-weight: 500; padding: 14px 0; position: relative }
+    .top-nav a:hover { color: var(--accent); text-decoration: none }
+    .top-nav a[aria-current="page"] { color: var(--heading); font-weight: 600 }
+    .top-nav a[aria-current="page"]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--mark-dot) }
+    .top-nav a.nav-back { color: var(--plum); font-weight: 600 }
+    .top-nav a.nav-back:hover { color: var(--accent) }
+    .top-tools { display: flex; align-items: center; gap: 10px }
+    .top-btn { border: 1px solid var(--line-strong); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 5px 11px; font: 600 .82rem var(--sans); cursor: pointer }
+    .top-btn:hover { border-color: var(--accent); color: var(--accent) }
+    #theme { display: inline-flex; align-items: center; padding: 5px; border: 0; background: none; color: var(--ink); cursor: pointer }
+    #theme:hover { color: var(--accent) }
+    [data-theme="dark"] #theme .theme-light, :root:not([data-theme="dark"]) #theme .theme-dark { display: none }
+
+    /* Subpage banner matching GameTheoryLib .page-header.subpage-header */
+    .hero { background: linear-gradient(125deg, #321963 0%, #6e1b6e 52%, #b01e6e 100%); color: #fff; padding: 26px 0 28px }
+    .eyebrow { font: 700 .74rem/1 var(--mono); text-transform: uppercase; letter-spacing: .07em; opacity: .88; margin-bottom: 8px; display: block }
+    .hero h1 { margin: 0 0 6px; font-size: clamp(1.4rem, 2.5vw, 1.95rem); font-weight: 600; letter-spacing: -.018em; line-height: 1.24 }
+    .hero-meta { margin: 0; opacity: .92; font-size: .95rem }
+    .hero code { background: rgba(255, 255, 255, .2); color: #fff }
+    .cert-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 15px; padding: 10px 14px; border-radius: 8px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); font-size: .85rem }
+    .cert-ok { background: #146c43; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-warn { background: #be123c; color: #fff; padding: 3px 10px; border-radius: 999px; font-weight: 700 }
+    .cert-bar a { color: #fff; text-decoration: underline; text-underline-offset: 2px }
+
+    main { padding: 26px 0 64px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 34px }
+    section h2 { margin: 0 0 12px; font-size: clamp(1.24rem, 1.8vw, 1.42rem); color: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: 6px }
+
+    .score-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px }
+    .score-card { border: 1px solid var(--line); border-radius: 9px; padding: 14px 16px; background: var(--surface) }
+    .score-card strong { display: block; font-size: 1.9rem; line-height: 1.15 }
+    .score-card span { font-size: .84rem; color: var(--muted); font-weight: 600 }
+    .sc-proved strong { color: var(--good) }
+    .sc-fixed strong { color: var(--fixed) }
+    .sc-counter strong { color: var(--counter) }
+    .sc-scope strong { color: var(--scope) }
+    .cov-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; margin-top: 12px; background: var(--paper-alt); border: 1px solid var(--line) }
+    .cov-seg { height: 100% }
+
+    /* Result cards and proof figure */
+    .pc-note { margin: 0 0 12px; color: var(--muted) }
+    .pc-pick { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface) }
+    .pc-pick-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 15px 8px }
+    .pc-pick-bar .top-btn { margin-left: auto }
+    .pc-views { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 7px; overflow: hidden }
+    .pc-views[hidden] { display: none }
+    .pc-views button { border: 0; padding: 0 16px; min-height: 40px; background: var(--surface); color: var(--ink); font: 600 .9rem var(--sans); cursor: pointer }
+    .pc-views button[aria-pressed="true"] { background: var(--plum-fill); color: #fff }
+    .pc-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .875rem; color: var(--muted) }
+    .pc-legend span { display: inline-flex; align-items: center; gap: 6px }
+    .pc-legend svg { flex-shrink: 0 }
+    .pc-pick[data-view="list"] .pc-legend { visibility: hidden }
+    .pc-map { overflow-x: auto; padding: 0 12px 12px }
+    .pc-map[hidden], .pc-pick ul[hidden] { display: none }
+    .bp-svg { display: block; margin: 0 auto; width: 100%; height: auto }
+    .bp-edge { fill: none; stroke: var(--edge); stroke-width: 1.45 }
+    .bp-node { cursor: pointer; outline: none }
+    .bp-node:hover .bp-shape { stroke-width: 3px }
+    .bp-node:focus-visible .bp-shape { stroke-width: 4px; stroke: var(--accent) }
+    .bp-label { font: 600 13px var(--sans); text-anchor: middle; dominant-baseline: central; pointer-events: none }
+    .bp-node.is-chosen .bp-shape { stroke-width: 4.5px }
+    .bp-edge.is-focused { stroke: var(--accent); stroke-width: 2.4; marker-end: url(#bp-arrow-accent) }
+    @media screen {
+      /* Hollow rather than transparent, so that no arrow shows through a label. */
+      .pc-map .bp-node.is-dimmed .bp-shape { fill: var(--surface); stroke-opacity: .55 }
+      .pc-map .bp-node.is-dimmed .bp-label { fill: var(--muted) }
+      .bp-edge.is-dimmed { opacity: .25 }
+      [data-theme="dark"] .bp-status-proved .bp-shape { fill: #1b4332; stroke: #52b788 }
+      [data-theme="dark"] .bp-status-proved .bp-label { fill: #d8f3dc }
+      [data-theme="dark"] .bp-status-fixed .bp-shape { fill: #4a3210; stroke: #f59e0b }
+      [data-theme="dark"] .bp-status-fixed .bp-label { fill: #fef3c7 }
+      [data-theme="dark"] .bp-status-counterexample .bp-shape { fill: #4c1625; stroke: #fb7185 }
+      [data-theme="dark"] .bp-status-counterexample .bp-label { fill: #ffe4e6 }
+      [data-theme="dark"] .bp-status-out_of_scope .bp-shape { fill: #231e2b; stroke: #8d8299 }
+      [data-theme="dark"] .bp-status-out_of_scope .bp-label { fill: #c4bacc }
+      [data-theme="dark"] .bp-status-library .bp-shape { fill: #2e2340; stroke: #c3a6f0 }
+      [data-theme="dark"] .bp-status-library .bp-label { fill: #ece6ef }
+      [data-theme="dark"] .bp-lib-cluster rect { fill: #1d1727; stroke: #5a4d63 }
+      [data-theme="dark"] .bp-lib-cluster text { fill: #c3a6f0 }
+    }
+    .pc-pick ul { list-style: none; margin: 0; padding: 4px 10px 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 2px 10px }
+    .pc-pick li a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 40px; padding: 4px 8px; border-radius: 6px; color: var(--ink); font-size: .92rem; line-height: 1.3 }
+    .pc-pick li a:hover { background: var(--paper-alt); text-decoration: none }
+    .pc-pick li a[aria-current] { background: var(--wash-plum); color: var(--plum); font-weight: 600 }
+    .pc-proof { margin-top: 16px; border: 2px solid var(--plum); border-radius: 12px; background: var(--paper); scroll-margin: 10px }
+    .pc-proof[hidden] { display: none }
+    .pc-bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; border-radius: 10px 10px 0 0; border-bottom: 1px solid var(--line-strong); background: var(--wash-plum) }
+    .pc-bar h3 { margin: 0; flex: 1; font-size: 1.05rem; line-height: 1.3; color: var(--plum); outline: none }
+    .pc-proof .top-btn, .pc-pick .top-btn { flex-shrink: 0; min-height: 36px; display: inline-flex; align-items: center; font-size: .9rem }
+    .pc-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 12px 14px 0 }
+    .pc-tools .top-btn[hidden] { display: none }
+
+    .pc-figure { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 14px }
+    .pc-row { display: flex; justify-content: center; align-items: center; gap: 16px }
+    .pc-lane { flex: 0 0 8px; align-self: stretch }
+    .pc-arrows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; color: var(--edge) }
+    .pc-arrows path { fill: none; stroke: currentColor; stroke-width: 2 }
+    .pc-arrows path.on { color: var(--accent); stroke-width: 3 }
+    .pc-arrows path.off { opacity: .25 }
+    .pc-card { position: relative; min-width: 0; padding: 13px 16px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); font-size: .95rem; line-height: 1.6; overflow-wrap: anywhere }
+    .pc-row .pc-card { flex: 0 1 310px; padding: 8px 12px; font-size: .875rem; line-height: 1.45 }
+    .pc-row .pc-card.pc-alone { flex-basis: 440px }
+    .pc-row .pc-card.pc-goal { border-color: var(--plum); box-shadow: 0 0 0 1px var(--plum) }
+    .pc-row .pc-card p { margin-top: 6px }
+    .pc-row .pc-card:has(.pc-lean[open]) { flex-basis: 100% }
+    .pc-row .pc-card.pc-foundation { flex-basis: 235px; background: var(--wash-plum) }
+    .pc-foundation strong { color: var(--plum) }
+    .pc-card.pc-near { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) }
+    .pc-row .pc-card header { margin-bottom: 3px }
+    .pc-card header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 10px; margin-bottom: 6px }
+    .pc-card h3 { margin: 0; font-size: 1rem; line-height: 1.35 }
+    .pc-card .pill, .pc-pick .pill { font-size: .875rem; font-weight: 600 }
+    .pc-statement { overflow-x: auto; overflow-y: hidden; padding-bottom: 2px }
+    .pc-card p { margin: 8px 0 0 }
+    .pc-finding { font-size: .9rem; padding-left: 10px; border-left: 3px solid var(--fixed-line) }
+    .pc-alert { padding: 6px 10px; border: 1px solid var(--counter-line); border-radius: 6px; background: var(--counter-bg); color: var(--counter) }
+    .pc-links { font-size: .875rem; display: flex; flex-wrap: wrap; align-items: center; gap: 6px }
+    .pc-links > span { color: var(--muted) }
+    .pc-link { border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 10px; color: var(--ink); background: var(--paper) }
+    .pc-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none }
+    .pc-link-lib { background: var(--wash-plum); color: var(--plum) }
+    .pc-figure .pc-card:not(.pc-goal) .pc-used { display: none }
+    .pc-lean { margin: 8px 0 0; font-size: .875rem }
+    .pc-lean summary { cursor: pointer; min-height: 30px; padding-top: 4px; color: var(--plum) }
+    .pc-lean pre { margin: 4px 0 6px; padding: 10px 12px; overflow-x: auto; background: var(--paper-alt); border-radius: 7px; font: .8125rem/1.55 var(--mono) }
+    .pc-lean pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal }
+    .pc-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px }
+    @media (pointer: coarse) { .pc-proof .top-btn, .pc-pick .top-btn { min-height: 40px } .pc-link { min-height: 40px; display: inline-flex; align-items: center } .pc-lean summary { padding: 9px 0 } }
+    /* An arrow already shows this link. */
+    @media (min-width: 721px) { .pc-figure .pc-drawn { display: none } }
+    @media (max-width: 720px) {
+      .pc-figure { gap: 10px; padding: 10px }
+      .pc-row { flex-direction: column; align-items: stretch; gap: 10px }
+      .pc-row .pc-card.pc-card { flex: none }
+      .pc-arrows, .pc-lane { display: none }
+    }
+    @media print {
+      .pc-proof.pc-proof, .pc-views, .pc-pick .top-btn { display: none }
+      .pc-map { display: block !important; overflow: visible }
+      .bp-svg { min-width: 0 !important; max-width: 100% !important }
+      .pc-pick ul { display: none !important }
+      .pc-card { break-inside: avoid }
+    }
+
+    /* Errata / Findings Cards */
+    .findings-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px }
+    .errata-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px }
+    .erratum-card { border: 1px solid var(--line-strong); border-left: 4px solid var(--fixed); border-radius: 9px; background: var(--surface); padding: 15px 18px }
+    .erratum-card.tag-counter { border-left-color: var(--counter) }
+    .erratum-card.tag-strength { border-left-color: var(--strength) }
+    .erratum-card.tag-omitted { border-left-color: var(--scope) }
+    .erratum-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-bottom: 12px }
+    .erratum-head h3 { margin: 2px 0 0; font-size: 1.04rem; flex: 1 0 100% }
+    .erratum-ref { font: 600 .8rem var(--mono); color: var(--muted) }
+    .erratum-back { font-size: .8rem; margin-left: auto }
+    .references { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: .92rem; overflow-wrap: anywhere }
+    .references li { display: grid; grid-template-columns: 2.2em minmax(0, 1fr) }
+    .erratum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
+    .erratum-col { min-width: 0; background: var(--paper); border: 1px solid var(--line); border-radius: 7px; padding: 11px 13px; font-size: .9rem; overflow-wrap: anywhere }
+    .erratum-col code, .map-table code { overflow-wrap: anywhere; word-break: break-word }
+    .erratum-col h4 { margin: 0 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted) }
+    .erratum-col p { margin: 0 0 6px }
+    .erratum-col p:last-child { margin-bottom: 0 }
+    .fix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px }
+    .fix-head h4 { margin: 0 }
+    .copy-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--plum); border-radius: 5px; padding: 2px 8px; font: 600 .75rem var(--sans); cursor: pointer }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent) }
+    .witness { font-size: .82rem; color: var(--muted) }
+    .finding-details { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px }
+    .finding-details summary { cursor: pointer; font: 600 .84rem var(--sans); color: var(--plum); list-style: none }
+    .finding-details summary:hover { color: var(--accent) }
+    .finding-details-body { margin-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px }
+    .snippet-wrap { border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--paper) }
+    .snippet-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 12px; background: var(--paper-alt); border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted) }
+    .snippet-head span { min-width: 0; overflow-wrap: anywhere }
+    .snippet-wrap pre { margin: 0; padding: 11px 13px; overflow-x: auto; font: .83rem/1.5 var(--mono); color: var(--ink) }
+    .snippet-wrap pre code { background: none; padding: 0; font-size: inherit }
+    .blind-note { background: var(--paper); border-left: 3px solid var(--plum); border-radius: 0 6px 6px 0; padding: 9px 12px; font-size: .88rem }
+
+    /* Pills & Table */
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font: 700 .75rem/1.4 var(--sans); border: 1px solid transparent; white-space: nowrap }
+    .pill-proved { background: var(--good-bg); color: var(--good); border-color: var(--good-line) }
+    .pill-fixed, .tag-fixed.pill { background: var(--fixed-bg); color: var(--fixed); border-color: var(--fixed-line) }
+    .pill-counterexample, .tag-counter.pill { background: var(--counter-bg); color: var(--counter); border-color: var(--counter-line) }
+    .tag-strength.pill { background: var(--strength-bg); color: var(--strength); border-color: var(--strength-line) }
+    .pill-out_of_scope, .tag-omitted.pill { background: var(--scope-bg); color: var(--scope); border-color: var(--scope-line) }
+    .pill-library { background: var(--wash-plum); color: var(--plum); border-color: var(--line-strong) }
+
+    /* Modeling Scope & Verification */
+    .scope-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px }
+    .scope-box { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); font-size: .91rem }
+    .scope-box h3 { margin: 0 0 8px; font-size: .95rem }
+    .scope-box.scope-yes { border-top: 3px solid var(--good) }
+    .scope-box.scope-yes h3 { color: var(--good) }
+    .scope-box.scope-no { border-top: 3px solid var(--plum) }
+    .scope-box.scope-no h3 { color: var(--plum) }
+    .scope-box ul { margin: 0; padding-left: 1.2em; display: grid; gap: 5px }
+    .delta-line { margin: 0 0 5px }
+    .delta-line:last-child { margin-bottom: 0 }
+    .protocol-note { background: var(--wash-plum); border-left: 3px solid var(--plum); border-radius: 0 7px 7px 0; padding: 10px 14px; margin: 0 0 14px; font-size: .88rem; color: var(--ink) }
+    .gtl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px }
+    .gtl-chip { max-width: 100%; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--wash-plum); font-size: .82rem }
+    .gtl-chip code { background: none; padding: 0; color: var(--plum); font-weight: 600 }
+    .gtl-chip-bp { font-size: .76rem; color: var(--muted); border-left: 1px solid var(--line-strong); padding-left: 6px }
+    .axiom-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); margin-bottom: 14px; overflow: hidden }
+    .axiom-details summary { cursor: pointer; padding: 11px 15px; font: 600 .9rem var(--sans); color: var(--plum); background: var(--paper); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .axiom-details summary:hover { color: var(--accent) }
+    .axiom-details pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .8rem/1.55 var(--mono); border-top: 1px solid var(--line); background: var(--bg) }
+    .repro-box { border: 1px solid var(--line-strong); border-radius: 9px; overflow: hidden; background: var(--surface) }
+    .repro-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: var(--paper); border-bottom: 1px solid var(--line); font: 600 .84rem var(--sans); color: var(--muted) }
+    .repro-box pre { margin: 0; padding: 12px 15px; overflow-x: auto; font: .84rem/1.55 var(--mono) }
+    .prov-card { border: 1px solid var(--line-strong); border-radius: 9px; padding: 14px 16px; background: var(--surface); margin-bottom: 14px }
+    .prov-card h3 { margin: 0 0 10px; font-size: .92rem; color: var(--plum) }
+    .prov-grid { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 20px; font-size: .88rem }
+    .prov-grid dt { font: 700 .74rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: 2px }
+    .prov-grid dd { margin: 0; overflow-wrap: anywhere }
+
+    .map-table { width: 100%; border-collapse: collapse; font-size: .91rem }
+    .map-table th, .map-table td { text-align: left; vertical-align: top; padding: 10px 10px; border-bottom: 1px solid var(--line) }
+    .map-table thead th { background: var(--paper-alt); font-size: .8rem }
+
+    .audit-details { border: 1px solid var(--line-strong); border-radius: 9px; background: var(--surface); overflow: hidden }
+    .audit-details > summary { cursor: pointer; padding: 12px 16px; background: var(--paper); font: 600 .92rem var(--sans); color: var(--plum); list-style: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px }
+    .audit-details > summary:hover { color: var(--accent) }
+    .audit-prose { padding: 18px 22px; border-top: 1px solid var(--line); background: var(--surface) }
+    .audit-prose h2, .audit-prose h3, .audit-prose h4 { color: var(--plum); border: 0; padding: 0; margin-top: 18px }
+    .audit-prose ol, .audit-prose ul { padding-left: 1.45em }
+    .audit-prose li { margin-bottom: 6px }
+    .audit-prose li > ul { margin-top: 5px }
+    .math-block { overflow-x: auto; margin: 10px 0 }
+    /* Keeps KaTeX's hidden MathML inside scrolling containers */
+    .katex { position: relative }
+
+    @media (max-width: 860px) {
+      .score-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      .erratum-grid, .scope-grid, .prov-grid { grid-template-columns: minmax(0, 1fr) }
+    }
+    @media print {
+      header.topbar, .copy-btn, [data-copy] { display: none !important }
+      body { font-size: 11pt }
+      .erratum-card { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap bar">
+      <a class="brand" href="https://gametheorylib.org/" aria-label="GameTheoryLib"><svg class="mark" aria-hidden="true" width="53" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="1.85 6.75 272.2 82.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5"><path d="M70.9 29 38 10 5.1 29v38L38 86l32.9-19V48H54M85.5 12l30 72 30-72M100.5 48h30M145.5 84V12l30 38 30-38v72M224.8 12h46v72h-46M232.8 48h38"/><circle class="mark-accent" cx="38" cy="48" r="7" fill="currentColor" stroke="none"/></svg><span>TheoryLib</span></a>
+      <nav class="top-nav" aria-label="Paper navigation">
+        <a class="nav-back" href="https://gametheorylib.org/papers.html">← All papers</a>
+        <a href="#" aria-current="page">Audit Report</a>
+        <a href="dep_graph.html">Dependency graph</a>
+        <a href="AUDIT_REPORT.pdf">PDF</a>
+        <a href="https://doi.org/10.2307/2312726" target="_blank" rel="noopener">Paper DOI ↗</a>
+        <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <div class="top-tools">
+        <button type="button" class="top-btn" id="btn-print">Print / PDF</button>
+        <button type="button" id="theme" aria-label="Switch theme" title="Switch theme">
+  <svg class="theme-light" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+  <svg class="theme-dark" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">GameTheoryLib · Formalization Audit Report</span>
+      <h1>College Admissions and the Stability of Marriage</h1>
+      <p class="hero-meta">D. Gale · L. S. Shapley — <em>The American Mathematical Monthly, 69(1), 9–15, (1962)</em></p>
+      <div class="cert-bar">
+        <span class="cert-ok">Axiom check · Verified · 21/21 results checked · only standard axioms</span>
+        <span>Lean v4.36.0</span>
+        <span>GameTheoryLib <code>d32707d1</code></span>
+        <span>Audited 2026-12-30</span>
+        <a class="cert-ok" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1185" target="_blank" rel="noopener" title="compiled · standard axioms · applies paper result">✓ Non-vacuity witness (verified) ↗</a>
+        <span>License <code>Apache-2.0</code></span>
+        <span>Formalized by: <strong>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor</strong></span>
+        <span>Built on: <a href="https://gametheorylib.org/">GameTheoryLib</a> <a href="#ref-gametheorylib">[1]</a></span>
+        <a href="https://doi.org/10.2307/2312726" target="_blank" rel="noopener">DOI ↗</a>
+        <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">Repository ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="scorecard">
+      <h2>Verification Scorecard</h2>
+      <p>The report classifies the listed results by their correspondence with the paper. A correction can concern a proof or surrounding prose even when the theorem holds as stated. The axiom check covers the linked Lean declarations separately.</p>
+      <div class="score-grid">
+        <div class="score-card sc-proved"><strong>18</strong><span>Proved as stated</span></div>
+        <div class="score-card sc-fixed"><strong>2</strong><span>Proved (fixed / qualified)</span></div>
+        <div class="score-card sc-counter"><strong>1</strong><span>Refuted (counterexample)</span></div>
+        <div class="score-card sc-scope"><strong>1</strong><span>Out of scope</span></div>
+      </div>
+      <div class="cov-bar" aria-label="Coverage breakdown">
+        <div class="cov-seg" style="width:81.8%;background:#1a7f37" title="Proved: 18"></div>
+        <div class="cov-seg" style="width:9.1%;background:#d97706" title="Fixed: 2"></div>
+        <div class="cov-seg" style="width:4.5%;background:#be123c" title="Counterexamples: 1"></div>
+        <div class="cov-seg" style="width:4.5%;background:#94a3b8" title="Out of scope: 1"></div>
+      </div>
+    </section>
+
+    <section id="whole-paper">
+      <h2>The paper and its proofs</h2>
+      <p class="pc-note">Choose a result to see what its proof rests on. The maths is written by people, and Lean prints the Lean statements.</p>
+      <div class="pc-pick">
+        <div class="pc-pick-bar">
+          <span class="pc-views" role="group" aria-label="Show the paper as" hidden><button type="button" data-view="map">Map</button><button type="button" data-view="list">List</button></span>
+          <span class="pc-legend"><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-proved"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#9cec8b" stroke="#1a7f37"/></g></svg>Proved as stated</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-fixed"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#fde68a" stroke="#b45309"/></g></svg>Proved, corrected</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-counterexample"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#fecdd3" stroke="#be123c"/></g></svg>Counterexample</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-out_of_scope"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#f8fafc" stroke="#64748b"/></g></svg>Out of scope</span><span><svg width="24" height="14" aria-hidden="true"><g class="bp-status-library"><ellipse class="bp-shape" cx="12" cy="7" rx="11" ry="6" fill="#f0eaf7" stroke="#4d227a"/></g></svg>GameTheoryLib</span><span><svg width="24" height="14" aria-hidden="true"><rect x="1" y="1" width="22" height="12" rx="3" fill="none" stroke="currentColor"/></svg>Definition</span></span>
+          <a class="top-btn" id="pc-map" href="dep_graph.html">Full-screen map</a>
+        </div>
+        <div class="pc-map"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1282 530" width="1282" height="530" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--edge, #57606a)"/>
+  </marker>
+  <marker id="bp-arrow-prereq" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-prereq, #8250df)"/>
+  </marker>
+  <marker id="bp-arrow-dep" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--dep-dependent, #0969da)"/>
+  </marker>
+  <marker id="bp-arrow-accent" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="var(--accent, #9c1963)"/>
+  </marker>
+</defs>
+<g class="bp-lib-cluster">
+  <rect x="477.0" y="0.0" width="328.0" height="76.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="487.0" y="12.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" data-from="da" data-to="fair" d="M490 243V248C490 260.5 821 260.5 821 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="literal" d="M472 243V248C472 260.5 644.5 260.5 644.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="sec4" d="M454 243V248C454 260.5 451.5 260.5 451.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="da" data-to="ten" d="M508 243V248C508 260.5 1160 260.5 1160 273V284.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="fair" data-to="thm2" d="M821 335V340C821 352.5 666.5 352.5 666.5 365V377.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame" data-to="nash" d="M559 65V64C559 81 568.5 81 568.5 98V156C568.5 173 754 173 754 190V248C754 260.5 999 260.5 999 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-to="nash" d="M715 65V64C715 81 892.5 81 892.5 98V156C892.5 173 1070 173 1070 190V248C1070 260.5 1017 260.5 1017 273V285" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="agree" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 898 444.5 898 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="bound" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 574.5 444.5 574.5 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="ex1" d="M642.5 151V156C642.5 168.5 833 168.5 833 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="ex2" d="M660.5 151V156C660.5 168.5 971 168.5 971 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="ten" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 260.5 1178 260.5 1178 273V284.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="thm1" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 732.5 444.5 732.5 457V463.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="marriage" data-to="unequal" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 352.5 811.5 352.5 811.5 365V376.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="college" d="M487 151V156C487 168.5 659 168.5 659 181V186.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="da" d="M469 151V156C469 168.5 481 168.5 481 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="model" data-to="unstable" d="M451 151V156C451 168.5 295 168.5 295 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="optimal" data-to="thm2" d="M110.5 335V340C110.5 352.5 630.5 352.5 630.5 365V377.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="optimal" data-to="unique" d="M92.5 335V340C92.5 352.5 467 352.5 467 365V370.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="quota" data-to="agree" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 862 444.5 862 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="quota" data-to="bound" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 538.5 444.5 538.5 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="quota" data-to="thm1" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 696.5 444.5 696.5 457V463.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="sec4" data-to="thm2" d="M433.5 340.9V340C433.5 352.5 648.5 352.5 648.5 365V376.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="sec4" data-to="unequal" d="M451.5 340.9V340C451.5 352.5 793.5 352.5 793.5 365V376.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="agree" d="M675 424.9V432C675 444.5 880 444.5 880 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="bound" d="M639.7 426.8V432C639.7 444.5 556.5 444.5 556.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="example" d="M622 424.9V432C622 444.5 386.5 444.5 386.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="thm2" data-to="thm1" d="M657.3 426.8V432C657.3 444.5 714.5 444.5 714.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="literal" d="M313 243V248C313 260.5 626.5 260.5 626.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="nash" d="M331 243V248C331 260.5 981 260.5 981 273V285" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="optimal" d="M259 243V248C259 260.5 101.5 260.5 101.5 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="quota" d="M277 243V248C277 260.5 268.5 260.5 268.5 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" data-from="unstable" data-to="sec4" d="M295 243V248C295 260.5 433.5 260.5 433.5 273V278.6" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved" data-node-id="model" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Admissions problem (Proved)">
+    <title>Admissions problem — Proved as stated (GS62.AdmissionsProblem)</title>
+    <rect class="bp-shape" x="385.5" y="104.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="469.0" y="127.0" fill="#0b3d1a">Admissions problem</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="unstable" data-status="fixed" data-kind="definition" tabindex="0" role="button" aria-label="Unstable assignment (Fixed)">
+    <title>Unstable assignment — Proved (corrected / extra hypothesis) (GS62.AdmissionsProblem.IsStable)</title>
+    <rect class="bp-shape" x="208.0" y="196.0" width="174.0" height="46.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="295.0" y="219.0" fill="#5c2b06">Unstable assignment</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="optimal" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Optimal assignment (Proved)">
+    <title>Optimal assignment — Proved as stated (GS62.AdmissionsProblem.IsOptimal)</title>
+    <rect class="bp-shape" x="18.0" y="288.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="101.5" y="311.0" fill="#0b3d1a">Optimal assignment</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="unique" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Uniqueness of the optimum (Proved)">
+    <title>Uniqueness of the optimum — Proved as stated (GS62.AdmissionsProblem.IsOptimal.unique)</title>
+    <ellipse class="bp-shape" cx="467.0" cy="403.0" rx="86.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="467.0" y="396.0" fill="#0b3d1a">Uniqueness of the</text>
+    <text class="bp-label" x="467.0" y="410.0" fill="#0b3d1a">optimum</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="marriage" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Marriage problem (Proved)">
+    <title>Marriage problem — Proved as stated (GS62.MarriageProblem.IsStable)</title>
+    <rect class="bp-shape" x="584.5" y="104.0" width="152.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="660.5" y="127.0" fill="#0b3d1a">Marriage problem</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ex1" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example 1 (Proved)">
+    <title>Example 1 — Proved as stated (GS62.example1_isStable_iff)</title>
+    <ellipse class="bp-shape" cx="833.0" cy="219.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="833.0" y="219.0" fill="#0b3d1a">Example 1</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ex2" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example 2 (Proved)">
+    <title>Example 2 — Proved as stated (GS62.example2_isStable_iff)</title>
+    <ellipse class="bp-shape" cx="971.0" cy="219.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="971.0" y="219.0" fill="#0b3d1a">Example 2</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ex3" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Example 3 (roommates) (Proved)">
+    <title>Example 3 (roommates) — Proved as stated (GS62.example3_no_stable_pairing)</title>
+    <ellipse class="bp-shape" cx="812.5" cy="127.0" rx="64.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="812.5" y="120.0" fill="#0b3d1a">Example 3</text>
+    <text class="bp-label" x="812.5" y="134.0" fill="#0b3d1a">(roommates)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="da" data-status="proved" data-kind="definition" tabindex="0" role="button" aria-label="Deferred acceptance (Proved)">
+    <title>Deferred acceptance — Proved as stated (GS62.AdmissionsProblem.deferredAcceptance)</title>
+    <rect class="bp-shape" x="394.0" y="196.0" width="174.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="481.0" y="219.0" fill="#0b3d1a">Deferred acceptance</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="sec4" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Stability (Section 4) (Proved)">
+    <title>Stability (Section 4) — Proved as stated (GS62.AdmissionsProblem.isStable_deferredAcceptance)</title>
+    <ellipse class="bp-shape" cx="442.5" cy="311.0" rx="90.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="442.5" y="304.0" fill="#0b3d1a">Stability (Section</text>
+    <text class="bp-label" x="442.5" y="318.0" fill="#0b3d1a">4)</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="bound" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Number of stages (Proved)">
+    <title>Number of stages — Proved as stated (GS62.MarriageProblem.exists_proposal)</title>
+    <ellipse class="bp-shape" cx="556.5" cy="489.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="556.5" y="489.0" fill="#0b3d1a">Number of stages</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="ten" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Ten iterations (Proved)">
+    <title>Ten iterations — Proved as stated (GS62.exampleTen_stages)</title>
+    <ellipse class="bp-shape" cx="1169.0" cy="311.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="1169.0" y="311.0" fill="#0b3d1a">Ten iterations</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="thm1" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem 1 (Proved)">
+    <title>Theorem 1 — Proved as stated (GS62.MarriageProblem.theorem1)</title>
+    <ellipse class="bp-shape" cx="714.5" cy="489.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="714.5" y="489.0" fill="#0b3d1a">Theorem 1</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="unequal" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Unequal numbers (Proved)">
+    <title>Unequal numbers — Proved as stated (GS62.MarriageProblem.exists_wife)</title>
+    <ellipse class="bp-shape" cx="802.5" cy="403.0" rx="79.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="802.5" y="403.0" fill="#0b3d1a">Unequal numbers</text>
+  </g>
+  <g class="bp-node bp-status-fixed" data-node-id="quota" data-status="fixed" data-kind="theorem" tabindex="0" role="button" aria-label="Filled quotas (Fixed)">
+    <title>Filled quotas — Proved (corrected / extra hypothesis) (GS62.AdmissionsProblem.IsStable.card_eq_quota)</title>
+    <ellipse class="bp-shape" cx="268.5" cy="311.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="268.5" y="311.0" fill="#5c2b06">Filled quotas</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="thm2" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem 2 (Proved)">
+    <title>Theorem 2 — Proved as stated (GS62.AdmissionsProblem.theorem2)</title>
+    <ellipse class="bp-shape" cx="648.5" cy="403.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="648.5" y="403.0" fill="#0b3d1a">Theorem 2</text>
+  </g>
+  <g class="bp-node bp-status-counterexample" data-node-id="literal" data-status="counterexample" data-kind="theorem" tabindex="0" role="button" aria-label="Theorem 2, printed definition (Counterexample)">
+    <title>Theorem 2, printed definition — Refuted (counterexample proved) (GS62.theorem2_as_printed_false)</title>
+    <ellipse class="bp-shape" cx="635.5" cy="311.0" rx="90.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="635.5" y="304.0" fill="#6b0b22">Theorem 2, printed</text>
+    <text class="bp-label" x="635.5" y="318.0" fill="#6b0b22">definition</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="agree" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="The two procedures (Proved)">
+    <title>The two procedures — Proved as stated (GS62.MarriageProblem.procedures_agree_iff)</title>
+    <ellipse class="bp-shape" cx="880.0" cy="489.0" rx="90.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="880.0" y="489.0" fill="#0b3d1a">The two procedures</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="fair" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Fair assignments (Proved)">
+    <title>Fair assignments — Proved as stated (GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair)</title>
+    <ellipse class="bp-shape" cx="821.0" cy="311.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="821.0" y="311.0" fill="#0b3d1a">Fair assignments</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="nash" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Application game (Proved)">
+    <title>Application game — Proved as stated (GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium)</title>
+    <ellipse class="bp-shape" cx="999.0" cy="311.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="999.0" y="311.0" fill="#0b3d1a">Application game</text>
+  </g>
+  <g class="bp-node bp-status-proved" data-node-id="example" data-status="proved" data-kind="theorem" tabindex="0" role="button" aria-label="Worked example (Proved)">
+    <title>Worked example — Proved as stated (GS62.theorem2_sample)</title>
+    <ellipse class="bp-shape" cx="386.5" cy="489.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="386.5" y="489.0" fill="#0b3d1a">Worked example</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope" data-node-id="college" data-status="out_of_scope" data-kind="theorem" tabindex="0" role="button" aria-label="College-optimal assignment (Out of scope)">
+    <title>College-optimal assignment — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="659.0" cy="219.0" rx="79.0" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="659.0" y="212.0" fill="#475569">College-optimal</text>
+    <text class="bp-label" x="659.0" y="226.0" fill="#475569">assignment</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Strategic Game (GameTheoryLib)">
+    <title>Strategic Game — GameTheoryLib foundation (GameTheoryLib.StrategicGame)</title>
+    <rect class="bp-shape" x="491.0" y="18.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="559.0" y="41.0" fill="#321963">Strategic Game</text>
+  </g>
+  <g class="bp-node bp-status-library" data-node-id="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-status="library" data-kind="definition" tabindex="0" role="button" aria-label="Nash Equilibrium (GameTheoryLib)">
+    <title>Nash Equilibrium — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsNashEquilibrium)</title>
+    <rect class="bp-shape" x="639.0" y="18.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="715.0" y="41.0" fill="#321963">Nash Equilibrium</text>
+  </g>
+</g>
+</svg>
+</div>
+        <ul hidden><li><a href="#result-1" data-proof="model"><span>Admissions problem</span></a></li><li><a href="#result-2" data-proof="unstable"><span>Unstable assignment</span><span class="pill pill-fixed">Corrected</span></a></li><li><a href="#result-3" data-proof="optimal"><span>Optimal assignment</span></a></li><li><a href="#result-4" data-proof="unique"><span>Uniqueness of the optimum</span></a></li><li><a href="#result-5" data-proof="marriage"><span>Marriage problem</span></a></li><li><a href="#result-6" data-proof="ex1"><span>Example 1</span></a></li><li><a href="#result-7" data-proof="ex2"><span>Example 2</span></a></li><li><a href="#result-8" data-proof="ex3"><span>Example 3 (roommates)</span></a></li><li><a href="#result-9" data-proof="da"><span>Deferred acceptance</span></a></li><li><a href="#result-10" data-proof="sec4"><span>Stability (Section 4)</span></a></li><li><a href="#result-11" data-proof="bound"><span>Number of stages</span></a></li><li><a href="#result-12" data-proof="ten"><span>Ten iterations</span></a></li><li><a href="#result-13" data-proof="thm1"><span>Theorem 1</span></a></li><li><a href="#result-14" data-proof="unequal"><span>Unequal numbers</span></a></li><li><a href="#result-15" data-proof="quota"><span>Filled quotas</span><span class="pill pill-fixed">Proved, corrected</span></a></li><li><a href="#result-16" data-proof="thm2"><span>Theorem 2</span></a></li><li><a href="#result-17" data-proof="literal"><span>Theorem 2, printed definition</span><span class="pill pill-counterexample">Counterexample</span></a></li><li><a href="#result-18" data-proof="agree"><span>The two procedures</span></a></li><li><a href="#result-19" data-proof="fair"><span>Fair assignments</span></a></li><li><a href="#result-20" data-proof="nash"><span>Application game</span></a></li><li><a href="#result-21" data-proof="example"><span>Worked example</span></a></li><li><a href="#result-22" data-proof="college"><span>College-optimal assignment</span><span class="pill pill-out_of_scope">Out of scope</span></a></li></ul>
+      </div>
+      <div class="pc-proof" id="pc-proof" role="region" aria-labelledby="pc-title" hidden>
+        <div class="pc-bar">
+          <h3 id="pc-title" tabindex="-1"></h3>
+          <button type="button" class="top-btn" id="pc-close">Close ✕</button>
+        </div>
+        <div class="pc-tools">
+          <button type="button" class="top-btn" id="pc-more" hidden></button>
+          <button type="button" class="top-btn" id="pc-unfold" aria-pressed="false">Show Lean</button>
+        </div>
+        <div class="pc-figure" id="pc-figure"></div>
+      </div>
+      <template id="pc-foundations"><div class="pc-card pc-foundation" data-card="lib:GameTheoryLib.StrategicGame" data-rests="[]">
+        <header><strong>Strategic Game</strong><span><a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame" target="_blank" rel="noopener">Docs ↗</a> <a href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Astrategic-game" target="_blank" rel="noopener">Blueprint ↗</a></span></header>
+        <div class="pc-statement">Players choose actions, and each profile of actions gives every player a payoff.</div>
+      </div><div class="pc-card pc-foundation" data-card="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" data-rests="[]">
+        <header><strong>Nash Equilibrium</strong><span><a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium" target="_blank" rel="noopener">Docs ↗</a> <a href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Anash-eq" target="_blank" rel="noopener">Blueprint ↗</a></span></header>
+        <div class="pc-statement">No player can get a higher payoff by changing only their own action.</div>
+      </div></template>
+    </section>
+
+    <section id="errata">
+      <h2>Audit Findings: Discrepancies, Counterexamples &amp; Strengthenings</h2>
+      <div class="findings-strip"><span class="pill tag-fixed">2 discrepancies / counterexamples</span> <span class="pill tag-strength">3 strengthenings (weaker hyp.)</span> <span class="pill tag-omitted">1 routine case completed</span></div>
+      <div class="errata-list"><article class="erratum-card tag-counter" id="erratum-unassigned">
+      <header class="erratum-head">
+        <span class="pill tag-counter">Counterexample proved</span>
+        <span class="erratum-ref">First Definition of Section 2, p. 10; Theorem 2, p. 14</span>
+        <a class="erratum-back" href="#result-17">Result: Theorem 2, printed definition</a>
+        <h3>Finding 1: The printed definition of an unstable assignment overlooks unassigned applicants</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>An assignment is unstable if applicants $\alpha$ and $\beta$ are assigned to colleges $A$ and $B$, although $\beta$ prefers $A$ to $B$ and $A$ prefers $\beta$ to $\alpha$.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Counterexample</h4>
+          <p>One college $A$ with one place, two applicants $\alpha,\beta$ who both want it, and $A$ prefers $\beta$. The assignment $\alpha\mapsto A$ with $\beta$ unassigned is not unstable in the printed sense. The procedure rejects $\alpha$, so $\alpha$ is strictly better off in this assignment than under the procedure, against Theorem 2. If unassigned applicants are included in the definition, Theorem 2 is correct and proved.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1153" target="_blank" rel="noopener" title="GS62.theorem2_as_printed_false"><code>GS62.theorem2_as_printed_false</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="Add to the definition: “or if $\beta$ is not assigned to any college, would accept $A$, and $A$ prefers $\beta$ to $\alpha$”.">Copy LaTeX</button>
+          </div>
+          <p>Add to the definition: “or if $\beta$ is not assigned to any college, would accept $A$, and $A$ prefers $\beta$ to $\alpha$”.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/GS62/GS62.lean:1153</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1153" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem theorem2_as_printed_false :
+    onePlace.IsAssignment ![some 0, none] ∧ ¬ onePlace.IsUnstableAsPrinted ![some 0, none] ∧
+      onePlace.outcomeRank 0 (some 0) &lt;
+        onePlace.outcomeRank 0 (onePlace.deferredAcceptance 0)</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-fixed" id="erratum-free-places">
+      <header class="erratum-head">
+        <span class="pill tag-fixed">Discrepancy / extra hypothesis</span>
+        <span class="erratum-ref">First Definition of Section 2, p. 10</span>
+        <a class="erratum-back" href="#result-2">Result: Unstable assignment</a>
+        <h3>Finding 2: The printed definition also overlooks free places</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Printed in paper</h4>
+          <p>The definition compares $\beta$ only with an applicant $\alpha$ whom $A$ has admitted.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Exact gap &amp; diagnosis</h4>
+          <p>A college with a free place and an applicant who wants it can also upset an assignment, but the definition does not say so. In the printed sense, leaving everybody out is never unstable. The Lean definition includes free places.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L279" target="_blank" rel="noopener" title="GS62.AdmissionsProblem.not_isUnstableAsPrinted_none"><code>not_isUnstableAsPrinted_none</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested LaTeX revision</h4>
+            <button type="button" class="copy-btn" data-copy="Add to the definition: “or if $A$ has a free place, would admit $\beta$, and $\beta$ prefers $A$ to the present outcome”.">Copy LaTeX</button>
+          </div>
+          <p>Add to the definition: “or if $A$ has a free place, would admit $\beta$, and $\beta$ prefers $A$ to the present outcome”.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/GS62/GS62.lean:279</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L279" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>def Blocks [Fintype I] (μ : I → Option C) (i : I) (A : C) : Prop :=
+  P.outcomeRank i (some A) &lt; P.outcomeRank i (μ i) ∧ i ∈ P.collegeList A ∧
+    (#{j | μ j = some A} &lt; P.quota A ∨
+      ∃ j, μ j = some A ∧ P.collegeRank A i &lt; P.collegeRank A j)</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-omitted" id="erratum-section4">
+      <header class="erratum-head">
+        <span class="pill tag-omitted">Routine case completed</span>
+        <span class="erratum-ref">Section 4, p. 14</span>
+        <a class="erratum-back" href="#result-10">Result: Stability (Section 4)</a>
+        <h3>Finding 3: The stability proof for college admissions</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Omitted in paper proof</h4>
+          <p>The proof is said to be analogous to the one for marriages and is left to the reader.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Completed explicitly in Lean</h4>
+          <p>A college that has rejected an applicant has a full quota of better applicants at every later stage. This gives stability for all quotas, including zero.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L627" target="_blank" rel="noopener" title="GS62.AdmissionsProblem.isStable_deferredAcceptance"><code>isStable_deferredAcceptance</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note</h4>
+            <button type="button" class="copy-btn" data-copy="No change needed.">Copy LaTeX</button>
+          </div>
+          <p>No change needed.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/GS62/GS62.lean:627</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L627" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem isStable_deferredAcceptance (P : AdmissionsProblem I C) :
+    P.IsStable P.deferredAcceptance</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-strength" id="erratum-fair">
+      <header class="erratum-head">
+        <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
+        <span class="erratum-ref">Theorem 2, p. 14</span>
+        <a class="erratum-back" href="#result-19">Result: Fair assignments</a>
+        <h3>Finding 4: Theorem 2 holds against a larger class of assignments</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Stated in paper</h4>
+          <p>The procedure is compared with all other stable assignments.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Stronger result</h4>
+          <p>The procedure is at least as good for every applicant as any assignment in which no applicant prefers a college that admitted someone it likes less. Such an assignment may have free places that applicants want.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L665" target="_blank" rel="noopener" title="GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair"><code>deferredAcceptance_le_of_isFair</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note / revision</h4>
+            <button type="button" class="copy-btn" data-copy="Optionally remark that Theorem 2 also holds for assignments with free places.">Copy LaTeX</button>
+          </div>
+          <p>Optionally remark that Theorem 2 also holds for assignments with free places.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/GS62/GS62.lean:665</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L665" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem deferredAcceptance_le_of_isFair {ν : I → Option C} (hν : P.IsFair ν) (i : I) :
+    P.outcomeRank i (P.deferredAcceptance i) ≤ P.outcomeRank i (ν i)</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-strength" id="erratum-stages">
+      <header class="erratum-head">
+        <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
+        <span class="erratum-ref">Proof of Theorem 1, p. 12</span>
+        <a class="erratum-back" href="#result-11">Result: Number of stages</a>
+        <h3>Finding 5: The bound on the number of stages depends only on the number of applicants</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Stated in paper</h4>
+          <p>With $n$ boys and $n$ girls there are at most $n^2-2n+2$ stages.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Stronger result</h4>
+          <p>With $n$ applicants there are at most $n^2-2n+2$ stages, for any number of colleges and any positive quotas. The example on p. 13 attains the bound for $n=4$.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L618" target="_blank" rel="noopener" title="GS62.AdmissionsProblem.rejections_stop"><code>rejections_stop</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note / revision</h4>
+            <button type="button" class="copy-btn" data-copy="Optionally remark that the bound does not depend on the number of girls.">Copy LaTeX</button>
+          </div>
+          <p>Optionally remark that the bound does not depend on the number of girls.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/GS62/GS62.lean:618</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L618" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem rejections_stop (hq : ∀ A, 0 &lt; P.quota A) :
+    P.rejections ((Fintype.card I - 1) ^ 2 + 1) = P.rejections ((Fintype.card I - 1) ^ 2)</code></pre></div>
+      </div>
+    </details>
+    </article>
+<article class="erratum-card tag-strength" id="erratum-agree-converse">
+      <header class="erratum-head">
+        <span class="pill tag-strength">Strengthening (weaker hypothesis)</span>
+        <span class="erratum-ref">Section 3, p. 13</span>
+        <a class="erratum-back" href="#result-18">Result: The two procedures</a>
+        <h3>Finding 6: When the two procedures agree</h3>
+      </header>
+      <div class="erratum-grid">
+        <div class="erratum-col">
+          <h4>Stated in paper</h4>
+          <p>The two procedures give the same solution only when there is a unique stable set of marriages.</p>
+        </div>
+        <div class="erratum-col">
+          <h4>Stronger result</h4>
+          <p>The two procedures agree if and only if there is a unique stable set of marriages.</p>
+          <p class="witness"><strong>Lean witness:</strong> <a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L989" target="_blank" rel="noopener" title="GS62.MarriageProblem.procedures_agree_iff"><code>procedures_agree_iff</code></a></p>
+        </div>
+        <div class="erratum-col erratum-fix">
+          <div class="fix-head">
+            <h4>Suggested note / revision</h4>
+            <button type="button" class="copy-btn" data-copy="Replace “only when” by “if and only if”.">Copy LaTeX</button>
+          </div>
+          <p>Replace “only when” by “if and only if”.</p>
+        </div>
+      </div>
+      <details class="finding-details">
+      <summary>View Lean statement ▾</summary>
+      <div class="finding-details-body">
+        <div class="snippet-wrap"><div class="snippet-head"><span>Lean 4 declaration · <code>papers/GS62/GS62.lean:989</code></span><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L989" target="_blank" rel="noopener">Open in repository ↗</a></div><pre><code>theorem procedures_agree_iff (h : Fintype.card M = Fintype.card W) :
+    (∀ m w, P.toAdmissions.deferredAcceptance m = some w ↔
+      P.swap.toAdmissions.deferredAcceptance w = some m) ↔ ∃! σ, P.IsStable σ</code></pre></div>
+      </div>
+    </details>
+    </article></div>
+    </section>
+
+    <section id="paper-map">
+      <h2>All results</h2>
+      <div class="pc-list">
+      <article class="pc-card pc-proved" id="result-1" data-card="model" data-rests="[]">
+        <header><h3>Admissions problem</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">Each applicant ranks the colleges on a finite list and each college ranks the applicants on a finite list, without ties. College $A$ can admit at most $q_A$ applicants. Smaller ranks are better.</div>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-22" data-proof="college" data-to="college">College-optimal assignment</a> <a class="pc-link" href="#result-9" data-proof="da" data-to="da">Deferred acceptance</a> <a class="pc-link" href="#result-2" data-proof="unstable" data-to="unstable">Unstable assignment</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem">GS62.AdmissionsProblem</code></summary><pre tabindex="0"><code>structure AdmissionsProblem (I : Type u_3) (C : Type u_4) : Type (max u_3 u_4) where
+  quota : C → ℕ
+  applicantList : I → Finset C
+  collegeList : C → Finset I
+  applicantRank : I → C → ℕ
+  collegeRank : C → I → ℕ
+  applicantRank_injOn : ∀ (i : I), Set.InjOn (applicantRank i) ↑(applicantList i)
+  collegeRank_injOn : ∀ (A : C), Set.InjOn (collegeRank A) ↑(collegeList A)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L51" target="_blank" rel="noopener">GS62.lean:51 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-2" data-card="unstable" data-rests="[&quot;model&quot;]">
+        <header><h3>Unstable assignment</h3><span class="pill pill-fixed">Corrected</span></header>
+        <div class="pc-statement">An assignment is stable if there are no applicant $\beta$ and college $A$, acceptable to each other, such that $\beta$ prefers $A$ to the present outcome (possibly none) and $A$ has a free place or prefers $\beta$ to someone it has admitted.</div>
+        <p class="pc-finding"><strong>Discrepancy:</strong> <a href="#erratum-free-places">The printed definition also overlooks free places</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-1" data-proof="model" data-to="model">Admissions problem</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-17" data-proof="literal" data-to="literal">Theorem 2, printed definition</a> <a class="pc-link" href="#result-20" data-proof="nash" data-to="nash">Application game</a> <a class="pc-link" href="#result-3" data-proof="optimal" data-to="optimal">Optimal assignment</a> <a class="pc-link" href="#result-15" data-proof="quota" data-to="quota">Filled quotas</a> <a class="pc-link" href="#result-10" data-proof="sec4" data-to="sec4">Stability (Section 4)</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem.IsStable">IsStable</code></summary><pre tabindex="0"><code>structure IsStable {I : Type*} {C : Type*} [DecidableEq C]
+  (P : AdmissionsProblem I C) [Fintype I] (μ : I → Option C) : Prop where
+  toIsAssignment : P.IsAssignment μ
+  not_blocks : ∀ (i : I) (A : C), ¬P.Blocks μ i A</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L104" target="_blank" rel="noopener">GS62.lean:104 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-3" data-card="optimal" data-rests="[&quot;unstable&quot;]">
+        <header><h3>Optimal assignment</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">A stable assignment $\mu$ is optimal if every applicant is at least as well off under $\mu$ as under every stable assignment $\nu$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-2" data-proof="unstable" data-to="unstable">Unstable assignment</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-16" data-proof="thm2" data-to="thm2">Theorem 2</a> <a class="pc-link" href="#result-4" data-proof="unique" data-to="unique">Uniqueness of the optimum</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem.IsOptimal">IsOptimal</code></summary><pre tabindex="0"><code>structure IsOptimal {I : Type*} {C : Type*} [DecidableEq C]
+  (P : AdmissionsProblem I C) [Fintype I] (μ : I → Option C) : Prop where
+  toIsStable : P.IsStable μ
+  rank_le : ∀ (ν : I → Option C),
+        P.IsStable ν → ∀ (i : I), P.outcomeRank i (μ i) ≤ P.outcomeRank i (ν i)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L130" target="_blank" rel="noopener">GS62.lean:130 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-4" data-card="unique" data-rests="[&quot;optimal&quot;]">
+        <header><h3>Uniqueness of the optimum</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">If $\mu$ and $\nu$ are optimal, then $\mu=\nu$.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-3" data-proof="optimal" data-to="optimal">Optimal assignment</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem.IsOptimal.unique">unique</code></summary><pre tabindex="0"><code>theorem unique {I : Type*} {C : Type*}
+  [DecidableEq C] {P : AdmissionsProblem I C} [Fintype I] {μ ν : I → Option C}
+  (hμ : P.IsOptimal μ) (hν : P.IsOptimal ν) : μ = ν</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L304" target="_blank" rel="noopener">GS62.lean:304 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-5" data-card="marriage" data-rests="[]">
+        <header><h3>Marriage problem</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">A set of marriages $\sigma$ is a bijection from men to women. It is stable if no man $m$ and woman $w$ exist such that $m$ prefers $w$ to $\sigma(m)$ and $w$ prefers $m$ to $\sigma^{-1}(w)$.</div>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-18" data-proof="agree" data-to="agree">The two procedures</a> <a class="pc-link" href="#result-11" data-proof="bound" data-to="bound">Number of stages</a> <a class="pc-link" href="#result-6" data-proof="ex1" data-to="ex1">Example 1</a> <a class="pc-link" href="#result-7" data-proof="ex2" data-to="ex2">Example 2</a> <a class="pc-link" href="#result-12" data-proof="ten" data-to="ten">Ten iterations</a> <a class="pc-link" href="#result-13" data-proof="thm1" data-to="thm1">Theorem 1</a> <a class="pc-link" href="#result-14" data-proof="unequal" data-to="unequal">Unequal numbers</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.MarriageProblem.IsStable">IsStable</code></summary><pre tabindex="0"><code>def IsStable {M : Type*} {W : Type*}
+  (P : MarriageProblem M W) (σ : M ≃ W) : Prop :=
+  ∀ (m : M) (w : W),
+    ¬(P.manRank m w &lt; P.manRank m (σ m) ∧ P.womanRank w m &lt; P.womanRank w (σ.symm w))</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L856" target="_blank" rel="noopener">GS62.lean:856 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-6" data-card="ex1" data-rests="[&quot;marriage&quot;]">
+        <header><h3>Example 1</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">For the first ranking matrix, the stable sets of marriages are $(A,B,C)$, $(B,C,A)$ and $(C,A,B)$ for the men $(\alpha,\beta,\gamma)$, and no others.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="marriage" data-to="marriage">Marriage problem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.example1_isStable_iff">GS62.example1_isStable_iff</code></summary><pre tabindex="0"><code>theorem example1_isStable_iff (σ : Fin 3 ≃ Fin 3) :
+  example1.IsStable σ ↔ ⇑σ = ![0, 1, 2] ∨ ⇑σ = ![1, 2, 0] ∨ ⇑σ = ![2, 0, 1]</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1063" target="_blank" rel="noopener">GS62.lean:1063 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-7" data-card="ex2" data-rests="[&quot;marriage&quot;]">
+        <header><h3>Example 2</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">For the second ranking matrix, the only stable set of marriages gives $C,D,A,B$ to $\alpha,\beta,\gamma,\delta$. No man and no woman gets a first choice.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="marriage" data-to="marriage">Marriage problem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.example2_isStable_iff">GS62.example2_isStable_iff</code></summary><pre tabindex="0"><code>theorem example2_isStable_iff (σ : Fin 4 ≃ Fin 4) : example2.IsStable σ ↔ ⇑σ = ![2, 3, 0, 1]</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1070" target="_blank" rel="noopener">GS62.lean:1070 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-8" data-card="ex3" data-rests="[]">
+        <header><h3>Example 3 (roommates)</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Let $\alpha$, $\beta$, $\gamma$ rank $\beta$, $\gamma$, $\alpha$ first and $\delta$ last. Then in every division into two pairs, two boys who are not roommates prefer each other to their roommates.</div>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.example3_no_stable_pairing">GS62.example3_no_stable_pairing</code></summary><pre tabindex="0"><code>theorem example3_no_stable_pairing (rank : Fin 4 → Fin 4 → ℕ)
+  (h0 : rank 0 1 &lt; rank 0 2 ∧ rank 0 2 &lt; rank 0 3)
+  (h1 : rank 1 2 &lt; rank 1 0 ∧ rank 1 0 &lt; rank 1 3)
+  (h2 : rank 2 0 &lt; rank 2 1 ∧ rank 2 1 &lt; rank 2 3) (f : Fin 4 → Fin 4)
+  (hf : ∀ (i : Fin 4), f (f i) = i) (hne : ∀ (i : Fin 4), f i ≠ i) :
+  ∃ i j, i ≠ j ∧ f i ≠ j ∧ rank i j &lt; rank i (f i) ∧ rank j i &lt; rank j (f j)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1088" target="_blank" rel="noopener">GS62.lean:1088 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-9" data-card="da" data-rests="[&quot;model&quot;]">
+        <header><h3>Deferred acceptance</h3><span class="pill pill-proved">As stated</span></header>
+        <div class="pc-statement">At each stage, every applicant applies to the best permitted college that has not rejected them. College $A$ keeps the $q_A$ best present applicants and rejects the others. The assignment is read off when there are no more rejections.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-1" data-proof="model" data-to="model">Admissions problem</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-19" data-proof="fair" data-to="fair">Fair assignments</a> <a class="pc-link" href="#result-17" data-proof="literal" data-to="literal">Theorem 2, printed definition</a> <a class="pc-link" href="#result-10" data-proof="sec4" data-to="sec4">Stability (Section 4)</a> <a class="pc-link" href="#result-12" data-proof="ten" data-to="ten">Ten iterations</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem.deferredAcceptance">deferredAcceptance</code></summary><pre tabindex="0"><code>def deferredAcceptance {I : Type*} {C : Type*}
+  [DecidableEq C] (P : AdmissionsProblem I C) [DecidableEq I] [Fintype I] (i : I) :
+  Option C :=
+  if h : ∃ A, P.Applies (P.rejections (∑ j, (P.permitted j).card)) i A then some h.choose
+  else none</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L178" target="_blank" rel="noopener">GS62.lean:178 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-10" data-card="sec4" data-rests="[&quot;da&quot;,&quot;unstable&quot;]">
+        <header><h3>Stability (Section 4)</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">For every admissions problem with finitely many applicants, the deferred acceptance procedure gives a stable assignment.</div>
+        <p class="pc-finding"><strong>Routine case:</strong> <a href="#erratum-section4">The stability proof for college admissions</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-9" data-proof="da" data-to="da">Deferred acceptance</a> <a class="pc-link" href="#result-2" data-proof="unstable" data-to="unstable">Unstable assignment</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-16" data-proof="thm2" data-to="thm2">Theorem 2</a> <a class="pc-link" href="#result-14" data-proof="unequal" data-to="unequal">Unequal numbers</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem.isStable_deferredAcceptance">isStable_deferredAcceptance</code></summary><pre tabindex="0"><code>theorem isStable_deferredAcceptance {I : Type*}
+  {C : Type*} [DecidableEq C] [DecidableEq I] [Fintype I] (P : AdmissionsProblem I C) :
+  P.IsStable P.deferredAcceptance</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L627" target="_blank" rel="noopener">GS62.lean:627 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-11" data-card="bound" data-rests="[&quot;marriage&quot;,&quot;quota&quot;,&quot;thm2&quot;]">
+        <header><h3>Number of stages</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">With $n$ men and $n$ women, every woman has received a proposal by stage $(n-1)^2+1=n^2-2n+2$.</div>
+        <p class="pc-finding"><strong>Strengthening:</strong> <a href="#erratum-stages">The bound on the number of stages depends only on the number of applicants</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="marriage" data-to="marriage">Marriage problem</a> <a class="pc-link" href="#result-15" data-proof="quota" data-to="quota">Filled quotas</a> <a class="pc-link" href="#result-16" data-proof="thm2" data-to="thm2">Theorem 2</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.MarriageProblem.exists_proposal">exists_proposal</code></summary><pre tabindex="0"><code>theorem exists_proposal {M : Type*} {W : Type*} [Fintype M]
+  [Fintype W] [DecidableEq W] (P : MarriageProblem M W) [DecidableEq M]
+  (h : Fintype.card M = Fintype.card W) (w : W) :
+  ∃ m, P.toAdmissions.Applies (P.toAdmissions.rejections ((Fintype.card M - 1) ^ 2)) m w</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L978" target="_blank" rel="noopener">GS62.lean:978 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-12" data-card="ten" data-rests="[&quot;da&quot;,&quot;marriage&quot;]">
+        <header><h3>Ten iterations</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">For the third ranking matrix, woman $D$ has no proposal at stage 9, and every woman has one at stage 10.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-9" data-proof="da" data-to="da">Deferred acceptance</a> <a class="pc-link" href="#result-5" data-proof="marriage" data-to="marriage">Marriage problem</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.exampleTen_stages">GS62.exampleTen_stages</code></summary><pre tabindex="0"><code>theorem exampleTen_stages :
+  (∀ (m : Fin 4),
+      ¬exampleTen.toAdmissions.Applies (exampleTen.toAdmissions.rejections 8) m 3) ∧
+    ∀ (w : Fin 4),
+      ∃ m, exampleTen.toAdmissions.Applies (exampleTen.toAdmissions.rejections 9) m w</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1131" target="_blank" rel="noopener">GS62.lean:1131 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-13" data-card="thm1" data-rests="[&quot;marriage&quot;,&quot;quota&quot;,&quot;thm2&quot;]">
+        <header><h3>Theorem 1</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">For $n$ men and $n$ women with any strict preferences, there is a stable set of marriages.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="marriage" data-to="marriage">Marriage problem</a> <a class="pc-link" href="#result-15" data-proof="quota" data-to="quota">Filled quotas</a> <a class="pc-link" href="#result-16" data-proof="thm2" data-to="thm2">Theorem 2</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.MarriageProblem.theorem1">theorem1</code></summary><pre tabindex="0"><code>theorem theorem1 {M : Type*} {W : Type*} [Finite M]
+  [Finite W] (P : MarriageProblem M W) (h : Nat.card M = Nat.card W) : ∃ σ, P.IsStable σ</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1021" target="_blank" rel="noopener">GS62.lean:1021 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-14" data-card="unequal" data-rests="[&quot;marriage&quot;,&quot;sec4&quot;]">
+        <header><h3>Unequal numbers</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">With $b$ boys and $g$ girls, a stable assignment exists by Section 4. If $b\le g$, every boy is married in it, and if $b\ge g$, every girl is.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="marriage" data-to="marriage">Marriage problem</a> <a class="pc-link" href="#result-10" data-proof="sec4" data-to="sec4">Stability (Section 4)</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.MarriageProblem.exists_wife">exists_wife</code></summary><pre tabindex="0"><code>theorem exists_wife {M : Type*} {W : Type*} [Fintype M]
+  [Fintype W] [DecidableEq W] (P : MarriageProblem M W)
+  (h : Fintype.card M ≤ Fintype.card W) {μ : M → Option W}
+  (hμ : P.toAdmissions.IsStable μ) (m : M) : ∃ w, μ m = some w</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L926" target="_blank" rel="noopener">GS62.lean:926 ↗</a></details>
+      </article>
+      <article class="pc-card pc-fixed" id="result-15" data-card="quota" data-rests="[&quot;unstable&quot;]">
+        <header><h3>Filled quotas</h3><span class="pill pill-fixed">Proved, corrected</span></header>
+        <div class="pc-statement">If $\sum_A q_A\le n$ and all applicants and colleges accept each other, then every stable assignment gives each college $A$ exactly $q_A$ applicants.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-2" data-proof="unstable" data-to="unstable">Unstable assignment</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-18" data-proof="agree" data-to="agree">The two procedures</a> <a class="pc-link" href="#result-11" data-proof="bound" data-to="bound">Number of stages</a> <a class="pc-link" href="#result-13" data-proof="thm1" data-to="thm1">Theorem 1</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem.IsStable.card_eq_quota">card_eq_quota</code></summary><pre tabindex="0"><code>theorem card_eq_quota {I : Type*} {C : Type*}
+  [DecidableEq C] {P : AdmissionsProblem I C} [Fintype I] [Fintype C] {μ : I → Option C}
+  (h : P.IsStable μ) (hI : ∀ (i : I) (A : C), A ∈ P.applicantList i)
+  (hC : ∀ (A : C) (i : I), i ∈ P.collegeList A) (hn : ∑ A, P.quota A ≤ Fintype.card I)
+  (A : C) : {i | μ i = some A}.card = P.quota A</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L321" target="_blank" rel="noopener">GS62.lean:321 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-16" data-card="thm2" data-rests="[&quot;fair&quot;,&quot;optimal&quot;,&quot;sec4&quot;]">
+        <header><h3>Theorem 2</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Every applicant is at least as well off under the assignment of the deferred acceptance procedure as under any other stable assignment. That assignment is itself stable.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-19" data-proof="fair" data-to="fair">Fair assignments</a> <a class="pc-link" href="#result-3" data-proof="optimal" data-to="optimal">Optimal assignment</a> <a class="pc-link" href="#result-10" data-proof="sec4" data-to="sec4">Stability (Section 4)</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-18" data-proof="agree" data-to="agree">The two procedures</a> <a class="pc-link" href="#result-11" data-proof="bound" data-to="bound">Number of stages</a> <a class="pc-link" href="#result-21" data-proof="example" data-to="example">Worked example</a> <a class="pc-link" href="#result-13" data-proof="thm1" data-to="thm1">Theorem 1</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem.theorem2">theorem2</code></summary><pre tabindex="0"><code>theorem theorem2 {I : Type*} {C : Type*} [DecidableEq C]
+  [DecidableEq I] [Fintype I] (P : AdmissionsProblem I C) :
+  P.IsOptimal P.deferredAcceptance</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L678" target="_blank" rel="noopener">GS62.lean:678 ↗</a></details>
+      </article>
+      <article class="pc-card pc-counterexample" id="result-17" data-card="literal" data-rests="[&quot;da&quot;,&quot;unstable&quot;]">
+        <header><h3>Theorem 2, printed definition</h3><span class="pill pill-counterexample">Counterexample</span></header>
+        <div class="pc-statement">One college with one place prefers $\beta$ to $\alpha$. Admitting $\alpha$ and leaving out $\beta$ is not unstable in the printed sense, but $\alpha$ is better off than under the procedure.</div>
+        <p class="pc-finding"><strong>Counterexample:</strong> <a href="#erratum-unassigned">The printed definition of an unstable assignment overlooks unassigned applicants</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-9" data-proof="da" data-to="da">Deferred acceptance</a> <a class="pc-link" href="#result-2" data-proof="unstable" data-to="unstable">Unstable assignment</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.theorem2_as_printed_false">GS62.theorem2_as_printed_false</code></summary><pre tabindex="0"><code>theorem theorem2_as_printed_false :
+  onePlace.IsAssignment ![some 0, none] ∧
+    ¬onePlace.IsUnstableAsPrinted ![some 0, none] ∧
+      onePlace.outcomeRank 0 (some 0) &lt;
+        onePlace.outcomeRank 0 (onePlace.deferredAcceptance 0)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1153" target="_blank" rel="noopener">GS62.lean:1153 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-18" data-card="agree" data-rests="[&quot;marriage&quot;,&quot;quota&quot;,&quot;thm2&quot;]">
+        <header><h3>The two procedures</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">With $n$ men and $n$ women, the two procedures give the same set of marriages if and only if there is exactly one stable set of marriages.</div>
+        <p class="pc-finding"><strong>Strengthening:</strong> <a href="#erratum-agree-converse">When the two procedures agree</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-5" data-proof="marriage" data-to="marriage">Marriage problem</a> <a class="pc-link" href="#result-15" data-proof="quota" data-to="quota">Filled quotas</a> <a class="pc-link" href="#result-16" data-proof="thm2" data-to="thm2">Theorem 2</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.MarriageProblem.procedures_agree_iff">procedures_agree_iff</code></summary><pre tabindex="0"><code>theorem procedures_agree_iff {M : Type*} {W : Type*}
+  [Fintype M] [Fintype W] [DecidableEq W] (P : MarriageProblem M W) [DecidableEq M]
+  (h : Fintype.card M = Fintype.card W) :
+  (∀ (m : M) (w : W),
+      P.toAdmissions.deferredAcceptance m = some w ↔
+        P.swap.toAdmissions.deferredAcceptance w = some m) ↔
+    ∃! σ, P.IsStable σ</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L989" target="_blank" rel="noopener">GS62.lean:989 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-19" data-card="fair" data-rests="[&quot;da&quot;]">
+        <header><h3>Fair assignments</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">If in the assignment $\nu$ no applicant prefers a college that admitted someone it likes less, then every applicant is at least as well off under the procedure as under $\nu$. Free places in $\nu$ do not matter.</div>
+        <p class="pc-finding"><strong>Strengthening:</strong> <a href="#erratum-fair">Theorem 2 holds against a larger class of assignments</a></p>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-9" data-proof="da" data-to="da">Deferred acceptance</a></p>
+        <p class="pc-links pc-used"><span>Used by</span> <a class="pc-link" href="#result-16" data-proof="thm2" data-to="thm2">Theorem 2</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair">deferredAcceptance_le_of_isFair</code></summary><pre tabindex="0"><code>theorem deferredAcceptance_le_of_isFair {I : Type*}
+  {C : Type*} [DecidableEq C] [DecidableEq I] {P : AdmissionsProblem I C} [Fintype I]
+  {ν : I → Option C} (hν : P.IsFair ν) (i : I) :
+  P.outcomeRank i (P.deferredAcceptance i) ≤ P.outcomeRank i (ν i)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L665" target="_blank" rel="noopener">GS62.lean:665 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-20" data-card="nash" data-rests="[&quot;lib:GameTheoryLib.StrategicGame&quot;,&quot;lib:GameTheoryLib.StrategicGame.IsNashEquilibrium&quot;,&quot;unstable&quot;]">
+        <header><h3>Application game</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Let every applicant apply to at most one college, and let each college admit its best applicants up to the quota. An assignment is stable if and only if it is the outcome of a Nash equilibrium of this game.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link pc-link-lib" data-to="lib:GameTheoryLib.StrategicGame" href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame" target="_blank" rel="noopener">Strategic Game</a> <a class="pc-link pc-link-lib" data-to="lib:GameTheoryLib.StrategicGame.IsNashEquilibrium" href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium" target="_blank" rel="noopener">Nash Equilibrium</a> <a class="pc-link" href="#result-2" data-proof="unstable" data-to="unstable">Unstable assignment</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium">isStable_iff_exists_isNashEquilibrium</code></summary><pre tabindex="0"><code>theorem isStable_iff_exists_isNashEquilibrium {I : Type*}
+  {C : Type*} [DecidableEq C] [DecidableEq I] [Fintype I] {P : AdmissionsProblem I C}
+  {μ : I → Option C} :
+  P.IsStable μ ↔ ∃ s, P.applicationGame.IsNashEquilibrium s ∧ P.applicationOutcome s = μ</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L824" target="_blank" rel="noopener">GS62.lean:824 ↗</a></details>
+      </article>
+      <article class="pc-card pc-proved" id="result-21" data-card="example" data-rests="[&quot;thm2&quot;]">
+        <header><h3>Worked example</h3><span class="pill pill-proved">Proved as stated</span></header>
+        <div class="pc-statement">Colleges $A$ and $B$ have quotas 2 and 1. The procedure gives $A,B,A$ to the first three applicants and nothing to the fourth. This is optimal. The assignment $B,A,A$ is also stable, and the first applicant is worse off in it.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-16" data-proof="thm2" data-to="thm2">Theorem 2</a></p>
+        <details class="pc-lean"><summary>Lean: <code title="GS62.theorem2_sample">GS62.theorem2_sample</code></summary><pre tabindex="0"><code>theorem theorem2_sample :
+  sample.IsOptimal sampleBest ∧
+    sample.IsStable sampleOther ∧
+      sample.outcomeRank 0 (sampleBest 0) &lt; sample.outcomeRank 0 (sampleOther 0)</code></pre><a class="pc-source" href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1185" target="_blank" rel="noopener">GS62.lean:1185 ↗</a></details>
+      </article>
+      <article class="pc-card pc-out_of_scope" id="result-22" data-card="college" data-rests="[&quot;model&quot;]">
+        <header><h3>College-optimal assignment</h3><span class="pill pill-out_of_scope">Out of scope</span></header>
+        <div class="pc-statement">An inverted procedure, in which colleges make offers, gives the unique “college optimal” assignment. The paper gives no proof and does not define how a college compares sets of applicants.</div>
+        <p class="pc-links pc-rests"><span>Rests on</span> <a class="pc-link" href="#result-1" data-proof="model" data-to="model">Admissions problem</a></p>
+      </article>
+      </div>
+    </section>
+
+    <section id="modeling-scope">
+      <h2>Modeling Assumptions &amp; What Lean Does Not Check</h2>
+      <div style="overflow-x:auto">
+        <table class="map-table">
+          <thead><tr><th>Scope</th><th>Paper vs. Lean representation</th><th>Explicit boundary</th></tr></thead>
+          <tbody><tr>
+      <td><strong>New structure</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Applicants, colleges, quotas and two sets of rankings.</p><p class="delta-line"><strong>Lean:</strong> GameTheoryLib has no matching model, so <code>AdmissionsProblem</code> and <code>MarriageProblem</code> are new. The library enters only through the application game.</p></td>
+      <td>Theorems 1 and 2 rest on Mathlib alone.</td>
+    </tr>
+<tr>
+      <td><strong>Preferences</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Everyone orders the acceptable members of the other side, without ties.</p><p class="delta-line"><strong>Lean:</strong> Numerical ranks as in the ranking matrices, distinct on each list. A smaller rank is better.</p></td>
+      <td>Only the order of the ranks matters.</td>
+    </tr>
+<tr>
+      <td><strong>Unassigned applicants</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> Applicants omit the colleges that they would never accept.</p><p class="delta-line"><strong>Lean:</strong> Being unassigned is worse than every college on the list.</p></td>
+      <td>Implicit in the paper.</td>
+    </tr>
+<tr>
+      <td><strong>Permitted applications</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> A student does not apply to a college that would not admit them.</p><p class="delta-line"><strong>Lean:</strong> The procedure uses only pairs that are on each other&#39;s lists. Assignments respect both lists.</p></td>
+      <td>As in Section 4.</td>
+    </tr>
+<tr>
+      <td><strong>Finiteness</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> $n$ applicants and $m$ colleges.</p><p class="delta-line"><strong>Lean:</strong> Finitely many applicants. The set of colleges may be infinite, since each list is finite. Quotas may be zero, except in the bound on the stages.</p></td>
+      <td>More general than the paper.</td>
+    </tr>
+<tr>
+      <td><strong>End of the procedure</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> The courtship ends when the last girl gets a proposal, and admissions end when nobody is left to apply.</p><p class="delta-line"><strong>Lean:</strong> The procedure is over at the first stage without rejections. For equal numbers of men and women, every woman then has a proposal.</p></td>
+      <td>Same final assignment.</td>
+    </tr>
+<tr>
+      <td><strong>Enough applicants</strong></td>
+      <td><p class="delta-line"><strong>Paper:</strong> With enough applicants, each college gets precisely its quota.</p><p class="delta-line"><strong>Lean:</strong> The quotas add up to at most the number of applicants, and everybody is on every list.</p></td>
+      <td>The second condition is added. Without it, a college with an empty list admits nobody.</td>
+    </tr></tbody>
+        </table>
+      </div>
+      <div class="scope-grid">
+        <div class="scope-box scope-yes">
+          <h3>Lean axiom check · Verified</h3>
+          <p>InspectPaper.lean · 21/21 in-scope results have axiom lists.
+            The check allows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.
+            It rejects <code>sorryAx</code>.</p>
+        </div>
+        <div class="scope-box scope-no">
+          <h3>What Lean does not automatically check</h3>
+          <ul>
+            <li>Whether the authors’ summaries, classifications, suggested corrections and curated graph edges accurately represent the paper and the proofs.</li>
+            <li>Any implicit domain assumptions, external cutoffs, or modeling deltas left outside the formalized statement.</li>
+            <li>Results marked <strong>Out of scope</strong> (such as numerical plots or open conjectures).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="blind-audit">
+      <h2>Blind LaTeX Audit (Technical Appendix)</h2>
+      <p class="protocol-note"><strong>Audit protocol:</strong> A separate session of the same model translated the Lean code back into mathematics. It received a copy without comments and with neutral names, and was told not to open other files of the project. The formalizing session then compared the result with the paper. A second, independent session then read a copy without comments and with neutral names, and its reading agreed with the first.</p>
+      <details class="audit-details">
+        <summary>
+          <span>Expand full Blind LaTeX Audit ▾</span>
+          <span class="pill pill-library">Independent code-to-math check</span>
+        </summary>
+        <div class="audit-prose"><h2>Blind LaTeX audit (GS62)</h2>
+<p>A separate AI session translated the Lean code back into mathematics. It received a copy without comments and with</p>
+<p>neutral names, and it was told not to open any other file of the project. It ran the same model that wrote the</p>
+<p>formalization, and it recognized the subject from the content. The text below edits its report for length and restores the</p>
+<p>names. The comparison in section 4 was then made by the formalizing session, which had the paper. No human has reviewed</p>
+<p>either part yet.</p>
+<h3>1. Definitions</h3>
+<ul>
+<li><strong>Admissions problem</strong> (<code>AdmissionsProblem</code>): applicants $i$, colleges $A$, quotas $q_A \ge 0$, finite lists $L_i$ of colleges and $R_A$ of applicants. Applicant $i$ gives rank $\ell_i(A)$ to college $A$, and $A$ gives rank $r_A(i)$ to $i$. Smaller ranks are better. Ranks are distinct on each list and carry no meaning outside it.
+</li>
+<li><strong>Rank of an outcome</strong> (<code>outcomeRank</code>): $\ell_i(A)$ if $i$ goes to a college $A \in L_i$. Being unassigned, or going to an unlisted college, has rank $\infty$.
+</li>
+<li><strong>Assignment</strong> (<code>IsAssignment</code>): each applicant $i$ gets one college $\mu(i)$ or none. If $\mu(i) = A$, then $A \in L_i$ and $i \in R_A$. At most $q_A$ applicants go to $A$.
+</li>
+<li><strong>Blocking pair</strong> (<code>Blocks</code>): applicant $i$ strictly prefers $A$ to $\mu(i)$, $i \in R_A$, and either $A$ has a free place or some $j$ with $\mu(j) = A$ has $r_A(i) &lt; r_A(j)$.
+</li>
+<li><strong>Stable assignment</strong> (<code>IsStable</code>): an assignment without a blocking pair.
+</li>
+<li><strong>Unstable in the narrow sense</strong> (<code>IsUnstableAsPrinted</code>): there are $i, j, A, B$ with $\mu(i) = A$ and $\mu(j) = B$, $j$ strictly prefers $A$ to $B$, $j \in R_A$ and $r_A(j) &lt; r_A(i)$. The applicant $j$ must be assigned.
+</li>
+<li><strong>Fair assignment</strong> (<code>IsFair</code>): no applicant, assigned or not, prefers a college $A$ that would admit them and that has admitted someone it likes less. Free places are ignored.
+</li>
+<li><strong>Optimal assignment</strong> (<code>IsOptimal</code>): stable, and every applicant ranks it at least as well as every stable assignment.
+</li>
+<li><strong>One stage</strong> (<code>stage</code>): every applicant $i$ applies (<code>Applies</code>) to the best college $A \in L_i$ with $i \in R_A$ that has not rejected $i$. A college $A$ rejects (<code>Rejects</code>) an applicant if at least $q_A$ of its present applicants are better. All rejections happen at the same time.
+</li>
+<li><strong>Procedure</strong> (<code>rejections</code>, <code>deferredAcceptance</code>): the stage is repeated, starting without rejections. After sufficiently many stages, everyone is assigned to the college to which they then apply, if any.
+</li>
+<li><strong>Application game</strong> (<code>applicationGame</code>): every applicant applies to one college or none. A college admits an applicant if fewer than $q_A$ of its acceptable applicants are better. The payoff is the rank of the outcome in reversed order.
+</li>
+<li><strong>Marriage problem</strong> (<code>MarriageProblem</code>): men $m$ and women $w$ rank all members of the other side without ties. A bijection $\sigma$ is stable if no $m$ and $w$ exist such that $m$ strictly prefers $w$ to $\sigma(m)$ and $w$ strictly prefers $m$ to $\sigma^{-1}(w)$.
+</li>
+</ul>
+<h3>2. Statements</h3>
+<p>The number of applicants is finite throughout. The set of colleges may be infinite unless stated otherwise.</p>
+<ul>
+<li><strong>Stability</strong> (<code>isStable_deferredAcceptance</code>): the procedure gives a stable assignment.
+</li>
+<li><strong>Optimality</strong> (<code>theorem2</code>): the procedure gives an optimal assignment.
+</li>
+<li><strong>Uniqueness</strong> (<code>IsOptimal.unique</code>, <code>existsUnique_isOptimal</code>): there is exactly one optimal assignment.
+</li>
+<li><strong>Fair assignments</strong> (<code>deferredAcceptance_le_of_isFair</code>): every applicant ranks the procedure at least as well as any fair assignment.
+</li>
+<li><strong>Narrow definition</strong> (<code>theorem2_as_printed</code>): the same holds for every assignment that leaves nobody unassigned and is not unstable in the narrow sense.
+</li>
+<li><strong>Comparison of the definitions</strong> (<code>isStable_iff_not_isUnstableAsPrinted</code>): if everybody is assigned and every quota is filled exactly, an assignment is stable if and only if it is not unstable in the narrow sense.
+</li>
+<li><strong>Failure of the narrow definition</strong> (<code>theorem2_as_printed_false</code>): there is a problem with one place and two applicants, and an assignment that is not unstable in the narrow sense, in which one applicant is strictly better off than under the procedure.
+</li>
+<li><strong>Filled quotas</strong> (<code>IsStable.card_eq_quota</code>): let the colleges be finite in number, everybody be on every list, and $\sum_A q_A$ be at most the number of applicants. Then every stable assignment fills every quota exactly.
+</li>
+<li><strong>Number of rejections</strong> (<code>sum_card_rejections_le</code>, <code>rejections_stop</code>): let $q_A \ge 1$ for all $A$, and let there be $n$ applicants. There are at most $(n-1)^2$ rejections in total, and none at stage $(n-1)^2 + 1$.
+</li>
+<li><strong>Nash equilibria</strong> (<code>isStable_iff_exists_isNashEquilibrium</code>): an assignment is stable if and only if it is the outcome of a pure Nash equilibrium of the application game.
+</li>
+<li><strong>Stable marriages</strong> (<code>theorem1</code>): with equal finite numbers of men and women, a stable bijection exists.
+</li>
+<li><strong>Best for the men</strong> (<code>exists_isManOptimal</code>): with equal numbers, the procedure with men proposing gives a stable bijection that every man ranks at least as well as every other stable bijection.
+</li>
+<li><strong>Proposals</strong> (<code>exists_proposal</code>): with $n$ men and $n$ women, every woman has a proposal at stage $(n-1)^2 + 1$.
+</li>
+<li><strong>Unequal numbers</strong> (<code>exists_wife</code>, <code>exists_husband</code>): in a stable assignment, every man is matched if there are at least as many women, and every woman is matched if there are at least as many men.
+</li>
+<li><strong>Two procedures</strong> (<code>procedures_agree_iff</code>): with equal numbers, men proposing and women proposing give the same result if and only if there is exactly one stable bijection.
+</li>
+</ul>
+<h3>3. Non-vacuity and soundness checks</h3>
+<p>The auditor recomputed all examples with its own script.</p>
+<ul>
+<li><strong>Four applicants, two colleges</strong> (<code>theorem2_sample</code>): the quotas are $2$ and $1$. The first college rejects the fourth applicant at the first stage, and nothing changes after that. There are exactly two stable assignments. The first applicant is strictly better off in the one given by the procedure.
+</li>
+<li><strong>Three men, three women</strong> (<code>example1_isStable_iff</code>, <code>theorem1_example1</code>): exactly three stable bijections. The men get their first, second or third choices, and the women their third, second or first choices.
+</li>
+<li><strong>Four men, four women</strong> (<code>example2_isStable_iff</code>, <code>example2_no_first_choice</code>): one stable bijection, in which nobody has a first choice.
+</li>
+<li><strong>Four roommates</strong> (<code>example3_no_stable_pairing</code>): checked for all three pairings and all six rankings of the fourth boy.
+</li>
+<li><strong>Ten stages</strong> (<code>exampleTen_stages</code>): there is one rejection at each of the first nine stages. The fourth woman gets her first proposal at stage ten:
+</li>
+</ul>
+<div class="math-block">$$
+\begin{array}{c|cccc}
+\text{stage} &amp; \text{man 1} &amp; \text{man 2} &amp; \text{man 3} &amp; \text{man 4} \\ \hline
+1 &amp; 1 &amp; 1 &amp; 2 &amp; 3 \\
+2 &amp; 1 &amp; 2 &amp; 2 &amp; 3 \\
+3 &amp; 1 &amp; 2 &amp; 3 &amp; 3 \\
+4 &amp; 1 &amp; 2 &amp; 3 &amp; 1 \\
+5 &amp; 2 &amp; 2 &amp; 3 &amp; 1 \\
+6 &amp; 2 &amp; 3 &amp; 3 &amp; 1 \\
+7 &amp; 2 &amp; 3 &amp; 1 &amp; 1 \\
+8 &amp; 2 &amp; 3 &amp; 1 &amp; 2 \\
+9 &amp; 3 &amp; 3 &amp; 1 &amp; 2 \\
+10 &amp; 3 &amp; 4 &amp; 1 &amp; 2
+\end{array}
+$$</div>
+<p>The auditor also tested the general theorems on 3000 small random problems and found no failure. It found no contradictory</p>
+<p>hypotheses and no vacuous theorem. It noted these limits:</p>
+<ul>
+<li>Quotas of zero are harmless in the main theorems. The bound on the number of rejections needs positive quotas.
+</li>
+<li>The narrow definition misses unassigned applicants and free places. It must not be read as the negation of stability without the extra hypotheses.
+</li>
+<li><code>theorem1</code> states existence only. The link to the procedure is in <code>exists_isManOptimal</code>.
+</li>
+<li>That the bound on the stages is attained is shown only for four men and four women.
+</li>
+<li><code>theorem1_example1</code> adds nothing beyond <code>theorem1</code> and <code>example1_isStable_iff</code>.
+</li>
+<li>Nothing is said about optimality for colleges with quotas.
+</li>
+</ul>
+<p>The auditor did not compile the code. The formalizing session did. Every theorem depends only on Lean&#39;s standard axioms</p>
+<p>(<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</p>
+<h3>4. Comparison with the paper</h3>
+<ul>
+<li>The narrow definition is the one printed on p. 10. <code>IsStable</code> completes it with unassigned applicants and free places. Theorem 2 is proved for the completed definition.
+</li>
+<li>The marriage problem, Theorem 1, Theorem 2, the bound $n^2 - 2n + 2 = (n-1)^2 + 1$, the uniqueness of the optimal assignment and all four examples match the paper. All claims about the examples are correct.
+</li>
+<li>The statement on filled quotas adds the condition that everybody is on every list.
+</li>
+<li>The paper states only one direction of the comparison of the two procedures.
+</li>
+<li>Fair assignments and the application game are not in the paper.
+</li>
+<li>The remark on a college-optimal assignment (p. 14) is not formalized.
+</li>
+<li>One small lemma was added after the blind reading: leaving everybody unassigned is never unstable in the narrow sense (<code>not_isUnstableAsPrinted_none</code>). The auditor did not see it.
+</li>
+</ul>
+<h3>5. Second blind reading</h3>
+<p>A second AI session read the file without comments and with neutral names, so nothing pointed to the source. Its definitions and statements agree with sections 1 to 3. It checked all examples by hand and again with its own simulation of the procedure, including the ten stages of the example on p. 13. It found no error. It added these remarks:</p>
+<ul>
+<li>Theorem 2 uses the completed definition of stability. The two definitions are proved equivalent only when every applicant is assigned and every quota is filled.
+</li>
+<li>The version of Theorem 2 for the printed definition says nothing about problems in which no assignment places every applicant.
+</li>
+<li>Applicants never apply to a college that does not list them. If they applied and were refused, the outcome should be the same, but the number of stages could differ.
+</li>
+<li>Nothing is claimed about whether applicants could gain by misreporting their preferences.
+</li>
+</ul></div>
+      </details>
+    </section>
+
+    <section id="verification">
+      <h2>Verification, Provenance &amp; Reproducibility</h2>
+      <div class="prov-card">
+        <h3>Audit Provenance &amp; AI Disclosure</h3>
+        <dl class="prov-grid"><div><dt>Paper version audited</dt><dd>Published PDF (The American Mathematical Monthly 69(1), 9–15, 1962; JSTOR scan)</dd></div><div><dt>Audit date</dt><dd>2026-12-30</dd></div><div><dt>Formalization tool / model</dt><dd>Claude Opus 5.6</dd></div><div><dt>Blind audit model</dt><dd>Claude Opus 5.6 (two separate sessions, neither given the paper)</dd></div><div><dt>Human semantic review</dt><dd>None yet. No human has reviewed this work.</dd></div><div><dt>Non-vacuity witness</dt><dd><a href="https://github.com/GameTheoryLib/papers/blob/main/papers/GS62/GS62.lean#L1185" target="_blank" rel="noopener" title="GS62.theorem2_sample"><code>GS62.theorem2_sample</code> ↗</a> <span class="pill pill-proved" title="compiled · standard axioms · applies paper result">Verified</span> — Applies Theorem 2 to four applicants and two colleges. Theorem 1 is applied to Example 1 in <code>theorem1_example1</code>.</dd></div><div><dt>Errata / author status</dt><dd>Findings not yet reviewed by a human</dd></div><div><dt>License</dt><dd><code>Apache-2.0</code></dd></div></dl>
+      </div>
+      <p style="margin:0 0 8px;font-size:.9rem;color:var(--muted)"><strong>GameTheoryLib structures &amp; theorems reused:</strong></p><div class="gtl-chips"><span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame" target="_blank" rel="noopener" title="GameTheoryLib.StrategicGame"><code>GameTheoryLib.StrategicGame</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Astrategic-game" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span>
+<span class="gtl-chip">
+      <a href="https://gametheorylib.org/docs/GameTheoryLib/NormalForm/Basic.html#GameTheoryLib.StrategicGame.IsNashEquilibrium" target="_blank" rel="noopener" title="GameTheoryLib.StrategicGame.IsNashEquilibrium"><code>IsNashEquilibrium</code> ↗</a>
+      <a class="gtl-chip-bp" href="https://gametheorylib.org/blueprint/dep_graph_document.html#statement=def%3Anash-eq" target="_blank" rel="noopener">Blueprint ↗</a>
+    </span></div>
+      <details class="axiom-details">
+        <summary>
+          <span>View axiom evidence · InspectPaper.lean ▾</span>
+          <span class="pill pill-proved">Verified</span>
+        </summary>
+        <pre><code>GS62.AdmissionsProblem — []
+GS62.AdmissionsProblem.IsStable — [Classical.choice, Quot.sound, propext]
+GS62.AdmissionsProblem.IsOptimal — [Classical.choice, Quot.sound, propext]
+GS62.AdmissionsProblem.IsOptimal.unique — [Classical.choice, Quot.sound, propext]
+GS62.MarriageProblem.IsStable — [Quot.sound]
+GS62.example1_isStable_iff — [Classical.choice, Quot.sound, propext]
+GS62.example2_isStable_iff — [Classical.choice, Quot.sound, propext]
+GS62.example3_no_stable_pairing — [Classical.choice, Quot.sound, propext]
+GS62.AdmissionsProblem.deferredAcceptance — [Classical.choice, Quot.sound, propext]
+GS62.AdmissionsProblem.isStable_deferredAcceptance — [Classical.choice, Quot.sound, propext]
+GS62.MarriageProblem.exists_proposal — [Classical.choice, Quot.sound, propext]
+GS62.exampleTen_stages — [Classical.choice, Quot.sound, propext]
+GS62.MarriageProblem.theorem1 — [Classical.choice, Quot.sound, propext]
+GS62.MarriageProblem.exists_wife — [Classical.choice, Quot.sound, propext]
+GS62.AdmissionsProblem.IsStable.card_eq_quota — [Classical.choice, Quot.sound, propext]
+GS62.AdmissionsProblem.theorem2 — [Classical.choice, Quot.sound, propext]
+GS62.theorem2_as_printed_false — [Classical.choice, Quot.sound, propext]
+GS62.MarriageProblem.procedures_agree_iff — [Classical.choice, Quot.sound, propext]
+GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair — [Classical.choice, Quot.sound, propext]
+GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium — [Classical.choice, Quot.sound, propext]
+GS62.theorem2_sample — [Classical.choice, Quot.sound, propext]</code></pre>
+      </details>
+      <div class="repro-box">
+        <div class="repro-head">
+          <span>Reproduce locally (Lean v4.36.0 · GameTheoryLib d32707d1)</span>
+          <button type="button" class="copy-btn" data-copy="lake exe cache get          # download Mathlib binaries
+lake build --wfail          # build with warnings as errors
+lake env lean Check.lean    # print axioms of headline theorems">Copy commands</button>
+        </div>
+        <pre><code>lake exe cache get          # download Mathlib binaries
+lake build --wfail          # build with warnings as errors
+lake env lean Check.lean    # print axioms of headline theorems</code></pre>
+      </div>
+    </section>
+
+    <section id="references">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);margin-bottom:12px">
+        <h2 style="margin:0;border:0;padding-bottom:6px">References</h2>
+        <button type="button" class="top-btn" data-copy="@article{gale1962,
+  author  = {D. Gale and L. S. Shapley},
+  title   = {{College Admissions and the Stability of Marriage}},
+  journal = {The American Mathematical Monthly},
+  volume  = {69},
+  number  = {1},
+  pages   = {9--15},
+  year    = {1962},
+  doi     = {10.2307/2312726},
+}
+
+@software{gale1962lean,
+  author  = {{Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor}},
+  title   = {{Lean 4 formalization of ``College Admissions and the Stability of Marriage&#39;&#39;}},
+  year    = {2026},
+  url     = {https://github.com/GameTheoryLib/papers},
+  license = {Apache-2.0},
+}
+
+@software{gametheorylib2026,
+  author  = {Hassan Munif and Anthony Couthures and Vineeth Varma and Samson Lasaulce},
+  title   = {{GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4}},
+  version = {0.1.0},
+  year    = {2026},
+  url     = {https://gametheorylib.org},
+  doi     = {10.5281/zenodo.25460552},
+}">Copy BibTeX</button>
+      </div>
+      <ol class="references">
+        <li id="ref-gametheorylib"><span>[1]</span><span>Hassan Munif, Anthony Couthures, Vineeth Varma, Samson Lasaulce. <em>GameTheoryLib: A Formal Library for Game Theory, Control, and Information in Lean 4</em>. Version 0.1.0, commit d32707d1, 2026. <a href="https://doi.org/10.5281/zenodo.25460552" target="_blank" rel="noopener">doi:10.5281/zenodo.25460552</a>. <a href="https://github.com/GameTheoryLib/GameTheoryLib" target="_blank" rel="noopener">https://github.com/GameTheoryLib/GameTheoryLib</a>.</span></li>
+        <li id="ref-paper"><span>[2]</span><span>D. Gale, L. S. Shapley. College Admissions and the Stability of Marriage. <em>The American Mathematical Monthly</em> 69(1), 9–15, 1962. <a href="https://doi.org/10.2307/2312726" target="_blank" rel="noopener">doi:10.2307/2312726</a>.</span></li>
+        <li id="ref-formalization"><span>[3]</span><span>Claude Opus 5.6 (AI agent), run by a GameTheoryLib contributor. <em>Lean 4 formalization of “College Admissions and the Stability of Marriage”</em>. <a href="https://github.com/GameTheoryLib/papers" target="_blank" rel="noopener">https://github.com/GameTheoryLib/papers</a>.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+  (() => {
+    document.getElementById('btn-print').onclick = () => window.print();
+    const themeEl = document.getElementById('theme');
+    if (themeEl) themeEl.onclick = () => {
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch {}
+    };
+
+    function typeset(el) {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false },
+            { left: '\\[', right: '\\]', display: true },
+          ],
+          throwOnError: false,
+        });
+      }
+    }
+
+
+    function orderRows(rows, edges) {
+  const rowOf = new Map(rows.flatMap((row, r) => row.map(id => [id, r])))
+  const down = edges.filter(([u, v]) => rowOf.get(u) < rowOf.get(v))
+  const laneKey = (u, r) => 'lane ' + r + ' ' + u
+  const route = (u, v) => {
+    const stops = [u]
+    for (let r = rowOf.get(u) + 1; r < rowOf.get(v); r++) stops.push(laneKey(u, r))
+    return [...stops, v]
+  }
+  let best = rows.map(row => [...row])
+  const lanes = new Set(), above = new Map(), below = new Map()
+  const link = (map, a, b) => map.set(a, (map.get(a) ?? new Set()).add(b))
+  for (const [u, v] of down) {
+    const stops = route(u, v)
+    stops.slice(1).forEach((b, i) => {
+      if (b !== v && !lanes.has(b)) {
+        lanes.add(b)
+        best[rowOf.get(u) + 1 + i].push(b)
+      }
+      link(below, stops[i], b)
+      link(above, b, stops[i])
+    })
+  }
+  const places = row => new Map(row.map((id, i) => [id, (i + 0.5) / row.length]))
+  const crossings = order => {
+    let n = 0
+    for (let r = 1; r < order.length; r++) {
+      const at = places(order[r - 1])
+      const ends = order[r].map(id => [...(above.get(id) ?? [])].map(u => at.get(u)))
+      for (let i = 0; i < ends.length; i++) for (let j = i + 1; j < ends.length; j++) {
+        for (const a of ends[i]) for (const b of ends[j]) if (a > b) n++
+      }
+    }
+    return n
+  }
+  const order = best.map(row => [...row])
+  let least = Infinity
+  for (let sweep = 0; sweep < 12 && least; sweep++) {
+    const toEnd = sweep % 2 === 0
+    for (let k = 1; k < order.length; k++) {
+      const r = toEnd ? k : order.length - 1 - k
+      const at = places(order[toEnd ? r - 1 : r + 1]), own = places(order[r])
+      const mean = id => {
+        const xs = [...((toEnd ? above : below).get(id) ?? [])].map(x => at.get(x))
+        return xs.length ? xs.reduce((a, b) => a + b) / xs.length : own.get(id)
+      }
+      const key = new Map(order[r].map(id => [id, mean(id)]))
+      order[r].sort((a, b) => key.get(a) - key.get(b))
+    }
+    const n = crossings(order)
+    if (n < least) {
+      least = n
+      best = order.map(row => [...row])
+    }
+  }
+  return { rows: best, lanes, route }
+}
+    function lanePath(stops) {
+  const n = v => Math.round(v * 10) / 10
+  return stops.map(({ x, top, bottom }, i) => {
+    if (!i) return `M${n(x)} ${n(top)}V${n(bottom)}`
+    const from = stops[i - 1], middle = n((from.bottom + top) / 2)
+    return `C${n(from.x)} ${middle} ${n(x)} ${middle} ${n(x)} ${n(top)}V${n(bottom)}`
+  }).join('')
+}
+    function proofFigure() {
+      const section = document.getElementById('whole-paper');
+      const panel = document.getElementById('pc-proof');
+      const figure = document.getElementById('pc-figure');
+      const title = document.getElementById('pc-title');
+      const more = document.getElementById('pc-more');
+      const unfold = document.getElementById('pc-unfold');
+      const full = document.getElementById('pc-map');
+      const fullHref = full && full.getAttribute('href');
+      const pick = section.querySelector('.pc-pick'), map = pick.querySelector('.pc-map');
+      const nodes = [...map.querySelectorAll('[data-node-id]')], edges = [...map.querySelectorAll('[data-from]')];
+      const source = new Map(), rests = new Map(), foundations = new Set();
+      const collect = (el, isFoundation) => {
+        source.set(el.dataset.card, el);
+        rests.set(el.dataset.card, JSON.parse(el.dataset.rests));
+        if (isFoundation) foundations.add(el.dataset.card);
+      };
+      for (const el of document.querySelectorAll('.pc-list .pc-card')) collect(el, false);
+      for (const el of document.getElementById('pc-foundations').content.children) collect(el, true);
+      let current = null, whole = false, lean = false, near = null;
+      let cards = new Map(), lanes = new Map(), routes = [], perRow = 0;
+
+      // Level 0 is the chosen result. Every other card is just above the cards that use it, so arrows
+      // point down, and a full level sends the next cards further up.
+      function levels(goal) {
+        const order = [], seen = new Set();
+        (function visit(id) {
+          if (seen.has(id) || !rests.has(id)) return;
+          seen.add(id);
+          rests.get(id).forEach(visit);
+          order.push(id);
+        })(goal);
+        const depth = new Map(order.map(id => [id, 0]));
+        for (const id of order.slice().reverse()) {
+          for (const u of rests.get(id)) if (depth.has(u)) depth.set(u, Math.max(depth.get(u), depth.get(id) + 1));
+        }
+        const out = new Map(), count = [];
+        const users = id => order.filter(v => rests.get(v).includes(id));
+        for (const id of order.sort((a, b) => depth.get(a) - depth.get(b) || foundations.has(a) - foundations.has(b))) {
+          let d = Math.max(-1, ...users(id).map(v => out.get(v))) + 1;
+          while (count[d] >= perRow) d++;
+          count[d] = (count[d] ?? 0) + 1;
+          out.set(id, d);
+        }
+        return out;
+      }
+
+      // Scroll the map sideways to the chosen result, if it is not in view.
+      function centre() {
+        if (!current) return;
+        const n = nodes.find(n => n.dataset.nodeId === current).getBoundingClientRect(), m = map.getBoundingClientRect();
+        if (n.left < m.left || n.right > m.right) map.scrollLeft += n.left + n.width / 2 - m.left - m.width / 2;
+      }
+
+      // Light up a result and everything it rests on in the map. Without a result, show the map plain.
+      function light(all) {
+        const lit = new Set([...all.keys()].flatMap(id => [id, ...rests.get(id)]));
+        for (const n of nodes) {
+          const id = n.dataset.nodeId;
+          n.classList.toggle('is-dimmed', all.size > 0 && !lit.has(id));
+          n.classList.toggle('is-chosen', id === current);
+          if (!foundations.has(id)) n.setAttribute('aria-pressed', id === current);
+        }
+        for (const e of edges) {
+          e.classList.toggle('is-focused', all.has(e.dataset.to));
+          e.classList.toggle('is-dimmed', all.size > 0 && !all.has(e.dataset.to));
+        }
+        for (const a of pick.querySelectorAll('[data-proof]')) {
+          if (a.dataset.proof === current) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        }
+        if (full) full.href = fullHref + (current ? '#' + encodeURIComponent(current) : '');
+      }
+
+      // The last step only: the result and what it directly rests on. The whole proof on request.
+      const room = () => figure.clientWidth < 860 ? 2 : 3;
+      function build() {
+        perRow = room();
+        const all = levels(current), direct = rests.get(current);
+        const rows = [];
+        for (const [id, d] of all) if (whole || id === current || direct.includes(id)) (rows[d] ??= []).push(id);
+        const shown = new Set(rows.flat());
+        const edges = [...shown].flatMap(id => rests.get(id).filter(u => shown.has(u)).map(u => [u, id]));
+        const layout = orderRows(rows.filter(Boolean).reverse(), edges);
+        routes = edges.map(([u, v]) => layout.route(u, v));
+        cards = new Map();
+        lanes = new Map();
+        figure.replaceChildren();
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'pc-arrows');
+        svg.setAttribute('aria-hidden', 'true');
+        figure.append(svg);
+        for (const ids of layout.rows) {
+          const row = document.createElement('div');
+          row.className = 'pc-row';
+          for (const id of ids) {
+            if (layout.lanes.has(id)) {
+              const lane = document.createElement('span');
+              lane.className = 'pc-lane';
+              lanes.set(id, lane);
+              row.append(lane);
+              continue;
+            }
+            const card = source.get(id).cloneNode(true);
+            card.removeAttribute('id');
+            card.classList.toggle('pc-goal', id === current);
+            card.classList.toggle('pc-alone', ids.filter(x => !layout.lanes.has(x)).length === 1);
+            const details = card.querySelector('details');
+            if (details) details.open = lean;
+            // An arrow shows each link to a card in the figure, and a button the others.
+            const links = [...card.querySelectorAll('.pc-rests a')];
+            for (const a of links) a.classList.toggle('pc-drawn', shown.has(a.dataset.to));
+            card.querySelector('.pc-rests')?.classList.toggle('pc-drawn', links.every(a => shown.has(a.dataset.to)));
+            cards.set(id, card);
+            row.append(card);
+          }
+          figure.append(row);
+        }
+        title.textContent = 'Steps to ' + source.get(current).querySelector('h3').textContent;
+        const hidden = all.size - cards.size;
+        more.hidden = !whole && !hidden;
+        more.textContent = whole ? 'Show only the last step' : 'Show the whole proof (' + hidden + ' more)';
+        light(all);
+        near = null;
+        draw();
+        centre();
+      }
+
+      // An arrow goes straight down through the rows, in a lane where it passes one, and moves sideways
+      // only between them. So it never touches another card. It ends straight, so its head points down.
+      function draw() {
+        const svg = figure.querySelector('.pc-arrows');
+        if (!svg || getComputedStyle(svg).display === 'none') return;
+        const f = figure.getBoundingClientRect();
+        const box = id => (cards.get(id) ?? lanes.get(id)).getBoundingClientRect();
+        const middle = id => box(id).left + box(id).width / 2;
+        const band = id => (cards.get(id) ?? lanes.get(id)).parentElement.getBoundingClientRect();
+        // Spread the ends over the side of a card, in the order of where the arrows come from or go to.
+        const port = (id, other, others) => {
+          const ends = [...new Set(others)].sort((a, b) => middle(a) - middle(b));
+          return box(id).left + box(id).width * (ends.indexOf(other) + 1) / (ends.length + 1) - f.left;
+        };
+        const marker = (id, color) => '<marker id="' + id + '" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" style="fill:' + color + ';stroke:none"/></marker>';
+        const drawn = routes.map(route => {
+          const u = route[0], v = route.at(-1), on = near === u || near === v;
+          const d = lanePath([
+            { x: port(u, route[1], routes.filter(r => r[0] === u).map(r => r[1])), top: box(u).bottom - f.top, bottom: band(u).bottom - f.top },
+            ...route.slice(1, -1).map(id => ({ x: middle(id) - f.left, top: band(id).top - f.top, bottom: band(id).bottom - f.top })),
+            { x: port(v, route.at(-2), routes.filter(r => r.at(-1) === v).map(r => r.at(-2))), top: band(v).top - f.top - 14, bottom: box(v).top - f.top - 1 },
+          ]);
+          return { on, path: '<path class="' + (on ? 'on' : near ? 'off' : '') + '" d="' + d + '" marker-end="url(#' + (on ? 'pc-tip-on' : 'pc-tip') + ')"/>' };
+        });
+        svg.innerHTML = '<defs>' + marker('pc-tip', 'var(--edge)') + marker('pc-tip-on', 'var(--accent)') + '</defs>' +
+          drawn.sort((a, b) => a.on - b.on).map(x => x.path).join('');
+      }
+
+      function point(id) {
+        if (id === near) return;
+        near = id;
+        for (const [other, card] of cards) {
+          card.classList.toggle('pc-near', !!id && (rests.get(id).includes(other) || rests.get(other).includes(id)));
+        }
+        draw();
+      }
+      const cardOf = e => e.target.closest?.('.pc-card')?.dataset.card ?? null;
+      figure.addEventListener('mouseover', e => point(cardOf(e)));
+      figure.addEventListener('mouseleave', () => point(null));
+      figure.addEventListener('focusin', e => point(cardOf(e)));
+      figure.addEventListener('focusout', e => { if (!figure.contains(e.relatedTarget)) point(null); });
+      figure.addEventListener('toggle', draw, true);
+
+      const calm = matchMedia('(prefers-reduced-motion: reduce)');
+      const reveal = el => el.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+      function show(id) {
+        if (!source.has(id) || foundations.has(id)) return false;
+        current = id;
+        whole = false;
+        panel.hidden = false;
+        build();
+        title.focus({ preventScroll: true });
+        reveal(panel);
+        return true;
+      }
+      function close() {
+        const node = nodes.find(n => n.dataset.nodeId === current);
+        current = null;
+        panel.hidden = true;
+        light(new Map());
+        if (node && !map.hidden) node.focus({ preventScroll: true });
+        reveal(pick);
+      }
+      const clear = () => { close(); history.pushState(null, '', location.pathname + location.search); };
+      const fromHash = () => {
+        let hash = location.hash;
+        try { hash = decodeURIComponent(hash); } catch {}
+        return hash.startsWith('#proof-') ? hash.slice(7) : null;
+      };
+      document.addEventListener('click', e => {
+        const a = e.target.closest?.('a[data-proof]');
+        if (!a || e.ctrlKey || e.metaKey || e.shiftKey || !show(a.dataset.proof)) return;
+        e.preventDefault();
+        history.pushState(null, '', '#proof-' + encodeURIComponent(a.dataset.proof));
+      });
+      window.addEventListener('popstate', () => {
+        const id = fromHash();
+        if (id) show(id);
+        else if (!location.hash && current) close();
+      });
+      const choose = id => {
+        if (foundations.has(id)) {
+          const href = source.get(id).querySelector('a')?.getAttribute('href');
+          if (href) window.open(href, '_blank', 'noopener');
+        }
+        else if (id === current) clear();
+        else if (show(id)) history.pushState(null, '', '#proof-' + encodeURIComponent(id));
+      };
+      for (const n of nodes) {
+        n.addEventListener('click', () => choose(n.dataset.nodeId));
+        n.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          e.preventDefault();
+          choose(n.dataset.nodeId);
+        });
+      }
+
+      // The map keeps its labels readable, so it scrolls sideways where the page is too narrow.
+      const svg = map.querySelector('svg'), width = +svg.getAttribute('width'), readable = width * 0.6538461538461539;
+      svg.style.minWidth = readable + 'px';
+      svg.style.maxWidth = width + 'px';
+      const views = [...pick.querySelectorAll('[data-view]')];
+      function view(name) {
+        pick.dataset.view = name;
+        map.hidden = name !== 'map';
+        pick.querySelector('ul').hidden = name === 'map';
+        for (const b of views) b.setAttribute('aria-pressed', b.dataset.view === name);
+        centre();
+      }
+      for (const b of views) b.onclick = () => view(b.dataset.view);
+      views[0].parentElement.hidden = false;
+      view('map');
+      map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2;
+      document.getElementById('pc-close').onclick = clear;
+      panel.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+      more.onclick = () => { whole = !whole; build(); };
+      unfold.onclick = () => {
+        lean = !lean;
+        unfold.textContent = lean ? 'Hide Lean' : 'Show Lean';
+        unfold.setAttribute('aria-pressed', lean);
+        for (const d of figure.querySelectorAll('details')) d.open = lean;
+      };
+
+      const linked = fromHash();
+      if (linked) show(linked);
+      new ResizeObserver(() => current && room() !== perRow ? build() : draw()).observe(figure);
+      document.fonts?.ready.then(draw);
+    }
+
+    for (const btn of document.querySelectorAll('[data-copy]')) {
+      btn.addEventListener('click', async () => {
+        const orig = btn.textContent;
+        try { await navigator.clipboard.writeText(btn.dataset.copy); btn.textContent = 'Copied!'; setTimeout(() => btn.textContent = orig, 1500); }
+        catch { btn.textContent = 'Copy failed'; }
+      });
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      typeset(document.body);
+      typeset(document.getElementById('pc-foundations').content);
+      proofFigure();
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1282 530" width="1282" height="530" role="img" aria-label="Paper formalization dependency graph" class="bp-svg">
+<defs>
+  <marker id="bp-arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="6.5" refY="4" viewBox="0 0 10 8" orient="auto">
+    <path d="M0.5 0.8 L9 4 L0.5 7.2 L2.2 4 Z" fill="#57606a"/>
+  </marker>
+</defs>
+<style>
+  .bp-svg { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  .bp-edge { fill: none; stroke: #57606a; stroke-width: 1.45; }
+  .bp-label { font-size: 11.5px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+</style>
+<rect x="0" y="0" width="1282" height="530" rx="8" fill="#ffffff"/>
+<g class="bp-lib-cluster">
+  <rect x="477.0" y="0.0" width="328.0" height="76.0" rx="8" fill="#faf7fc" stroke="#cbbbc8" stroke-dasharray="4,3" stroke-width="1.2"/>
+  <text x="487.0" y="12.0" font-size="9.5" font-weight="700" fill="#4d227a" letter-spacing="0.04em">GAMETHEORYLIB FOUNDATIONS</text>
+</g>
+<g class="bp-edges">
+  <path class="bp-edge" d="M490 243V248C490 260.5 821 260.5 821 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M472 243V248C472 260.5 644.5 260.5 644.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M454 243V248C454 260.5 451.5 260.5 451.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M508 243V248C508 260.5 1160 260.5 1160 273V284.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M821 335V340C821 352.5 666.5 352.5 666.5 365V377.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M559 65V64C559 81 568.5 81 568.5 98V156C568.5 173 754 173 754 190V248C754 260.5 999 260.5 999 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M715 65V64C715 81 892.5 81 892.5 98V156C892.5 173 1070 173 1070 190V248C1070 260.5 1017 260.5 1017 273V285" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 898 444.5 898 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 574.5 444.5 574.5 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M642.5 151V156C642.5 168.5 833 168.5 833 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M660.5 151V156C660.5 168.5 971 168.5 971 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 260.5 1178 260.5 1178 273V284.7" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 357 897.5 357 897.5 374V432C897.5 444.5 732.5 444.5 732.5 457V463.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M678.5 151V156C678.5 173 1050 173 1050 190V248C1050 265 1260 265 1260 282V340C1260 352.5 811.5 352.5 811.5 365V376.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M487 151V156C487 168.5 659 168.5 659 181V186.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M469 151V156C469 168.5 481 168.5 481 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M451 151V156C451 168.5 295 168.5 295 181V192.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M110.5 335V340C110.5 352.5 630.5 352.5 630.5 365V377.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M92.5 335V340C92.5 352.5 467 352.5 467 365V370.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 862 444.5 862 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 538.5 444.5 538.5 457V463" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M268.5 335V340C268.5 357 569.5 357 569.5 374V432C569.5 444.5 696.5 444.5 696.5 457V463.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M433.5 340.9V340C433.5 352.5 648.5 352.5 648.5 365V376.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M451.5 340.9V340C451.5 352.5 793.5 352.5 793.5 365V376.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M675 424.9V432C675 444.5 880 444.5 880 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M639.7 426.8V432C639.7 444.5 556.5 444.5 556.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M622 424.9V432C622 444.5 386.5 444.5 386.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M657.3 426.8V432C657.3 444.5 714.5 444.5 714.5 457V462.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M313 243V248C313 260.5 626.5 260.5 626.5 273V278.6" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M331 243V248C331 260.5 981 260.5 981 273V285" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M259 243V248C259 260.5 101.5 260.5 101.5 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M277 243V248C277 260.5 268.5 260.5 268.5 273V284.5" marker-end="url(#bp-arrow)"/>
+  <path class="bp-edge" d="M295 243V248C295 260.5 433.5 260.5 433.5 273V278.6" marker-end="url(#bp-arrow)"/>
+</g>
+<g class="bp-nodes">
+  <g class="bp-node bp-status-proved">
+    <title>Admissions problem — Proved as stated (GS62.AdmissionsProblem)</title>
+    <rect class="bp-shape" x="385.5" y="104.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="469.0" y="127.0" fill="#0b3d1a">Admissions problem</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Unstable assignment — Proved (corrected / extra hypothesis) (GS62.AdmissionsProblem.IsStable)</title>
+    <rect class="bp-shape" x="208.0" y="196.0" width="174.0" height="46.0" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="295.0" y="219.0" fill="#5c2b06">Unstable assignment</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Optimal assignment — Proved as stated (GS62.AdmissionsProblem.IsOptimal)</title>
+    <rect class="bp-shape" x="18.0" y="288.0" width="167.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="101.5" y="311.0" fill="#0b3d1a">Optimal assignment</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Uniqueness of the optimum — Proved as stated (GS62.AdmissionsProblem.IsOptimal.unique)</title>
+    <ellipse class="bp-shape" cx="467.0" cy="403.0" rx="86.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="467.0" y="396.0" fill="#0b3d1a">Uniqueness of the</text>
+    <text class="bp-label" x="467.0" y="410.0" fill="#0b3d1a">optimum</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Marriage problem — Proved as stated (GS62.MarriageProblem.IsStable)</title>
+    <rect class="bp-shape" x="584.5" y="104.0" width="152.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="660.5" y="127.0" fill="#0b3d1a">Marriage problem</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Example 1 — Proved as stated (GS62.example1_isStable_iff)</title>
+    <ellipse class="bp-shape" cx="833.0" cy="219.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="833.0" y="219.0" fill="#0b3d1a">Example 1</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Example 2 — Proved as stated (GS62.example2_isStable_iff)</title>
+    <ellipse class="bp-shape" cx="971.0" cy="219.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="971.0" y="219.0" fill="#0b3d1a">Example 2</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Example 3 (roommates) — Proved as stated (GS62.example3_no_stable_pairing)</title>
+    <ellipse class="bp-shape" cx="812.5" cy="127.0" rx="64.0" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="812.5" y="120.0" fill="#0b3d1a">Example 3</text>
+    <text class="bp-label" x="812.5" y="134.0" fill="#0b3d1a">(roommates)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Deferred acceptance — Proved as stated (GS62.AdmissionsProblem.deferredAcceptance)</title>
+    <rect class="bp-shape" x="394.0" y="196.0" width="174.0" height="46.0" rx="4" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="481.0" y="219.0" fill="#0b3d1a">Deferred acceptance</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Stability (Section 4) — Proved as stated (GS62.AdmissionsProblem.isStable_deferredAcceptance)</title>
+    <ellipse class="bp-shape" cx="442.5" cy="311.0" rx="90.5" ry="29.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="442.5" y="304.0" fill="#0b3d1a">Stability (Section</text>
+    <text class="bp-label" x="442.5" y="318.0" fill="#0b3d1a">4)</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Number of stages — Proved as stated (GS62.MarriageProblem.exists_proposal)</title>
+    <ellipse class="bp-shape" cx="556.5" cy="489.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="556.5" y="489.0" fill="#0b3d1a">Number of stages</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Ten iterations — Proved as stated (GS62.exampleTen_stages)</title>
+    <ellipse class="bp-shape" cx="1169.0" cy="311.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="1169.0" y="311.0" fill="#0b3d1a">Ten iterations</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Theorem 1 — Proved as stated (GS62.MarriageProblem.theorem1)</title>
+    <ellipse class="bp-shape" cx="714.5" cy="489.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="714.5" y="489.0" fill="#0b3d1a">Theorem 1</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Unequal numbers — Proved as stated (GS62.MarriageProblem.exists_wife)</title>
+    <ellipse class="bp-shape" cx="802.5" cy="403.0" rx="79.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="802.5" y="403.0" fill="#0b3d1a">Unequal numbers</text>
+  </g>
+  <g class="bp-node bp-status-fixed">
+    <title>Filled quotas — Proved (corrected / extra hypothesis) (GS62.AdmissionsProblem.IsStable.card_eq_quota)</title>
+    <ellipse class="bp-shape" cx="268.5" cy="311.0" rx="71.5" ry="23.0" fill="#fde68a" stroke="#b45309" stroke-width="1.8"/>
+    <text class="bp-label" x="268.5" y="311.0" fill="#5c2b06">Filled quotas</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Theorem 2 — Proved as stated (GS62.AdmissionsProblem.theorem2)</title>
+    <ellipse class="bp-shape" cx="648.5" cy="403.0" rx="63.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="648.5" y="403.0" fill="#0b3d1a">Theorem 2</text>
+  </g>
+  <g class="bp-node bp-status-counterexample">
+    <title>Theorem 2, printed definition — Refuted (counterexample proved) (GS62.theorem2_as_printed_false)</title>
+    <ellipse class="bp-shape" cx="635.5" cy="311.0" rx="90.5" ry="29.0" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text class="bp-label" x="635.5" y="304.0" fill="#6b0b22">Theorem 2, printed</text>
+    <text class="bp-label" x="635.5" y="318.0" fill="#6b0b22">definition</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>The two procedures — Proved as stated (GS62.MarriageProblem.procedures_agree_iff)</title>
+    <ellipse class="bp-shape" cx="880.0" cy="489.0" rx="90.5" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="880.0" y="489.0" fill="#0b3d1a">The two procedures</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Fair assignments — Proved as stated (GS62.AdmissionsProblem.deferredAcceptance_le_of_isFair)</title>
+    <ellipse class="bp-shape" cx="821.0" cy="311.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="821.0" y="311.0" fill="#0b3d1a">Fair assignments</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Application game — Proved as stated (GS62.AdmissionsProblem.isStable_iff_exists_isNashEquilibrium)</title>
+    <ellipse class="bp-shape" cx="999.0" cy="311.0" rx="83.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="999.0" y="311.0" fill="#0b3d1a">Application game</text>
+  </g>
+  <g class="bp-node bp-status-proved">
+    <title>Worked example — Proved as stated (GS62.theorem2_sample)</title>
+    <ellipse class="bp-shape" cx="386.5" cy="489.0" rx="75.0" ry="23.0" fill="#9cec8b" stroke="#1a7f37" stroke-width="1.8"/>
+    <text class="bp-label" x="386.5" y="489.0" fill="#0b3d1a">Worked example</text>
+  </g>
+  <g class="bp-node bp-status-out_of_scope">
+    <title>College-optimal assignment — Not formalized / out of scope</title>
+    <ellipse class="bp-shape" cx="659.0" cy="219.0" rx="79.0" ry="29.0" fill="#f8fafc" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <text class="bp-label" x="659.0" y="212.0" fill="#475569">College-optimal</text>
+    <text class="bp-label" x="659.0" y="226.0" fill="#475569">assignment</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Strategic Game — GameTheoryLib foundation (GameTheoryLib.StrategicGame)</title>
+    <rect class="bp-shape" x="491.0" y="18.0" width="136.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="559.0" y="41.0" fill="#321963">Strategic Game</text>
+  </g>
+  <g class="bp-node bp-status-library">
+    <title>Nash Equilibrium — GameTheoryLib foundation (GameTheoryLib.StrategicGame.IsNashEquilibrium)</title>
+    <rect class="bp-shape" x="639.0" y="18.0" width="152.0" height="46.0" rx="4" fill="#f0eaf7" stroke="#4d227a" stroke-width="1.8"/>
+    <text class="bp-label" x="715.0" y="41.0" fill="#321963">Nash Equilibrium</text>
+  </g>
+</g>
+</svg>
